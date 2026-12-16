@@ -75,7 +75,19 @@ export interface Flagship {
   stack?: string[];
 }
 
+export interface SeoMeta {
+  url: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  socialDescription: string;
+  ogImage: string;
+  ogImageAlt: string;
+  twitter: string;
+}
+
 export interface CVData {
+  seo: SeoMeta;
   name: string;
   handle: string;
   tagline: string;
@@ -86,6 +98,7 @@ export interface CVData {
   birthYear: number;
   codingSince: number;
   roles: string[];
+  principles: string[];
   flagships: Flagship[];
   now: NowEntry[];
   skills: SkillCategory[];

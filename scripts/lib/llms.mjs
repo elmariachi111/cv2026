@@ -1,0 +1,149 @@
+// Renders the CV as agent-readable markdown, following https://llmstxt.org:
+//   /llms.txt       short index: who, what, where to read more
+//   /llms-full.txt  the complete CV as one markdown document
+import { absoluteUrl } from './load-cv.mjs';
+
+const LLMS_FULL_PATH = '/llms-full.txt';
+
+const join = (lines) => lines.filter((l) => l !== null && l !== undefined).join('\n') + '\n';
+const link = (text, href) => (href ? `[${text}](${href})` : text);
+// [elgora.ai](https://elgora.ai): readable text, full URL as target
+const urlLink = (href) => link(href.replace(/^https?:\/\//, '').replace(/\/$/, ''), href);
+
+function qualLine(e) {
+  return `- ${e.yr}: ${link(e.ttl, e.href)} (${e.where})`;
+}
+
+function flagshipSection(f) {
+  const links = [`Website: ${urlLink(f.href)}`];
+  if (f.docsHref && f.docsHref !== f.href) links.push(`Docs: ${urlLink(f.docsHref)}`);
+  return [
+    `### ${f.project}${f.org ? ` (${f.org})` : ''}`,
+    '',
+    links.join(' · '),
+    '',
+    f.headline ? `**${f.headline}**\n` : null,
+    f.narrative,
+    f.duties?.length ? `\n${f.dutiesLabel ?? 'Duties'}: ${f.duties.join(', ')}` : null,
+    f.stack?.length ? `\n${capitalize(f.stackLabel ?? 'stack')}: ${f.stack.join(', ')}` : null,
+    '',
+  ];
+}
+
+function historySection(h) {
+  const period = h.from === h.to ? h.from : `${h.from} – ${h.to}`;
+  return [
+    `### ${h.role} · ${h.company}`,
+    '',
+    `${period} (${h.dur})`,
+    '',
+    h.desc,
+    '',
+    `Tech: ${h.tech.join(', ')}`,
+    '',
+  ];
+}
+
+function skillSection(cat) {
+  return [
+    `### ${capitalize(cat.title)}`,
+    '',
+    ...cat.items.map((s) => `- ${s.name}: ${s.yrs} years, self-rated ${s.level}/5`),
+    '',
+  ];
+}
+
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function intro(cv) {
+  return [
+    `# ${cv.name}`,
+    '',
+    `> ${cv.tagline} ${cv.blurb}`,
+    '',
+  ];
+}
+
+function facts(cv) {
+  return [
+    `- Location: ${cv.location}`,
+    `- Writing code since: ${cv.codingSince}`,
+    `- Website: ${urlLink(cv.seo.url)}`,
+    `- Email: ${cv.email}`,
+    `- Roles: ${cv.roles.join(' · ')}`,
+    `- Operating principles: ${cv.principles.join(', ')}`,
+  ];
+}
+
+/** Short llms.txt index. */
+export function renderLlmsTxt(cv) {
+  const full = absoluteUrl(cv, LLMS_FULL_PATH);
+  return join([
+    ...intro(cv),
+    `${cv.seo.socialDescription}`,
+    '',
+    `This is ${cv.name}'s personal CV site. The complete CV, as one markdown file, is at ${full}.`,
+    '',
+    ...facts(cv),
+    '',
+    '## CV',
+    '',
+    `- ${link('Full CV (markdown)', full)}: current work, experience, skills, education, publications and contacts`,
+    `- ${link('Website', cv.seo.url)}: the interactive, terminal-style version of the same CV`,
+    '',
+    '## Current work',
+    '',
+    ...cv.flagships.map((f) => `- ${link(f.project, f.href)}: ${f.narrative}`),
+    '',
+    '## Current roles',
+    '',
+    ...cv.now.map((n) => `- ${link(n.name, n.href)}: ${n.role}`),
+    '',
+    '## Contact',
+    '',
+    ...cv.contacts.map((c) => `- ${link(`${c.k}: ${c.v}`, c.href)}`),
+    '',
+    '## Optional',
+    '',
+    ...cv.publications.filter((p) => p.href).map((p) => `- ${link(p.ttl, p.href)}: ${p.where}, ${p.yr}`),
+  ]);
+}
+
+/** Complete CV as a single markdown document (llms-full.txt). */
+export function renderLlmsFullTxt(cv) {
+  return join([
+    ...intro(cv),
+    ...facts(cv),
+    '',
+    '## Current work',
+    '',
+    ...cv.flagships.flatMap(flagshipSection),
+    '## Current roles',
+    '',
+    ...cv.now.map((n) => `- ${n.role}, ${link(n.name, n.href)}`),
+    '',
+    '## Experience',
+    '',
+    ...cv.history.flatMap(historySection),
+    '## Skills',
+    '',
+    ...cv.skills.flatMap(skillSection),
+    '## Education & recognition',
+    '',
+    ...cv.education.map(qualLine),
+    '',
+    '## Speaking & community',
+    '',
+    ...cv.speaking.map(qualLine),
+    '',
+    '## Publications',
+    '',
+    ...cv.publications.map(qualLine),
+    '',
+    '## Contact',
+    '',
+    ...cv.contacts.map((c) => `- ${c.k}: ${link(c.v, c.href)}`),
+  ]);
+}
