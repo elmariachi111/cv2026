@@ -72,12 +72,16 @@ const CV = {
     {
       tone: 'neutral',
       label: 'side quest',
-      mark: '/assets/logos/loop-mark.svg',
+      titleMark: 'loop-mark',
+      illustration: 'loop-spiral',
       project: 'loop.fun',
       href: 'https://loop.fun',
-      docsHref: 'https://loop.fun',
+      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template',
+      docsLabel: 'starter repo on github',
       narrative:
-        "A field guide to agentic loops: goals, harnesses, state, and the failure modes that still keep a human nearby.",
+        "An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Ships with an MIT starter repo for your own factory: one verify command, hooks that block \"done\" while checks are red, and evals that show whether any of it helps.",
+      stackLabel: 'covers',
+      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice', 'software factories'],
     },
   ],
 

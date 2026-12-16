@@ -2,6 +2,7 @@
 // canonical, Open Graph, Twitter card, llms.txt links and schema.org JSON-LD.
 import { absoluteUrl } from './load-cv.mjs';
 import { escapeHtml } from './markdown-to-html.mjs';
+import { CV_FORMATS } from './resources.mjs';
 
 // Contacts that are public profiles of the same person (schema.org sameAs).
 const PROFILE_KEYS = new Set(['github', 'linkedin', 'bluesky', 'twitter']);
@@ -23,9 +24,13 @@ export function headTags(cv) {
     name('author', cv.name),
     { tag: 'link', attrs: { rel: 'canonical', href: seo.url }, injectTo: 'head' },
 
-    // agent-readable versions of this page (https://llmstxt.org)
-    { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: 'llms.txt', href: '/llms.txt' }, injectTo: 'head' },
-    { tag: 'link', attrs: { rel: 'alternate', type: 'text/markdown', title: 'Full CV (markdown)', href: '/llms-full.txt' }, injectTo: 'head' },
+    // machine-readable versions of this page (llms.txt, markdown, JSON Resume, PDF)
+    ...CV_FORMATS.map((f) => ({
+      tag: 'link',
+      attrs: { rel: 'alternate', type: f.type, title: f.title, href: f.path },
+      injectTo: 'head',
+    })),
+    { tag: 'link', attrs: { rel: 'sitemap', type: 'application/xml', href: '/sitemap.xml' }, injectTo: 'head' },
 
     prop('og:type', 'profile'),
     prop('og:url', seo.url),

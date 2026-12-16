@@ -62,11 +62,17 @@ export interface Flagship {
   label: string;
   logo?: string;
   mark?: string;
+  /** small inline mark set before the project title, e.g. 'loop-mark' */
+  titleMark?: 'loop-mark';
+  /** animated illustration on the right of the block, e.g. 'loop-spiral' */
+  illustration?: 'loop-spiral';
   image?: string;
   project: string;
   org?: string;
   href: string;
   docsHref?: string;
+  /** link text for docsHref, instead of the bare URL */
+  docsLabel?: string;
   headline?: string;
   narrative: string;
   dutiesLabel?: string;

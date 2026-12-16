@@ -1027,3 +1027,49 @@
   .t-values-strip { display: none; }
   .t-sec-head .hint { display: none; }
 }
+
+/* ── Flagship illustrations (loop.fun spiral) ─────────────────────── */
+
+.t-flagship.is-neutral {
+  /* loop.fun dark-theme brand colors, read by LoopSpiral */
+  --loop-accent: #f35b44;
+  --loop-trail: #519ef6;
+  --loop-ink: #dddfe3;
+  --loop-muted: #9a9ea7;
+  --loop-card: #18191b;
+}
+.t-flagship .f-title-mark {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.45em;
+  vertical-align: -0.2em;
+}
+.t-flagship.has-illustration { padding-top: 24px; padding-right: 300px; min-height: 236px; }
+.t-flagship .f-illustration {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  width: 236px;
+  height: auto;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+.t-flagship .f-illustration .loop-spiral-label {
+  font-family: var(--t-font-mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .t-flagship.has-illustration { padding-right: 14px; min-height: 0; }
+  .t-flagship .f-illustration {
+    position: relative;
+    display: block;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: min(220px, 70%);
+    margin: 4px auto 12px;
+  }
+}

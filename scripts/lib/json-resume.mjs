@@ -1,0 +1,90 @@
+// The CV in JSON Resume format (https://jsonresume.org/schema), served as /cv.json.
+import { absoluteUrl } from './load-cv.mjs';
+import { stripMarkdownLinks } from './resources.mjs';
+
+const SCHEMA = 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json';
+
+// Contacts that are social profiles, with the network name JSON Resume tools expect.
+const NETWORKS = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  bluesky: 'Bluesky',
+  twitter: 'X',
+  telegram: 'Telegram',
+  discord: 'Discord',
+  signal: 'Signal',
+  ens: 'ENS',
+};
+
+const DEGREE = /\b(master|bachelor|m\.eng|b\.sc|m\.sc)\b/i;
+const AWARD = /\b(award|finalist|winner|prize)\b/i;
+
+/** "1998–2002" -> { startDate: "1998", endDate: "2002" }; "2002" -> { endDate: "2002" } */
+function yearRange(yr) {
+  const [start, end] = yr.split(/[–-]/).map((s) => s.trim());
+  return end ? { startDate: start, endDate: end } : { endDate: start };
+}
+
+function work(h) {
+  return {
+    name: h.company,
+    position: h.role,
+    startDate: h.from,
+    ...(h.to === 'now' ? {} : { endDate: h.to }),
+    summary: stripMarkdownLinks(h.desc),
+    highlights: h.label ? [h.label] : [],
+    keywords: h.tech,
+  };
+}
+
+function education(e) {
+  // "Master of Engineering (M.Eng.), Mathematics & Computer Science"
+  const [studyType, ...area] = e.ttl.split(', ');
+  return { institution: e.where, studyType, area: area.join(', '), ...yearRange(e.yr) };
+}
+
+export function renderJsonResume(cv) {
+  const resume = {
+    $schema: SCHEMA,
+    basics: {
+      name: cv.name,
+      label: cv.seo.shortTitle.split('—').pop().trim(),
+      image: absoluteUrl(cv, '/portrait.png'),
+      email: cv.email,
+      url: cv.seo.url,
+      summary: `${cv.tagline} ${cv.blurb}`,
+      location: { city: 'Berlin', countryCode: 'DE' },
+      profiles: cv.contacts
+        .filter((c) => NETWORKS[c.k])
+        .map((c) => ({ network: NETWORKS[c.k], username: c.v.replace(/^@/, ''), url: c.href })),
+    },
+    work: cv.history.map(work),
+    education: cv.education.filter((e) => DEGREE.test(e.ttl)).map(education),
+    awards: [...cv.education, ...cv.speaking]
+      .filter((e) => AWARD.test(e.ttl))
+      .map((e) => ({ title: e.ttl, date: e.yr, awarder: e.where })),
+    publications: cv.publications.map((p) => ({
+      name: p.ttl,
+      publisher: p.where,
+      releaseDate: p.yr,
+      ...(p.href ? { url: p.href } : {}),
+    })),
+    skills: cv.skills.map((cat) => ({
+      name: cat.title,
+      keywords: cat.items.map((s) => s.name),
+    })),
+    projects: cv.flagships.map((f) => ({
+      name: f.project,
+      description: f.narrative,
+      url: f.href,
+      ...(f.org ? { entity: f.org.replace(/^inside\s+/i, '') } : {}),
+      keywords: f.stack ?? [],
+    })),
+    interests: [{ name: 'Operating principles', keywords: cv.principles }],
+    meta: {
+      canonical: absoluteUrl(cv, '/cv.json'),
+      version: 'v1.0.0',
+    },
+  };
+  return JSON.stringify(resume, null, 2) + '\n';
+}
