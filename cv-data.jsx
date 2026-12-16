@@ -88,7 +88,6 @@ const CV = {
   now: [
     { name: 'The Good Climate', role: 'Editor', href: 'https://thegoodclimate.substack.com/' },
     { name: 'Molecule', role: 'Agentic Product Dev', href: 'https://molecule.xyz' },
-    { name: 'welshare.health', role: 'Tech Co-founder', href: 'https://welshare.health' },
   ],
 
   skills: [
@@ -184,7 +183,7 @@ const CV = {
     },
     {
       from: '2025',
-      to: '2026',
+      to: 'Dec 2026',
       dur: '1 yr',
       logo: 'W',
       logoImage: '/assets/logos/company/welshare_logo.jpeg',

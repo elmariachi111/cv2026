@@ -19,6 +19,17 @@ const NETWORKS = {
 const DEGREE = /\b(master|bachelor|m\.eng|b\.sc|m\.sc)\b/i;
 const AWARD = /\b(award|finalist|winner|prize)\b/i;
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/** CV dates ("2026", "Dec 2026") -> ISO 8601 as JSON Resume expects ("2026", "2026-12"). */
+function isoDate(date) {
+  const m = date.trim().match(/^([a-z]{3})[a-z]*\.?\s+(\d{4})$/i);
+  if (!m) return date.trim();
+  const month = MONTHS.indexOf(m[1].toLowerCase()) + 1;
+  if (!month) throw new Error(`json-resume: unknown month in "${date}"`);
+  return `${m[2]}-${String(month).padStart(2, '0')}`;
+}
+
 /** "1998–2002" -> { startDate: "1998", endDate: "2002" }; "2002" -> { endDate: "2002" } */
 function yearRange(yr) {
   const [start, end] = yr.split(/[–-]/).map((s) => s.trim());
@@ -29,8 +40,8 @@ function work(h) {
   return {
     name: h.company,
     position: h.role,
-    startDate: h.from,
-    ...(h.to === 'now' ? {} : { endDate: h.to }),
+    startDate: isoDate(h.from),
+    ...(h.to === 'now' ? {} : { endDate: isoDate(h.to) }),
     summary: stripMarkdownLinks(h.desc),
     highlights: h.label ? [h.label] : [],
     keywords: h.tech,
