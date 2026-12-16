@@ -88,7 +88,6 @@ const CV = {
   now: [
     { name: 'The Good Climate', role: 'Editor', href: 'https://thegoodclimate.substack.com/' },
     { name: 'Molecule', role: 'Agentic Product Dev', href: 'https://molecule.xyz' },
-    { name: 'welshare.health', role: 'Tech Co-founder', href: 'https://welshare.health' },
   ],
 
   skills: [
@@ -183,15 +182,15 @@ const CV = {
       imagePosition: 'center 90%',
     },
     {
-      from: '2025',
-      to: '2026',
-      dur: '1 yr',
+      from: 'Jul 2024',
+      to: 'Dec 2026',
+      dur: '~ 2.5 yrs',
       logo: 'W',
       logoImage: '/assets/logos/company/welshare_logo.jpeg',
       company: 'welshare.health',
-      role: 'Tech Co-founder',
+      role: 'Advisor → Tech Co-founder',
       desc:
-        'Co-founded welshare.health. Designed and built the Health Profile Matching Protocol (HPMP) that connects agentic researchers and patients to assemble cohorts for clinical trials on wearable and real-world health data. Matching runs inside trusted execution environments via [Nillion](https://nillion.com); patient data is never disclosed to agents. Shipped one of the earliest production MCP servers: a FHIR health-profile endpoint for AI assistants with OAuth-bound profile JWTs, one-time 256-bit download tokens (Redis GETDEL, atomic consume), DID-verified file ownership and AES-256-GCM encryption at rest — adopted MCP within two weeks of its first release.',
+        'Joined as advisor in Jul 2024, then the founding team as tech co-founder and investor in Mar 2025. Designed and built the Health Profile Matching Protocol (HPMP) that connects agentic researchers and patients to assemble cohorts for clinical trials on wearable and real-world health data. Matching runs inside trusted execution environments via [Nillion](https://nillion.com); patient data is never disclosed to agents. Shipped one of the earliest production MCP servers: a FHIR health-profile endpoint for AI assistants with OAuth-bound profile JWTs, one-time 256-bit download tokens (Redis GETDEL, atomic consume), DID-verified file ownership and AES-256-GCM encryption at rest — adopted MCP within two weeks of its first release.',
       tech: ['TypeScript', 'React', 'FHIR HL7', 'Nillion', 'TEE', 'MCP', 'AES-256-GCM', 'Cryptography'],
       label: 'welshare.health · HPMP dashboard',
       image: '/assets/optimized/welshare_gang.jpg',

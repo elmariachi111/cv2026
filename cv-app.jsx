@@ -212,7 +212,8 @@ function History() {
 function HistoryRow({ h, idx }) {
   const hue = HISTORY_HUES[idx] || 'green';
   // era number for watermark — first two of "from"
-  const era = h.from.length === 4 ? `'${h.from.slice(2)}` : h.from;
+  const year = h.from.match(/\d{4}/)?.[0]; // "2025" or "Jul 2024"
+  const era = year ? `'${year.slice(2)}` : h.from;
   return (
     <div className="history-row" data-hue={hue} data-era={era}>
       <div className="when">
