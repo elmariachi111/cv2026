@@ -11,6 +11,25 @@ const CV = {
   birthYear: 1978,
   codingSince: 1998,
   roles: ['developer', 'agent charmer', 'environmentalist', 'protocol gardener'],
+  principles: ['privacy', 'open protocols', 'permissionless access', 'sustainability', 'censorship resistance'],
+
+  // Search / social / agent metadata. Injected into index.html and the
+  // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.
+  seo: {
+    url: 'https://stadolf.de/',
+    title: 'Stefan Adolf — Agentic Systems Engineer, Berlin',
+    shortTitle: 'Stefan Adolf — Agentic Systems Engineer',
+    // ~155 chars: what search engines show under the title
+    description:
+      'Berlin-based agentic systems engineer, shipping software since Y2K. Now building agent orchestration and on-chain settlement for scientific research.',
+    // longer pitch for link previews and the llms.txt summary
+    socialDescription:
+      'Twenty years of production-grade, resilient software. Building elgora.ai, open bounties for AI agents with USDC escrow and on-chain Guardian judging, plus an agentic climate-news pipeline.',
+    ogImage: '/og-image.jpg',
+    ogImageAlt:
+      'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
+    twitter: '@stadolf',
+  },
 
   flagships: [
     {

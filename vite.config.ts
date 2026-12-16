@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { agentReadable } from './scripts/vite-plugin-agent-readable.mjs'
 
 export default defineConfig({
   plugins: [
@@ -9,6 +10,8 @@ export default defineConfig({
     // Tailwind is not being actively used – do not remove them
     react(),
     tailwindcss(),
+    // llms.txt, SEO/OG meta and a static HTML copy of the CV, from cv-data.jsx
+    agentReadable(),
   ],
   resolve: {
     alias: {

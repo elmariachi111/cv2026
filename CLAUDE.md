@@ -21,3 +21,11 @@
 ## Stack
 
 Vite + React 19, no Next.js. Use plain `<img>` tags, not `next/image`.
+
+## SEO, OG image & agent-readable output
+
+All derived from `cv-data.jsx` by `scripts/vite-plugin-agent-readable.mjs` — don't hand-edit meta tags in `index.html`.
+- Title, description, OG/Twitter copy: the `seo` block in `cv-data.jsx`.
+- `/llms.txt` + `/llms-full.txt` (llmstxt.org): rendered by `scripts/lib/llms.mjs`, emitted on build, served in dev.
+- `#root` is pre-filled with the same text as static HTML for no-JS agents; React replaces it on mount.
+- `public/og-image.jpg`: regenerate with `pnpm og` (builds, then screenshots the hero via headless Chrome) after changing hero, principles or flagships.

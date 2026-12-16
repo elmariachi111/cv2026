@@ -1,0 +1,70 @@
+// Makes the CV readable for agents and crawlers that never run JavaScript.
+// Everything is derived from cv-data.jsx, so it can't drift from the page:
+//   - /llms.txt and /llms-full.txt (served in dev, emitted on build)
+//   - <head> title, description, Open Graph / Twitter tags and JSON-LD
+//   - a static HTML copy of the CV inside #root, which React replaces on mount
+import { CV_DATA_PATH, loadCV } from './lib/load-cv.mjs';
+import { renderLlmsFullTxt, renderLlmsTxt } from './lib/llms.mjs';
+import { headTags } from './lib/head-tags.mjs';
+import { markdownToHtml } from './lib/markdown-to-html.mjs';
+
+const TEXT_FILES = {
+  'llms.txt': renderLlmsTxt,
+  'llms-full.txt': renderLlmsFullTxt,
+};
+
+// Visually hidden while JS boots (no flash before React mounts), but plain
+// DOM text for parsers. Shown normally when JS is disabled.
+const FALLBACK_CLASS = 'agent-readable';
+const HIDDEN_CSS = `.${FALLBACK_CLASS}{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`;
+const NOSCRIPT_CSS = `.${FALLBACK_CLASS}{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;max-width:72ch;margin:2rem auto;padding:0 1rem;font-family:ui-monospace,monospace;line-height:1.5;color:#ddd}body{background:#111}a{color:#7ee0a1}.${FALLBACK_CLASS} :is(h1,h2,h3,p,ul,blockquote){margin:.9em 0}.${FALLBACK_CLASS} h2{margin-top:2em}.${FALLBACK_CLASS} ul{padding-left:1.4em;list-style:disc}`;
+
+function staticCvHtml(cv) {
+  return `<article class="${FALLBACK_CLASS}">\n${markdownToHtml(renderLlmsFullTxt(cv))}\n</article>`;
+}
+
+export function agentReadable() {
+  return {
+    name: 'agent-readable',
+
+    configureServer(server) {
+      // re-read cv-data.jsx per request so edits show up without a restart
+      server.watcher.add(CV_DATA_PATH);
+      server.middlewares.use((req, res, next) => {
+        const file = req.url?.split('?')[0].replace(/^\//, '');
+        const render = TEXT_FILES[file];
+        if (!render) return next();
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        res.end(render(loadCV()));
+      });
+    },
+
+    transformIndexHtml(html) {
+      const cv = loadCV();
+      const withFallback = html.replace(
+        '<div id="root"></div>',
+        `<div id="root">${staticCvHtml(cv)}</div>`,
+      );
+      if (withFallback === html) throw new Error('agent-readable: <div id="root"></div> not found in index.html');
+      return {
+        html: withFallback,
+        tags: [
+          ...headTags(cv),
+          { tag: 'style', children: HIDDEN_CSS, injectTo: 'head' },
+          {
+            tag: 'noscript',
+            children: [{ tag: 'style', children: NOSCRIPT_CSS }],
+            injectTo: 'head',
+          },
+        ],
+      };
+    },
+
+    generateBundle() {
+      const cv = loadCV();
+      for (const [fileName, render] of Object.entries(TEXT_FILES)) {
+        this.emitFile({ type: 'asset', fileName, source: render(cv) });
+      }
+    },
+  };
+}

@@ -2,15 +2,16 @@ import { CV } from '../../../data/cv';
 import { ElgoraWordmark } from './ElgoraWordmark';
 import { SecHead } from './SecHead';
 
-const VALUES = [
-  
-  { hue: 'var(--t-magenta)', txt: 'privacy' },
-  { hue: 'var(--t-accent)',  txt: 'open protocols' },
-  
-  { hue: 'var(--t-cyan)',    txt: 'permissionless access' },
-  { hue: 'var(--t-violet)',  txt: 'sustainability' },
-  { hue: 'var(--t-amber)',   txt: 'censorship resistance' },
+// Hues cycle over CV.principles, in order.
+const HUES = [
+  'var(--t-magenta)',
+  'var(--t-accent)',
+  'var(--t-cyan)',
+  'var(--t-violet)',
+  'var(--t-amber)',
 ];
+
+const VALUES = CV.principles.map((txt, i) => ({ txt, hue: HUES[i % HUES.length] }));
 
 export function NowStrip() {
   return (
