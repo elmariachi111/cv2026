@@ -1,6 +1,8 @@
 import { CV } from '../../../data/cv';
 import { ElgoraWordmark } from './ElgoraWordmark';
 import { SecHead } from './SecHead';
+import { LoopMark } from './loopfun/LoopMark';
+import { LoopSpiral } from './loopfun/LoopSpiral';
 
 // Hues cycle over CV.principles, in order.
 const HUES = [
@@ -35,10 +37,14 @@ export function NowStrip() {
           hint="what I'm building right now"
         />
       {CV.flagships.map((f) => (
-        <div className={`t-flagship${f.tone !== 'accent' ? ` is-${f.tone}` : ''}`} key={f.project}>
+        <div
+          className={`t-flagship${f.tone !== 'accent' ? ` is-${f.tone}` : ''}${f.illustration ? ' has-illustration' : ''}`}
+          key={f.project}
+        >
           {f.image && (
             <img className="f-photo" src={f.image} alt="" aria-hidden="true" />
           )}
+          {f.illustration === 'loop-spiral' && <LoopSpiral className="f-illustration" />}
           <div className="f-head">
             {f.label && (
               <span className="t-live">
@@ -51,6 +57,7 @@ export function NowStrip() {
           </div>
           <h3 className="f-title">
             <a className="f-link" href={f.href} target="_blank" rel="noreferrer">
+              {f.titleMark === 'loop-mark' && <LoopMark className="f-title-mark" />}
               {f.project}
             </a>
             {f.org && <span className="f-org"> — {f.org}</span>}
@@ -89,7 +96,8 @@ export function NowStrip() {
           <div className="f-links">
             {[...new Set([f.href, f.docsHref].filter(Boolean) as string[])].map((url) => (
               <a className="f-docs" href={url} target="_blank" rel="noreferrer" key={url}>
-                <span className="arrow">→</span> {url.replace(/^https:\/\//, '').replace(/\/$/, '')}
+                <span className="arrow">→</span>{' '}
+                {url === f.docsHref && f.docsLabel ? f.docsLabel : url.replace(/^https:\/\//, '').replace(/\/$/, '')}
               </a>
             ))}
           </div>

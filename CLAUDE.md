@@ -22,10 +22,11 @@
 
 Vite + React 19, no Next.js. Use plain `<img>` tags, not `next/image`.
 
-## SEO, OG image & agent-readable output
+## SEO, discoverability & agent-readable output
 
-All derived from `cv-data.jsx` by `scripts/vite-plugin-agent-readable.mjs` — don't hand-edit meta tags in `index.html`.
+All derived from `cv-data.jsx` by `scripts/vite-plugin-agent-readable.mjs`: don't hand-edit meta tags in `index.html` or add these files to `public/`.
 - Title, description, OG/Twitter copy: the `seo` block in `cv-data.jsx`.
-- `/llms.txt` + `/llms-full.txt` (llmstxt.org): rendered by `scripts/lib/llms.mjs`, emitted on build, served in dev.
-- `#root` is pre-filled with the same text as static HTML for no-JS agents; React replaces it on mount.
-- `public/og-image.jpg`: regenerate with `pnpm og` (builds, then screenshots the hero via headless Chrome) after changing hero, principles or flagships.
+- Generated on build (served in dev): `llms.txt`, `llms-full.txt`, `cv.md`, `cv.txt`, `cv.json` (JSON Resume), `robots.txt`, `sitemap.xml`, `404.html`, Netlify `_headers` / `_redirects`. The list of formats lives in `scripts/lib/resources.mjs`.
+- `#root` is pre-filled with the CV as static HTML for no-JS agents; React replaces it on mount.
+- `public/og-image.jpg` and `public/cv.pdf` need Chrome, so they're rendered locally and committed: run `pnpm assets` after changing `cv-data.jsx` (the build warns when they're stale, via `scripts/generated-assets.json`).
+- Hosting is Netlify (static `dist/`).

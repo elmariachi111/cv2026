@@ -2,6 +2,7 @@
 //   /llms.txt       short index: who, what, where to read more
 //   /llms-full.txt  the complete CV as one markdown document
 import { absoluteUrl } from './load-cv.mjs';
+import { CV_FORMATS } from './resources.mjs';
 
 const LLMS_FULL_PATH = '/llms-full.txt';
 
@@ -16,7 +17,7 @@ function qualLine(e) {
 
 function flagshipSection(f) {
   const links = [`Website: ${urlLink(f.href)}`];
-  if (f.docsHref && f.docsHref !== f.href) links.push(`Docs: ${urlLink(f.docsHref)}`);
+  if (f.docsHref && f.docsHref !== f.href) links.push(`${/github\.com/.test(f.docsHref) ? 'Code' : 'Docs'}: ${urlLink(f.docsHref)}`);
   return [
     `### ${f.project}${f.org ? ` (${f.org})` : ''}`,
     '',
@@ -90,8 +91,10 @@ export function renderLlmsTxt(cv) {
     '',
     '## CV',
     '',
-    `- ${link('Full CV (markdown)', full)}: current work, experience, skills, education, publications and contacts`,
-    `- ${link('Website', cv.seo.url)}: the interactive, terminal-style version of the same CV`,
+    `- ${link('Website', cv.seo.url)}: the interactive, terminal-style version of the CV`,
+    ...CV_FORMATS.filter((f) => f.path !== '/llms.txt').map(
+      (f) => `- ${link(f.path.slice(1), absoluteUrl(cv, f.path))}: ${f.title}`,
+    ),
     '',
     '## Current work',
     '',

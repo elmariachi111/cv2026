@@ -7,7 +7,9 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
-    "og": "vite build && node scripts/render-og-image.mjs"
+    "og": "vite build && node scripts/render-og-image.mjs",
+    "pdf": "node scripts/render-cv-pdf.mjs",
+    "assets": "vite build && node scripts/render-og-image.mjs && node scripts/render-cv-pdf.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

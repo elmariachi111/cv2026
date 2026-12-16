@@ -1,17 +1,42 @@
-// Makes the CV readable for agents and crawlers that never run JavaScript.
-// Everything is derived from cv-data.jsx, so it can't drift from the page:
-//   - /llms.txt and /llms-full.txt (served in dev, emitted on build)
-//   - <head> title, description, Open Graph / Twitter tags and JSON-LD
+// Makes the CV discoverable and readable for search engines and agents,
+// including those that never run JavaScript. Everything is derived from
+// cv-data.jsx, so it can't drift from the page:
+//   - llms.txt, llms-full.txt, cv.md, cv.txt, cv.json (JSON Resume)
+//   - robots.txt, sitemap.xml, 404.html, Netlify _headers / _redirects
+//   - <head> title, description, Open Graph / Twitter tags, alternate links, JSON-LD
 //   - a static HTML copy of the CV inside #root, which React replaces on mount
+// Served from memory in dev, emitted into dist/ on build.
 import { CV_DATA_PATH, loadCV } from './lib/load-cv.mjs';
 import { renderLlmsFullTxt, renderLlmsTxt } from './lib/llms.mjs';
+import { renderJsonResume } from './lib/json-resume.mjs';
+import {
+  renderNetlifyHeaders,
+  renderNetlifyRedirects,
+  renderNotFoundHtml,
+  renderRobotsTxt,
+  renderSitemapXml,
+} from './lib/discovery.mjs';
 import { headTags } from './lib/head-tags.mjs';
 import { markdownToHtml } from './lib/markdown-to-html.mjs';
+import { staleAssets } from './lib/asset-manifest.mjs';
 
-const TEXT_FILES = {
-  'llms.txt': renderLlmsTxt,
-  'llms-full.txt': renderLlmsFullTxt,
+/** fileName -> [render(cv), dev-server Content-Type] */
+const GENERATED_FILES = {
+  'llms.txt': [renderLlmsTxt, 'text/plain; charset=utf-8'],
+  'llms-full.txt': [renderLlmsFullTxt, 'text/plain; charset=utf-8'],
+  'cv.md': [renderLlmsFullTxt, 'text/markdown; charset=utf-8'],
+  'cv.txt': [renderLlmsFullTxt, 'text/plain; charset=utf-8'],
+  'cv.json': [renderJsonResume, 'application/json; charset=utf-8'],
+  'robots.txt': [renderRobotsTxt, 'text/plain; charset=utf-8'],
+  'sitemap.xml': [renderSitemapXml, 'application/xml; charset=utf-8'],
+  '404.html': [renderNotFoundHtml, 'text/html; charset=utf-8'],
+  // Netlify config files; meaningless in dev but harmless
+  _headers: [renderNetlifyHeaders, 'text/plain; charset=utf-8'],
+  _redirects: [renderNetlifyRedirects, 'text/plain; charset=utf-8'],
 };
+
+/** Committed assets rendered locally with Chrome (`pnpm assets`). */
+const RENDERED_ASSETS = ['og-image.jpg', 'cv.pdf'];
 
 // Visually hidden while JS boots (no flash before React mounts), but plain
 // DOM text for parsers. Shown normally when JS is disabled.
@@ -32,9 +57,10 @@ export function agentReadable() {
       server.watcher.add(CV_DATA_PATH);
       server.middlewares.use((req, res, next) => {
         const file = req.url?.split('?')[0].replace(/^\//, '');
-        const render = TEXT_FILES[file];
-        if (!render) return next();
-        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        const entry = GENERATED_FILES[file];
+        if (!entry) return next();
+        const [render, contentType] = entry;
+        res.setHeader('Content-Type', contentType);
         res.end(render(loadCV()));
       });
     },
@@ -62,8 +88,12 @@ export function agentReadable() {
 
     generateBundle() {
       const cv = loadCV();
-      for (const [fileName, render] of Object.entries(TEXT_FILES)) {
+      for (const [fileName, [render]] of Object.entries(GENERATED_FILES)) {
         this.emitFile({ type: 'asset', fileName, source: render(cv) });
+      }
+      const stale = staleAssets(RENDERED_ASSETS);
+      if (stale.length) {
+        this.warn(`cv-data.jsx changed since ${stale.join(', ')} was rendered; run \`pnpm assets\` and commit public/`);
       }
     },
   };

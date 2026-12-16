@@ -1,0 +1,98 @@
+// Renders public/cv.pdf: the same text as /cv.md, typeset for print (A4).
+//
+//   pnpm pdf
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadCV } from './lib/load-cv.mjs';
+import { renderLlmsFullTxt } from './lib/llms.mjs';
+import { escapeHtml, markdownToHtml } from './lib/markdown-to-html.mjs';
+import { withChromePage } from './lib/chrome.mjs';
+import { recordAsset } from './lib/asset-manifest.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ACCENT = '#1f7a4d'; // the site's green, darkened for paper
+
+const PRINT_CSS = `
+  @page { size: A4; margin: 16mm 17mm 18mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1c1e21; font: 9.6pt/1.5 "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3 { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 600; break-after: avoid; }
+  h1 { font-size: 22pt; letter-spacing: -0.01em; margin: 0 0 2pt; }
+  blockquote { margin: 0 0 8pt; padding: 0; color: #4a4e55; font-size: 10.5pt; }
+  blockquote p { margin: 0; }
+  h2 { font-size: 10.5pt; text-transform: lowercase; color: ${ACCENT}; margin: 16pt 0 6pt;
+       padding-bottom: 3pt; border-bottom: 0.75pt solid #d5d8dc; }
+  h2::before { content: "// "; color: #9aa0a8; }
+  h3 { font-size: 9.8pt; margin: 10pt 0 1pt; }
+  p { margin: 0 0 5pt; }
+  ul { margin: 0 0 6pt; padding-left: 12pt; }
+  li { margin: 0 0 1.5pt; }
+  a { color: ${ACCENT}; text-decoration: none; }
+  strong { font-weight: 600; }
+  /* the facts list under the name: compact, two columns */
+  blockquote + ul { columns: 2; column-gap: 18pt; padding-left: 0; list-style: none; color: #4a4e55; }
+  /* skill lists (the only h3 directly followed by a list): two columns */
+  h3 + ul { columns: 2; column-gap: 18pt; }
+  /* keep an entry's heading with its first lines */
+  h3 + p { break-before: avoid; }
+`;
+
+function documentHtml(cv) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(cv.name)} · CV</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&display=swap" />
+  <style>${PRINT_CSS}</style>
+</head>
+<body>
+${markdownToHtml(renderLlmsFullTxt(cv))}
+</body>
+</html>`;
+}
+
+const footer = (cv) => `
+  <div style="width:100%; font: 7pt -apple-system, Helvetica, sans-serif; color:#9aa0a8; padding: 0 17mm; display:flex; justify-content:space-between;">
+    <span>${escapeHtml(cv.name)} · ${escapeHtml(cv.seo.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} · machine-readable: /cv.json, /llms.txt</span>
+    <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
+  </div>`;
+
+async function main() {
+  const cv = loadCV();
+  const pdf = await withChromePage(async (page) => {
+    const { frameTree } = await page.send('Page.getFrameTree');
+    await page.send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: documentHtml(cv) });
+    // wait for the font stylesheet, then for the faces actually used
+    await page.evaluate(async () => {
+      await Promise.all(
+        [...document.querySelectorAll('link[rel=stylesheet]')].map((l) =>
+          l.sheet ? null : new Promise((res) => { l.onload = l.onerror = res; }),
+        ),
+      );
+      await Promise.all(['400 10pt Inter', '600 10pt Inter', '600 10pt "JetBrains Mono"'].map((f) => document.fonts.load(f)));
+      await document.fonts.ready;
+      return true;
+    });
+    const { data } = await page.send('Page.printToPDF', {
+      preferCSSPageSize: true,
+      printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: '<span></span>',
+      footerTemplate: footer(cv),
+      generateDocumentOutline: true,
+      generateTaggedPDF: true,
+    });
+    return Buffer.from(data, 'base64');
+  });
+  const out = join(ROOT, 'public', 'cv.pdf');
+  writeFileSync(out, pdf);
+  recordAsset('cv.pdf');
+  console.log(`wrote ${out}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
