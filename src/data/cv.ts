@@ -66,6 +66,8 @@ export interface Flagship {
   since?: string;
   /** my current employer: also heads the experience list in cv.json / PDF */
   job?: boolean;
+  /** false: shown on the site, left out of the PDF */
+  pdf?: boolean;
   /** half-height panel: pitch + stack only */
   compact?: boolean;
   /** what the project is; **bold** marks a keyword */

@@ -81,6 +81,8 @@ const CV = {
       project: 'The Good Climate',
       href: 'https://thegoodclimate.substack.com/',
       compact: true,
+      // site only: left out of the PDF
+      pdf: false,
       role: 'Editor',
       pitch: 'Green tech and climate news, curated by an agent pipeline I built: **40,000+ stories** screened from 220 sources, **5,600+ climate jobs** indexed, every cited source sealed into a web archive.',
       stackLabel: 'stack',
@@ -89,11 +91,11 @@ const CV = {
     {
       project: 'loop.fun',
       href: 'https://loop.fun',
-      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template',
+      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
       docsLabel: 'starter repo',
       compact: true,
       role: 'side quest',
-      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Ships with an **MIT starter repo**: one verify command, hooks that block "done" while checks are red, evals that show whether any of it helps.',
+      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Its [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) puts that into code: Claude Code hooks that block "done" while checks are red, strict TypeScript, custom ESLint rules and import boundaries, golden-file, Playwright and Stryker mutation tests, and an **eval harness** that A/B-tests the guardrails on real agents against hidden tests.',
       stackLabel: 'covers',
       stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice'],
     },
@@ -101,7 +103,7 @@ const CV = {
 
   // Keyword lines, most relevant first. No self-ratings.
   skills: [
-    { title: 'agents & LLMs', items: ['OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'MCP servers', 'tool calling', 'agent evals', 'agent fine-tuning', 'OpenRouter', 'Langfuse'] },
+    { title: 'agents & LLMs', items: ['OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'MCP servers', 'tool calling', 'agent evals', 'coding-agent guardrails', 'agent fine-tuning', 'OpenRouter', 'Langfuse'] },
     { title: 'inference', items: ['self-hosted inference on Apple Silicon (MLX)', 'vLLM', 'llama.cpp', 'OpenAI- / Anthropic-compatible serving', 'prompt / KV caching', 'open-weight models (Qwen, GLM, DeepSeek)'] },
     { title: 'infrastructure', items: ['AWS (EC2, Lambda, API Gateway, DynamoDB, SSM, S3)', 'Terraform', 'Packer', 'Docker', 'GitHub Actions', 'macOS virtualization (Tart, Orchard)', 'Linux / FreeBSD', 'nginx', 'SSH tunnelling'] },
     { title: 'observability & security', items: ['OpenTelemetry', 'Grafana, Loki, Tempo', 'agent token / cost monitoring', 'CloudWatch', 'JWT / JWKS auth', 'secrets management', 'TEEs (Nillion)', 'applied cryptography'] },

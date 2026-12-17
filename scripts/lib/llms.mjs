@@ -28,7 +28,8 @@ function flagshipRole(f) {
 function flagshipMeta(f) {
   const role = f.org && !f.parent ? `${f.role} @ ${f.org}` : capitalize(f.role);
   const links = [urlLink(f.href)];
-  if (f.docsHref && f.docsHref !== f.href) links.push(f.docsLabel ? link(f.docsLabel, f.docsHref) : urlLink(f.docsHref));
+  // full URLs, so they still read on paper
+  if (f.docsHref && f.docsHref !== f.href) links.push(urlLink(f.docsHref));
   return [role, f.since ? `${f.since} – now` : null, ...links].filter(Boolean).join(' · ');
 }
 
@@ -170,13 +171,17 @@ export function renderLlmsTxt(cv) {
   ]);
 }
 
-/** Complete CV as a single markdown document (llms-full.txt). */
-export function renderLlmsFullTxt(cv) {
+/**
+ * Complete CV as a single markdown document (llms-full.txt, cv.md).
+ * `print: true` is the PDF variant: flagships with `pdf: false` are left out.
+ */
+export function renderLlmsFullTxt(cv, { print = false } = {}) {
+  const flagships = print ? cv.flagships.filter((f) => f.pdf !== false) : cv.flagships;
   return join([
     ...fullHeader(cv),
     '## Current work',
     '',
-    ...cv.flagships.flatMap(flagshipSection),
+    ...flagships.flatMap(flagshipSection),
     '## Skills',
     '',
     ...cv.skills.map(skillLine),

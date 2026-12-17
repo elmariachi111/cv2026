@@ -52,7 +52,7 @@ function documentHtml(cv) {
   <style>${PRINT_CSS}</style>
 </head>
 <body>
-${markdownToHtml(renderLlmsFullTxt(cv))}
+${markdownToHtml(renderLlmsFullTxt(cv, { print: true }))}
 </body>
 </html>`;
 }
