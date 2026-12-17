@@ -11,7 +11,7 @@ export function TopBar() {
         <span className="t-dot t-dot-c" />
       </div>
       <span className="t-path">
-        <span className="seg">~</span> / <span className="seg">cv</span> / <span className="file">stefan-adolf.txt</span>
+        <span className="seg">~</span> / <span className="seg">cv</span> / <span className="file">stefan-adolf.html</span>
       </span>
       <span className="t-spacer" />
       <span className="t-meta">
