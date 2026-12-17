@@ -14,7 +14,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ACCENT = '#1f7a4d'; // the site's green, darkened for paper
 
 const PRINT_CSS = `
-  @page { size: A4; margin: 16mm 17mm 18mm; }
+  @page { size: A4; margin: 14mm 16mm 16mm; }
   * { box-sizing: border-box; }
   body { margin: 0; color: #1c1e21; font: 9.6pt/1.5 "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; }
   h1, h2, h3 { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 600; break-after: avoid; }
@@ -54,7 +54,7 @@ ${markdownToHtml(renderLlmsFullTxt(cv))}
 }
 
 const footer = (cv) => `
-  <div style="width:100%; font: 7pt -apple-system, Helvetica, sans-serif; color:#9aa0a8; padding: 0 17mm; display:flex; justify-content:space-between;">
+  <div style="width:100%; font: 7pt -apple-system, Helvetica, sans-serif; color:#9aa0a8; padding: 0 16mm; display:flex; justify-content:space-between;">
     <span>${escapeHtml(cv.name)} · ${escapeHtml(cv.seo.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} · machine-readable: /cv.json, /llms.txt</span>
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
   </div>`;

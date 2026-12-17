@@ -25,8 +25,8 @@ export function HeroSection() {
           <p className="t-tagline">
             twenty years of shipping{" "}
             <span className="acc">production-grade, resilient and maintainable</span>{" "}
-            software. Now running agent fleets and self-hosted inference,
-            from AWS to a Mac mini cluster.
+            software. Now building an on-chain settlement layer for agentic
+            work, and running the agent fleets and self-hosted inference behind it.
           </p>
 
         </div>

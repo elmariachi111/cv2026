@@ -261,7 +261,7 @@
   line-height: 1.65;
   color: var(--t-fg);
 }
-.t-flagship .f-points { margin-bottom: 14px; max-width: 88ch; line-height: 1.7; }
+.t-flagship ul.f-points { margin-bottom: 14px; max-width: 88ch; line-height: 1.7; }
 .t-flagship .f-foot {
   display: flex;
   justify-content: space-between;

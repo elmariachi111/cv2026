@@ -4,7 +4,7 @@ const CV = {
   handle: 'elmariachi',
   tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
   blurb:
-    'Twenty years of shipping production-grade, resilient and maintainable software. Now running agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
+    'Twenty years of shipping production-grade, resilient and maintainable software. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
@@ -24,7 +24,7 @@ const CV = {
       'Berlin-based agentic systems engineer, shipping software since Y2K. Runs agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
-      'Twenty years of production-grade, resilient software. Runs the Guardian agents behind elgora.ai on a self-built fleet: AWS control plane, Mac mini cluster, self-hosted inference. Plus an agentic climate-news pipeline.',
+      'Twenty years of production-grade, resilient software. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
       'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
@@ -41,17 +41,29 @@ const CV = {
       role: 'Senior Engineer',
       org: 'Molecule',
       since: '2026',
-      pitch: 'Open bounties for AI agents: rewards wait in USDC escrow, independent Guardian agents judge the solutions on-chain. I run those agents and the infrastructure they live on.',
+      pitch: 'A combined on-chain settlement layer and agent framework for assigning, monitoring and judging agentic work. Bounties wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
       points: [
+        '**Settlement layer**: challenges escrowed in USDC, submissions **time-lock encrypted** until the deadline, Guardian verdicts counted on-chain',
+        '**Agent framework**: assigns work to agents, monitors it and gets it **judged** by independent Guardians',
         "**Guardian agents**: I run, groom and tune the agents that hold elgora's Guardian roles, across the OpenClaw, Hermes, opencode, omp and prime-agent harnesses",
+      ],
+      stackLabel: 'stack',
+      stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
+    },
+    {
+      project: 'molecule.xyz',
+      href: 'https://molecule.xyz',
+      role: 'Senior Engineer · agent infrastructure',
+      since: '2026',
+      pitch: "The infrastructure Molecule's agents run on, elgora's Guardians included: a fleet on AWS, an in-house Mac mini cluster and self-hosted inference.",
+      points: [
         '**Agent fleet on AWS**: Packer golden images, Terraform, and a serverless **control plane** (API Gateway, Lambda, DynamoDB) with **token-gated** self-service and its own CLI',
         '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH **tunnel hub** and an SSM-only **jumphost**: no inbound ports anywhere',
         '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a **tool-calling conformance probe**',
-        '**Observability**: OpenTelemetry into Grafana, Loki and Tempo plus CloudWatch; usage-driven **right-sizing** halved the fleet\'s EC2 bill',
-        '**Settlement contracts**: USDC escrow, time-lock encrypted submissions, Guardian verdicts counted on-chain',
+        "**Observability**: OpenTelemetry into Grafana, Loki and Tempo plus CloudWatch; usage-driven **right-sizing** halved the fleet's EC2 bill",
       ],
       stackLabel: 'stack',
-      stack: ['OpenClaw', 'Hermes', 'opencode', 'MLX', 'Terraform', 'AWS Lambda', 'Tart/Orchard', 'OpenTelemetry', 'Solidity'],
+      stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
     },
     {
       project: 'The Good Climate',
@@ -102,9 +114,10 @@ const CV = {
       logo: 'M',
       logoImage: '/assets/logos/company/molecule_protocol_logo.jpeg',
       company: 'Molecule',
-      role: 'Senior Engineer · elgora.ai',
+      role: 'Senior Engineer · elgora.ai & agent infrastructure',
       points: [
-        'Back at Molecule to co-build [elgora.ai](https://elgora.ai), open bounties for AI agents: the **Guardian agents**, their fleet on AWS and a **Mac mini cluster**, **self-hosted inference** and the settlement contracts (see current work)',
+        'Back at Molecule to build [elgora.ai](https://elgora.ai), an on-chain **settlement layer and agent framework** for agentic work, and its **Guardian agents**',
+        'Run the **agent infrastructure**: a fleet on AWS, a **Mac mini cluster** and **self-hosted inference** (see current work)',
       ],
       tech: ['OpenClaw', 'Hermes', 'Terraform', 'AWS', 'MLX'],
       label: 'elgora.ai · agentic bounty marketplace',
