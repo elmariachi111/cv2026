@@ -7,7 +7,7 @@ const bareUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, 
 function WorkEntry({ f }: { f: Flagship }) {
   const links = [...new Set([f.href, f.docsHref].filter(Boolean) as string[])];
   return (
-    <article className="t-flagship">
+    <article className={`t-flagship${f.compact ? ' is-compact' : ''}`}>
       <header className="f-head">
         <h3 className="f-title">
           <a href={f.href} target="_blank" rel="noreferrer">{f.project}</a>
@@ -18,12 +18,14 @@ function WorkEntry({ f }: { f: Flagship }) {
           {f.since && <span className="f-since"> · {f.since} → now</span>}
         </span>
       </header>
-      <p className="f-pitch">{f.pitch}</p>
-      <ul className="f-points">
-        {f.points.map((p) => (
-          <li key={p}><RichText text={p} /></li>
-        ))}
-      </ul>
+      <p className="f-pitch"><RichText text={f.pitch} /></p>
+      {f.points?.length ? (
+        <ul className="f-points">
+          {f.points.map((p) => (
+            <li key={p}><RichText text={p} /></li>
+          ))}
+        </ul>
+      ) : null}
       <footer className="f-foot">
         {f.stack?.length ? (
           <span className="f-stack">
@@ -56,9 +58,11 @@ export function NowStrip() {
       </div>
       <section className="t-section t-now">
         <SecHead marker="//" title="ls ~/current-work" hint="what I'm building right now" />
-        {CV.flagships.map((f) => (
-          <WorkEntry f={f} key={f.project} />
-        ))}
+        <div className="t-now-grid">
+          {CV.flagships.map((f) => (
+            <WorkEntry f={f} key={f.project} />
+          ))}
+        </div>
       </section>
     </>
   );

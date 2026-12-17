@@ -32,7 +32,7 @@ function flagshipSection(f) {
     '',
     f.pitch,
     '',
-    ...f.points.map((p) => `- ${p}`),
+    ...(f.points ?? []).map((p) => `- ${p}`),
     f.stack?.length ? `\n${capitalize(f.stackLabel ?? 'stack')}: ${f.stack.join(', ')}` : null,
     '',
   ];
@@ -50,6 +50,12 @@ function historySection(h) {
     `Tech: ${h.tech.join(', ')}`,
     '',
   ];
+}
+
+// the current employer, which lives in the current-work section
+function currentJobSection(f, cv) {
+  const projects = cv.flagships.filter((p) => p.org === f.org).map((p) => p.project).join(', ');
+  return [`### ${f.role} · ${f.org}`, '', `${f.since} – now`, '', `- See current work: ${projects}`, ''];
 }
 
 function earlierLine(e) {
@@ -131,6 +137,7 @@ export function renderLlmsFullTxt(cv) {
     '',
     '## Experience',
     '',
+    ...cv.flagships.filter((f) => f.job).flatMap((f) => currentJobSection(f, cv)),
     ...cv.history.flatMap(historySection),
     '### Earlier',
     '',

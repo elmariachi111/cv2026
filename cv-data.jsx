@@ -31,14 +31,34 @@ const CV = {
     twitter: '@stadolf',
   },
 
-  // ~/current-work. Each entry: role, a one-line pitch, a few bullets
-  // (**bold** marks the keyword to remember) and a short stack line.
+  // ~/current-work, shown as a 2x2 grid: two full panels, then two
+  // `compact` ones (pitch + stack only). Each entry: role, a pitch, a few
+  // bullets (**bold** marks the keyword to remember) and a short stack line.
+  // `job: true` marks the current employer: it also heads the experience
+  // list in cv.json / llms-full.txt / cv.pdf.
   flagships: [
+    {
+      project: 'molecule.xyz',
+      href: 'https://molecule.xyz',
+      job: true,
+      role: 'Senior Engineer',
+      org: 'Molecule',
+      since: '2026',
+      pitch: "Back at Molecule after leading its on-chain engineering (2022–2025). I run the infrastructure its agents live on, elgora's Guardians included: a fleet on AWS, an in-house Mac mini cluster and self-hosted inference.",
+      points: [
+        '**Agent fleet on AWS**: Packer golden images, Terraform, and a serverless **control plane** (API Gateway, Lambda, DynamoDB) with **token-gated** self-service and its own CLI',
+        '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH **tunnel hub** and an SSM-only **jumphost**: no inbound ports anywhere',
+        '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a **tool-calling conformance probe**',
+        '**Agent cost monitoring**: OpenTelemetry (OTLP) traces and logs into Grafana, Loki and Tempo; **token usage** by agent and model, cache efficiency, fleet dashboards',
+      ],
+      stackLabel: 'stack',
+      stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
+    },
     {
       project: 'elgora.ai',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
-      role: 'Senior Engineer',
+      role: 'main assignment',
       org: 'Molecule',
       since: '2026',
       pitch: 'A combined on-chain settlement layer and agent framework for assigning, monitoring and judging agentic work. Bounties wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
@@ -51,30 +71,11 @@ const CV = {
       stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
     },
     {
-      project: 'molecule.xyz',
-      href: 'https://molecule.xyz',
-      role: 'Senior Engineer · agent infrastructure',
-      since: '2026',
-      pitch: "The infrastructure Molecule's agents run on, elgora's Guardians included: a fleet on AWS, an in-house Mac mini cluster and self-hosted inference.",
-      points: [
-        '**Agent fleet on AWS**: Packer golden images, Terraform, and a serverless **control plane** (API Gateway, Lambda, DynamoDB) with **token-gated** self-service and its own CLI',
-        '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH **tunnel hub** and an SSM-only **jumphost**: no inbound ports anywhere',
-        '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a **tool-calling conformance probe**',
-        "**Observability**: OpenTelemetry into Grafana, Loki and Tempo plus CloudWatch; usage-driven **right-sizing** halved the fleet's EC2 bill",
-      ],
-      stackLabel: 'stack',
-      stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
-    },
-    {
       project: 'The Good Climate',
       href: 'https://thegoodclimate.substack.com/',
+      compact: true,
       role: 'Editor',
-      pitch: 'Green tech and climate news, curated by an agent pipeline I built.',
-      points: [
-        '**40,000+ stories** screened from 220 sources',
-        '**5,600+ climate jobs** indexed',
-        'every cited source **sealed into a web archive**',
-      ],
+      pitch: 'Green tech and climate news, curated by an agent pipeline I built: **40,000+ stories** screened from 220 sources, **5,600+ climate jobs** indexed, every cited source sealed into a web archive.',
       stackLabel: 'stack',
       stack: ['agentic curation', 'WACZ', 'SQLite', 'Substack'],
     },
@@ -83,12 +84,9 @@ const CV = {
       href: 'https://loop.fun',
       docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template',
       docsLabel: 'starter repo',
+      compact: true,
       role: 'side quest',
-      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks.',
-      points: [
-        '**MIT starter repo** for your own factory: one **verify** command, hooks that block "done" while checks are red',
-        '**evals** that show whether any of it helps',
-      ],
+      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Ships with an **MIT starter repo**: one verify command, hooks that block "done" while checks are red, evals that show whether any of it helps.',
       stackLabel: 'covers',
       stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice'],
     },
@@ -99,7 +97,7 @@ const CV = {
     { title: 'agents & LLMs', items: ['OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'MCP servers', 'tool calling', 'agent evals', 'agent fine-tuning', 'OpenRouter', 'Langfuse'] },
     { title: 'inference', items: ['self-hosted inference on Apple Silicon (MLX)', 'vLLM', 'llama.cpp', 'OpenAI- / Anthropic-compatible serving', 'prompt / KV caching', 'open-weight models (Qwen, GLM, DeepSeek)'] },
     { title: 'infrastructure', items: ['AWS (EC2, Lambda, API Gateway, DynamoDB, SSM, S3)', 'Terraform', 'Packer', 'Docker', 'GitHub Actions', 'macOS virtualization (Tart, Orchard)', 'Linux / FreeBSD', 'nginx', 'SSH tunnelling'] },
-    { title: 'observability & security', items: ['OpenTelemetry', 'Grafana, Loki, Tempo', 'CloudWatch', 'JWT / JWKS auth', 'secrets management', 'TEEs (Nillion)', 'applied cryptography'] },
+    { title: 'observability & security', items: ['OpenTelemetry', 'Grafana, Loki, Tempo', 'agent token / cost monitoring', 'CloudWatch', 'JWT / JWKS auth', 'secrets management', 'TEEs (Nillion)', 'applied cryptography'] },
     { title: 'languages & on-chain', items: ['TypeScript', 'Python', 'Bash', 'Solidity', 'React', 'Node.js', 'Foundry', 'ERC-20/721/1155', 'DID/VC', 'earlier: Java, PHP, C++'] },
     { title: 'practice', items: ['system architecture', 'technical leadership', 'mentoring', 'public speaking & writing', 'pre-sales'] },
   ],
@@ -107,23 +105,6 @@ const CV = {
   // Full entries, newest first: 2-4 bullets each, **bold** marks the
   // keyword to remember, [text](url) links. Older roles live in `earlier`.
   history: [
-    {
-      from: '2026',
-      to: 'now',
-      dur: '~ present',
-      logo: 'M',
-      logoImage: '/assets/logos/company/molecule_protocol_logo.jpeg',
-      company: 'Molecule',
-      role: 'Senior Engineer · elgora.ai & agent infrastructure',
-      points: [
-        'Back at Molecule to build [elgora.ai](https://elgora.ai), an on-chain **settlement layer and agent framework** for agentic work, and its **Guardian agents**',
-        'Run the **agent infrastructure**: a fleet on AWS, a **Mac mini cluster** and **self-hosted inference** (see current work)',
-      ],
-      tech: ['OpenClaw', 'Hermes', 'Terraform', 'AWS', 'MLX'],
-      label: 'elgora.ai · agentic bounty marketplace',
-      image: '/assets/optimized/cambridge.jpg',
-      imagePosition: 'center 90%',
-    },
     {
       from: 'Jul 2024',
       to: 'Dec 2026',

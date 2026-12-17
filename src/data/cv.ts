@@ -67,10 +67,14 @@ export interface Flagship {
   /** organisation the role is with, if not the project itself */
   org?: string;
   since?: string;
-  /** one sentence: what the project is */
+  /** my current employer: also heads the experience list in cv.json / PDF */
+  job?: boolean;
+  /** half-height panel: pitch + stack only */
+  compact?: boolean;
+  /** what the project is; **bold** marks a keyword */
   pitch: string;
   /** what I do there; **bold** marks the keyword */
-  points: string[];
+  points?: string[];
   stackLabel?: string;
   stack?: string[];
 }

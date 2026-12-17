@@ -66,7 +66,7 @@ export function headTags(cv) {
 
 /** schema.org ProfilePage describing the Person behind the CV. */
 export function jsonLd(cv) {
-  const current = cv.history[0];
+  const employer = cv.flagships.find((f) => f.job)?.org ?? cv.history[0].company;
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -83,7 +83,7 @@ export function jsonLd(cv) {
       image: absoluteUrl(cv, '/portrait.png'),
       email: `mailto:${cv.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
-      worksFor: { '@type': 'Organization', name: current.company.replace(/\s*\(.*\)$/, '') },
+      worksFor: { '@type': 'Organization', name: employer },
       alumniOf: cv.education
         .filter((e) => /\b(master|bachelor|m\.eng|b\.sc|m\.sc)\b/i.test(e.ttl))
         .map((e) => ({ '@type': 'CollegeOrUniversity', name: e.where })),

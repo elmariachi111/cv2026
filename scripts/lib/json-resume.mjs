@@ -47,6 +47,20 @@ function work(h) {
   };
 }
 
+const plain = (text) => stripMarkdownLinks(text).replace(/\*\*/g, '');
+
+function currentJob(f) {
+  return {
+    name: f.org,
+    position: f.role,
+    url: f.href,
+    startDate: f.since,
+    summary: plain(f.pitch),
+    highlights: (f.points ?? []).map(plain),
+    keywords: f.stack ?? [],
+  };
+}
+
 function earlierWork(e) {
   return {
     name: e.company,
@@ -78,7 +92,7 @@ export function renderJsonResume(cv) {
         .filter((c) => NETWORKS[c.k])
         .map((c) => ({ network: NETWORKS[c.k], username: c.v.replace(/^@/, ''), url: c.href })),
     },
-    work: [...cv.history.map(work), ...cv.earlier.map(earlierWork)],
+    work: [...cv.flagships.filter((f) => f.job).map(currentJob), ...cv.history.map(work), ...cv.earlier.map(earlierWork)],
     education: cv.education.filter((e) => DEGREE.test(e.ttl)).map(education),
     awards: [...cv.education, ...cv.speaking]
       .filter((e) => AWARD.test(e.ttl))
@@ -95,8 +109,8 @@ export function renderJsonResume(cv) {
     })),
     projects: cv.flagships.map((f) => ({
       name: f.project,
-      description: f.pitch,
-      highlights: f.points.map((p) => p.replace(/\*\*/g, '')),
+      description: plain(f.pitch),
+      highlights: (f.points ?? []).map(plain),
       roles: [f.role],
       url: f.href,
       ...(f.since ? { startDate: f.since } : {}),
