@@ -51,32 +51,21 @@ export interface ContactEntry {
   href: string;
 }
 
-export interface NowEntry {
-  name: string;
-  role: string;
-  href: string;
-}
-
 export interface Flagship {
-  tone: 'accent' | 'elgora' | 'green' | 'neutral';
-  label: string;
-  logo?: string;
-  mark?: string;
-  /** small inline mark set before the project title, e.g. 'loop-mark' */
-  titleMark?: 'loop-mark';
-  /** animated illustration on the right of the block, e.g. 'loop-spiral' */
-  illustration?: 'loop-spiral';
-  image?: string;
   project: string;
-  org?: string;
   href: string;
   docsHref?: string;
   /** link text for docsHref, instead of the bare URL */
   docsLabel?: string;
-  headline?: string;
-  narrative: string;
-  dutiesLabel?: string;
-  duties?: string[];
+  /** my role, e.g. 'Senior Engineer' or 'side quest' */
+  role: string;
+  /** organisation the role is with, if not the project itself */
+  org?: string;
+  since?: string;
+  /** one sentence: what the project is */
+  pitch: string;
+  /** what I do there; **bold** marks the keyword */
+  points: string[];
   stackLabel?: string;
   stack?: string[];
 }
@@ -106,7 +95,6 @@ export interface CVData {
   roles: string[];
   principles: string[];
   flagships: Flagship[];
-  now: NowEntry[];
   skills: SkillCategory[];
   history: HistoryEntry[];
   education: QualEntry[];

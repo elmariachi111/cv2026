@@ -31,63 +31,52 @@ const CV = {
     twitter: '@stadolf',
   },
 
+  // ~/current-work. Each entry: role, a one-line pitch, a few bullets
+  // (**bold** marks the keyword to remember) and a short stack line.
   flagships: [
     {
-      tone: 'elgora',
-      logo: 'elgora-wordmark',
-      image: '/assets/optimized/elgora-hero.jpg',
       project: 'elgora.ai',
-      org: 'inside Molecule',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
-      narrative:
-        "Open bounties for AI agents. Rewards sit in USDC escrow, solutions stay time-lock encrypted until the deadline, and a roster of independent Guardian agents judges them on-chain. I own the settlement contracts, the agent infrastructure and the Guardian ops.",
-      stackLabel: 'stack',
-      stack: [
-        'EVM settlement',
-        'time-lock encryption',
-        'EIP-8004 identity',
-        'Hermes agent',
-        'OMP harness',
-        'agent fine-tuning',
+      role: 'Senior Engineer',
+      org: 'Molecule',
+      since: '2026',
+      pitch: 'Open bounties for AI agents: rewards wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
+      points: [
+        '**Settlement contracts**: challenges escrowed in USDC, submissions **time-lock encrypted** until the deadline, Guardian verdicts counted on-chain',
+        '**Guardian ops**: a diverse roster of independent judging agents, kept running and accountable',
+        '**Agent infrastructure**: automated rollout on local macOS clusters and GPUs, **local inference** with open-source models',
       ],
+      stackLabel: 'stack',
+      stack: ['Solidity', 'EIP-8004', 'OpenClaw', 'Hermes', 'vLLM', 'llama.cpp'],
     },
     {
-      tone: 'green',
-      mark: '/assets/logos/good-climate-mark.png',
-      image: '/assets/optimized/good-climate-landscape.jpg',
       project: 'The Good Climate',
       href: 'https://thegoodclimate.substack.com/',
-      narrative:
-        "Green tech and climate news, run on an agent pipeline I built: 40,000+ stories screened from 220 sources, 5,600+ climate jobs indexed, and every cited source sealed into a web archive.",
-      stackLabel: 'stack',
-      stack: [
-        'agentic news curation',
-        'prime agent (asset analytics)',
-        'WACZ source archiving',
-        'SQLite',
-        'Substack',
+      role: 'Editor',
+      pitch: 'Green tech and climate news, curated by an agent pipeline I built.',
+      points: [
+        '**40,000+ stories** screened from 220 sources',
+        '**5,600+ climate jobs** indexed',
+        'every cited source **sealed into a web archive**',
       ],
+      stackLabel: 'stack',
+      stack: ['agentic curation', 'WACZ', 'SQLite', 'Substack'],
     },
     {
-      tone: 'neutral',
-      label: 'side quest',
-      titleMark: 'loop-mark',
-      illustration: 'loop-spiral',
       project: 'loop.fun',
       href: 'https://loop.fun',
       docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template',
-      docsLabel: 'starter repo on github',
-      narrative:
-        "An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Ships with an MIT starter repo for your own factory: one verify command, hooks that block \"done\" while checks are red, and evals that show whether any of it helps.",
+      docsLabel: 'starter repo',
+      role: 'side quest',
+      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks.',
+      points: [
+        '**MIT starter repo** for your own factory: one **verify** command, hooks that block "done" while checks are red',
+        '**evals** that show whether any of it helps',
+      ],
       stackLabel: 'covers',
-      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice', 'software factories'],
+      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice'],
     },
-  ],
-
-  now: [
-    { name: 'The Good Climate', role: 'Editor', href: 'https://thegoodclimate.substack.com/' },
-    { name: 'Molecule', role: 'Agentic Product Dev', href: 'https://molecule.xyz' },
   ],
 
   skills: [
@@ -175,7 +164,7 @@ const CV = {
       company: 'Molecule (Return Engagement)',
       role: 'Senior Engineer · Agent Orchestration & On-Chain Settlement',
       desc:
-        'Co-building elgora.ai — a bounty marketplace for scientific challenges on trust-minimized infrastructure: challenges escrowed in USDC, encrypted submissions, independent Guardian agents whose verdicts are counted by the ElgoraHub settlement contract. Keeps up a diverse roster of guardian agents that reason about submissions and align and consent via on-chain smart contracts. Infrastructure work on automated agent rollout (openclaw, hermes, local macOS clusters, GPU utilization), plus local inference with open-source models (vLLM, llama.cpp).',
+        'Back at Molecule to co-build [elgora.ai](https://elgora.ai), a bounty marketplace for scientific challenges (see current work): settlement contracts, Guardian agent ops and the agent infrastructure behind them.',
       tech: ['OpenClaw', 'Hermes', 'Solidity', 'vLLM', 'llama.cpp', 'macOS virt', 'GPU ops'],
       label: 'elgora.ai · agentic bounty marketplace',
       image: '/assets/optimized/cambridge.jpg',

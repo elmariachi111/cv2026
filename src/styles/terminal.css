@@ -231,82 +231,60 @@
 .t-values-strip .val { padding: 2px 0; color: var(--t-fg); }
 .t-values-strip .sep { color: var(--t-fg-mute); }
 
-/* ── Flagship blocks (~/current-work) ───────────────────────────────── */
+/* ── Current work (~/current-work) ─────────────────────────────────── */
 
-/* One flat card style for every flagship: no brand palettes, no washes,
-   no background photos. The tone classes (is-elgora / is-green /
-   is-neutral) only change layout. */
 .t-now .t-sec-head + .t-flagship { border-top: 0; }
 
 .t-flagship {
-  padding: 24px 28px 26px;
+  padding: 22px 28px 20px;
   border-top: 1px solid var(--t-line);
-  position: relative;
 }
-.t-flagship .f-mark {
-  height: 44px;
-  width: 44px;
-  border-radius: 50%;
-  object-fit: cover;
-  filter: grayscale(1);
-  box-shadow: 0 0 0 1px var(--t-line-strong);
-}
-.t-flagship .f-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.t-flagship .f-head > :last-child:not(.t-live) { margin-left: auto; }
-.t-flagship .f-wordmark { height: 18px; width: auto; color: var(--t-fg-dim); }
-.t-live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--t-fg-dim); text-transform: uppercase; letter-spacing: 0.1em; }
-.t-pulse {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--t-accent);
+.t-flagship .f-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }
 .t-flagship .f-title {
-  margin: 12px 0 4px;
-  font-size: 20px;
-  font-weight: 400;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
   letter-spacing: 0.01em;
+}
+.t-flagship .f-role { font-size: 12.5px; color: var(--t-fg-dim); }
+.t-flagship .f-since { color: var(--t-fg-mute); }
+.t-flagship .f-pitch {
+  max-width: 78ch;
+  margin: 8px 0 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
   color: var(--t-fg);
 }
-.t-flagship .f-title .f-link { color: var(--t-accent); }
-.t-flagship .f-org { font-size: 13px; color: var(--t-fg-mute); letter-spacing: 0.02em; }
-.t-flagship .f-headline {
-  margin: 8px 0 10px;
+.t-flagship .f-points {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  max-width: 88ch;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--t-fg-dim);
-}
-.t-flagship .f-narrative {
-  max-width: 78ch;
-  margin: 0 0 16px;
-  font-size: 13.5px;
   line-height: 1.7;
   color: var(--t-fg-dim);
 }
-.t-flagship .f-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 22px 34px;
-  margin: 0 0 14px;
+.t-flagship .f-points li { position: relative; padding-left: 1.5em; }
+.t-flagship .f-points li::before { content: '─'; position: absolute; left: 0; color: var(--t-fg-mute); }
+.t-flagship .f-points strong { color: var(--t-fg); font-weight: 500; }
+.t-flagship .f-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 12px;
 }
-.t-flagship .f-cols.is-single { grid-template-columns: minmax(0, 1fr); }
-.t-flagship .f-label {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--t-fg-mute);
-  margin-bottom: 8px;
-}
-.t-flagship .f-duties {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 12.5px;
-  line-height: 1.9;
-  color: var(--t-fg);
-}
-.t-flagship .f-duties .pre { color: var(--t-fg-mute); margin-right: 8px; }
-.t-flagship .f-stack { display: flex; flex-wrap: wrap; gap: 6px; }
-.t-flagship .f-chip,
+.t-flagship .f-stack { color: var(--t-fg-dim); }
+.t-flagship .f-label { color: var(--t-fg-mute); }
+.t-flagship .f-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
 .t-tech-tag {
   padding: 2px 8px;
   font-size: 11px;
@@ -314,25 +292,6 @@
   color: var(--t-fg-dim);
   border: 1px solid var(--t-line-strong);
 }
-.t-flagship .f-docs {
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.t-flagship .f-links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
-.t-flagship .f-docs .arrow { margin-right: 6px; }
-
-/* Elgora + Good Climate have no label row: the logo floats top-right */
-.t-flagship.is-elgora .f-head,
-.t-flagship.is-green .f-head { position: absolute; top: 24px; right: 28px; }
-.t-flagship.is-elgora .f-title,
-.t-flagship.is-green .f-title { margin-top: 0; }
-.t-flagship > :last-child { margin-bottom: 0; }
-
-/* loop.fun: the compact side-quest block */
-.t-flagship.is-neutral { padding: 16px 28px 18px; }
-.t-flagship.is-neutral .f-title { font-size: 17px; margin: 8px 0 2px; }
-.t-flagship.is-neutral .f-narrative { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
 
 /* ── Tech Logo Band ─────────────────────────────────────────────────── */
 
@@ -691,16 +650,8 @@
   .t-sec-head { padding: 12px 12px; gap: 8px; }
   .t-hero { padding: 28px 14px 24px; gap: 24px; }
   .t-values-strip { padding: 12px 14px; }
-  .t-flagship { padding: 18px 14px 20px; }
-  .t-flagship .f-cols { grid-template-columns: 1fr; gap: 18px; }
-  .t-flagship .f-wordmark { height: 14px; }
-  .t-flagship .f-mark { height: 36px; width: 36px; }
-  .t-flagship.is-neutral { padding: 12px 14px 14px; }
+  .t-flagship { padding: 18px 14px; }
   .t-section:not(.t-hero-sec) { margin-top: 24px; }
-  .t-flagship.is-elgora .f-head,
-  .t-flagship.is-green .f-head { position: relative; top: auto; right: auto; }
-  .t-flagship.is-elgora .f-title,
-  .t-flagship.is-green .f-title { margin-top: 10px; }
   .t-history-row { padding: 22px 14px; gap: 14px; }
   .t-quals { padding: 20px 14px; gap: 20px; }
   .t-contact { padding: 20px 14px; }
@@ -711,50 +662,4 @@
   /* Hide secondary chrome on small screens */
   .t-values-strip { display: none; }
   .t-sec-head .hint { display: none; }
-}
-
-/* ── Flagship illustrations (loop.fun spiral) ─────────────────────── */
-
-.t-flagship.is-neutral {
-  /* colours read by LoopSpiral: the CV's own grays + the one accent */
-  --loop-accent: var(--t-accent);
-  --loop-trail: var(--t-fg-mute);
-  --loop-ink: var(--t-fg-dim);
-  --loop-muted: var(--t-fg-mute);
-  --loop-card: var(--t-bg-elev);
-}
-.t-flagship .f-title-mark {
-  display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
-  margin-right: 0.45em;
-  vertical-align: -0.2em;
-}
-.t-flagship.has-illustration { padding-right: 300px; min-height: 236px; }
-.t-flagship .f-illustration {
-  position: absolute;
-  right: 36px;
-  top: 50%;
-  width: 236px;
-  height: auto;
-  transform: translateY(-50%);
-  overflow: visible;
-}
-.t-flagship .f-illustration .loop-spiral-label {
-  font-family: var(--t-font-mono);
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-@media (max-width: 760px) {
-  .t-flagship.has-illustration { padding-right: 14px; min-height: 0; }
-  .t-flagship .f-illustration {
-    position: relative;
-    display: block;
-    right: auto;
-    top: auto;
-    transform: none;
-    width: min(220px, 70%);
-    margin: 4px auto 12px;
-  }
 }

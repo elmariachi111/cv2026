@@ -15,17 +15,24 @@ function qualLine(e) {
   return `- ${e.yr}: ${link(e.ttl, e.href)} (${e.where})`;
 }
 
+// "Senior Engineer at Molecule, since 2026"
+function flagshipRole(f) {
+  return [f.org ? `${f.role} at ${f.org}` : capitalize(f.role), f.since ? `since ${f.since}` : null]
+    .filter(Boolean)
+    .join(', ');
+}
+
 function flagshipSection(f) {
   const links = [`Website: ${urlLink(f.href)}`];
   if (f.docsHref && f.docsHref !== f.href) links.push(`${/github\.com/.test(f.docsHref) ? 'Code' : 'Docs'}: ${urlLink(f.docsHref)}`);
   return [
-    `### ${f.project}${f.org ? ` (${f.org})` : ''}`,
+    `### ${f.project}`,
     '',
-    links.join(' · '),
+    `${flagshipRole(f)} · ${links.join(' · ')}`,
     '',
-    f.headline ? `**${f.headline}**\n` : null,
-    f.narrative,
-    f.duties?.length ? `\n${f.dutiesLabel ?? 'Duties'}: ${f.duties.join(', ')}` : null,
+    f.pitch,
+    '',
+    ...f.points.map((p) => `- ${p}`),
     f.stack?.length ? `\n${capitalize(f.stackLabel ?? 'stack')}: ${f.stack.join(', ')}` : null,
     '',
   ];
@@ -98,11 +105,7 @@ export function renderLlmsTxt(cv) {
     '',
     '## Current work',
     '',
-    ...cv.flagships.map((f) => `- ${link(f.project, f.href)}: ${f.narrative}`),
-    '',
-    '## Current roles',
-    '',
-    ...cv.now.map((n) => `- ${link(n.name, n.href)}: ${n.role}`),
+    ...cv.flagships.map((f) => `- ${link(f.project, f.href)} (${flagshipRole(f)}): ${f.pitch}`),
     '',
     '## Contact',
     '',
@@ -123,10 +126,6 @@ export function renderLlmsFullTxt(cv) {
     '## Current work',
     '',
     ...cv.flagships.flatMap(flagshipSection),
-    '## Current roles',
-    '',
-    ...cv.now.map((n) => `- ${n.role}, ${link(n.name, n.href)}`),
-    '',
     '## Experience',
     '',
     ...cv.history.flatMap(historySection),
