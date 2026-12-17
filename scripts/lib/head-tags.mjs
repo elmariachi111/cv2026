@@ -5,7 +5,7 @@ import { escapeHtml } from './markdown-to-html.mjs';
 import { CV_FORMATS } from './resources.mjs';
 
 // Contacts that are public profiles of the same person (schema.org sameAs).
-const PROFILE_KEYS = new Set(['github', 'linkedin', 'bluesky', 'twitter']);
+const PROFILE_KEYS = new Set(['linkedin', 'x', 'github', 'bluesky']);
 
 // actual pixel size of the rendered image (1.91:1, rendered at 2x)
 export const OG_IMAGE_SIZE = { width: 2400, height: 1260 };
@@ -23,6 +23,10 @@ export function headTags(cv) {
     name('description', seo.description),
     name('author', cv.name),
     { tag: 'link', attrs: { rel: 'canonical', href: seo.url }, injectTo: 'head' },
+    // rendered from src-assets/pfp.png by scripts/render-icons.py
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }, injectTo: 'head' },
+    { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/icon-192.png', sizes: '192x192' }, injectTo: 'head' },
+    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }, injectTo: 'head' },
 
     // machine-readable versions of this page (llms.txt, markdown, JSON Resume, PDF)
     ...CV_FORMATS.map((f) => ({
@@ -66,7 +70,7 @@ export function headTags(cv) {
 
 /** schema.org ProfilePage describing the Person behind the CV. */
 export function jsonLd(cv) {
-  const current = cv.history[0];
+  const employer = cv.flagships.find((f) => f.job)?.org ?? cv.history[0].company;
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -80,14 +84,14 @@ export function jsonLd(cv) {
       jobTitle: cv.seo.shortTitle.split('—').pop().trim(),
       description: `${cv.tagline} ${cv.blurb}`,
       url: cv.seo.url,
-      image: absoluteUrl(cv, '/portrait.png'),
+      image: absoluteUrl(cv, '/portrait.jpg'),
       email: `mailto:${cv.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
-      worksFor: { '@type': 'Organization', name: current.company.replace(/\s*\(.*\)$/, '') },
+      worksFor: { '@type': 'Organization', name: employer },
       alumniOf: cv.education
         .filter((e) => /\b(master|bachelor|m\.eng|b\.sc|m\.sc)\b/i.test(e.ttl))
         .map((e) => ({ '@type': 'CollegeOrUniversity', name: e.where })),
-      knowsAbout: cv.skills.flatMap((c) => c.items.map((s) => s.name)),
+      knowsAbout: cv.skills.flatMap((c) => c.items),
       sameAs: cv.contacts.filter((c) => PROFILE_KEYS.has(c.k)).map((c) => c.href),
     },
   };

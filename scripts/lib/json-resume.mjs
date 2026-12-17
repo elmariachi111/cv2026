@@ -9,9 +9,8 @@ const NETWORKS = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
   bluesky: 'Bluesky',
-  twitter: 'X',
+  x: 'X',
   telegram: 'Telegram',
-  discord: 'Discord',
   signal: 'Signal',
   ens: 'ENS',
 };
@@ -42,9 +41,32 @@ function work(h) {
     position: h.role,
     startDate: isoDate(h.from),
     ...(h.to === 'now' ? {} : { endDate: isoDate(h.to) }),
-    summary: stripMarkdownLinks(h.desc),
-    highlights: h.label ? [h.label] : [],
+    highlights: h.points.map((p) => stripMarkdownLinks(p).replace(/\*\*/g, '')),
     keywords: h.tech,
+  };
+}
+
+const plain = (text) => stripMarkdownLinks(text).replace(/\*\*/g, '');
+
+function currentJob(f) {
+  return {
+    name: f.org,
+    position: f.role,
+    url: f.href,
+    startDate: f.since,
+    summary: plain(f.pitch),
+    highlights: (f.points ?? []).map(plain),
+    keywords: f.stack ?? [],
+  };
+}
+
+function earlierWork(e) {
+  return {
+    name: e.company,
+    position: e.role,
+    startDate: isoDate(e.from),
+    endDate: isoDate(e.to),
+    summary: stripMarkdownLinks(e.line),
   };
 }
 
@@ -60,16 +82,16 @@ export function renderJsonResume(cv) {
     basics: {
       name: cv.name,
       label: cv.seo.shortTitle.split('—').pop().trim(),
-      image: absoluteUrl(cv, '/portrait.png'),
+      image: absoluteUrl(cv, '/portrait.jpg'),
       email: cv.email,
       url: cv.seo.url,
       summary: `${cv.tagline} ${cv.blurb}`,
       location: { city: 'Berlin', countryCode: 'DE' },
-      profiles: cv.contacts
+      profiles: [...cv.contacts, ...cv.keys.filter((c) => c.v && c.href)]
         .filter((c) => NETWORKS[c.k])
         .map((c) => ({ network: NETWORKS[c.k], username: c.v.replace(/^@/, ''), url: c.href })),
     },
-    work: cv.history.map(work),
+    work: [...cv.flagships.filter((f) => f.job).map(currentJob), ...cv.history.map(work), ...cv.earlier.map(earlierWork)],
     education: cv.education.filter((e) => DEGREE.test(e.ttl)).map(education),
     awards: [...cv.education, ...cv.speaking]
       .filter((e) => AWARD.test(e.ttl))
@@ -82,16 +104,22 @@ export function renderJsonResume(cv) {
     })),
     skills: cv.skills.map((cat) => ({
       name: cat.title,
-      keywords: cat.items.map((s) => s.name),
+      keywords: cat.items,
     })),
     projects: cv.flagships.map((f) => ({
       name: f.project,
-      description: f.narrative,
+      description: plain(f.pitch),
+      highlights: (f.points ?? []).map(plain),
+      roles: [f.role],
       url: f.href,
-      ...(f.org ? { entity: f.org.replace(/^inside\s+/i, '') } : {}),
+      ...(f.since ? { startDate: f.since } : {}),
+      ...(f.org ? { entity: f.org } : {}),
       keywords: f.stack ?? [],
     })),
-    interests: [{ name: 'Operating principles', keywords: cv.principles }],
+    interests: [
+      { name: 'How I work', keywords: cv.principles },
+      { name: 'Cares about', keywords: cv.values },
+    ],
     meta: {
       canonical: absoluteUrl(cv, '/cv.json'),
       version: 'v1.0.0',

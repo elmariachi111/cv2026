@@ -2,9 +2,10 @@
 //   /llms.txt       short index: who, what, where to read more
 //   /llms-full.txt  the complete CV as one markdown document
 import { absoluteUrl } from './load-cv.mjs';
-import { CV_FORMATS } from './resources.mjs';
+import { CONTACT_FILES, CV_FORMATS } from './resources.mjs';
 
 const LLMS_FULL_PATH = '/llms-full.txt';
+const PROFILE_NAMES = { linkedin: 'LinkedIn', x: 'X', github: 'GitHub' };
 
 const join = (lines) => lines.filter((l) => l !== null && l !== undefined).join('\n') + '\n';
 const link = (text, href) => (href ? `[${text}](${href})` : text);
@@ -15,17 +16,33 @@ function qualLine(e) {
   return `- ${e.yr}: ${link(e.ttl, e.href)} (${e.where})`;
 }
 
-function flagshipSection(f) {
-  const links = [`Website: ${urlLink(f.href)}`];
-  if (f.docsHref && f.docsHref !== f.href) links.push(`${/github\.com/.test(f.docsHref) ? 'Code' : 'Docs'}: ${urlLink(f.docsHref)}`);
+// "Senior Engineer at Molecule, since 2026"
+function flagshipRole(f) {
+  return [f.org ? `${f.role} at ${f.org}` : capitalize(f.role), f.since ? `since ${f.since}` : null]
+    .filter(Boolean)
+    .join(', ');
+}
+
+// "Senior Engineer @ Molecule · 2026 – now · molecule.xyz · docs"; a venture's
+// org is already in its heading (molecule.xyz/elgora.ai)
+function flagshipMeta(f, print) {
+  const role = f.org && !f.parent ? `${f.role} @ ${f.org}` : capitalize(f.role);
+  const links = [urlLink(f.href)];
+  // full URLs, so they still read on paper
+  if (f.docsHref && f.docsHref !== f.href) links.push(urlLink(f.docsHref));
+  if (!print) links.push(...(f.links ?? []).map((l) => link(l.label, l.href)));
+  return [role, f.since ? `${f.since} – now` : null, ...links].filter(Boolean).join(' · ');
+}
+
+function flagshipSection(f, print) {
   return [
-    `### ${f.project}${f.org ? ` (${f.org})` : ''}`,
+    `### ${f.parent ? `${f.parent.name}/` : ''}${f.project}`,
     '',
-    links.join(' · '),
+    flagshipMeta(f, print),
     '',
-    f.headline ? `**${f.headline}**\n` : null,
-    f.narrative,
-    f.duties?.length ? `\n${f.dutiesLabel ?? 'Duties'}: ${f.duties.join(', ')}` : null,
+    f.pitch,
+    '',
+    ...(f.points ?? []).map((p) => `- ${p}`),
     f.stack?.length ? `\n${capitalize(f.stackLabel ?? 'stack')}: ${f.stack.join(', ')}` : null,
     '',
   ];
@@ -38,20 +55,19 @@ function historySection(h) {
     '',
     `${period} (${h.dur})`,
     '',
-    h.desc,
+    ...h.points.map((p) => `- ${p}`),
     '',
     `Tech: ${h.tech.join(', ')}`,
     '',
   ];
 }
 
-function skillSection(cat) {
-  return [
-    `### ${capitalize(cat.title)}`,
-    '',
-    ...cat.items.map((s) => `- ${s.name}: ${s.yrs} years, self-rated ${s.level}/5`),
-    '',
-  ];
+function earlierLine(e) {
+  return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${e.line}`;
+}
+
+function skillLine(cat) {
+  return `- **${capitalize(cat.title)}:** ${cat.items.join(', ')}`;
 }
 
 function capitalize(s) {
@@ -73,9 +89,53 @@ function facts(cv) {
     `- Writing code since: ${cv.codingSince}`,
     `- Website: ${urlLink(cv.seo.url)}`,
     `- Email: ${cv.email}`,
-    `- Roles: ${cv.roles.join(' · ')}`,
-    `- Operating principles: ${cv.principles.join(', ')}`,
+    `- Follow: ${cv.contacts.filter((c) => c.primary).map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)).join(' · ')}`,
+    `- How I work: ${cv.principles.join('; ')}`,
+    `- Cares about: ${cv.values.join('; ')}`,
   ];
+}
+
+// Header of the full CV (cv.md, llms-full.txt, PDF): mirrors the page's hero
+function fullHeader(cv) {
+  const primary = cv.contacts.filter((c) => c.primary);
+  return [
+    `# ${cv.name}`,
+    '',
+    `${cv.title} · ${cv.location}`,
+    '',
+    `> ${cv.dek}`,
+    '',
+    [
+      urlLink(cv.seo.url),
+      link(cv.email, `mailto:${cv.email}`),
+      ...primary.map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)),
+    ].join(' · '),
+    '',
+    `**How I work:** ${cv.principles.join(' · ')}`,
+    '',
+    `**Cares about:** ${cv.values.join(' · ')}`,
+    '',
+  ];
+}
+
+// contacts not already in the header
+function otherContacts(cv) {
+  return [
+    ...cv.contacts.filter((c) => !c.primary && c.k !== 'email').map((c) => `- ${c.k}: ${link(c.v, c.href)}`),
+    ...publicAddresses(cv).map(([k, v, href]) => `- ${k}: ${link(v, href)}`),
+  ];
+}
+
+/** ENS name, Ethereum address and PGP fingerprint from cv.keys (the ssh key stays on the page). */
+function publicAddresses(cv) {
+  const ens = cv.keys.find((x) => x.k === 'ens');
+  const eth = cv.keys.find((x) => x.k === 'eth' && x.v);
+  const pgp = cv.keys.find((x) => x.k === 'pgp' && x.v);
+  return [
+    ens && ['ens', ens.v, ens.href],
+    eth && ['ethereum', eth.v, `https://etherscan.io/address/${eth.v}`],
+    pgp && ['pgp', pgp.fingerprint, absoluteUrl(cv, '/.well-known/keys/pgp.asc')],
+  ].filter(Boolean);
 }
 
 /** Short llms.txt index. */
@@ -95,18 +155,16 @@ export function renderLlmsTxt(cv) {
     ...CV_FORMATS.filter((f) => f.path !== '/llms.txt').map(
       (f) => `- ${link(f.path.slice(1), absoluteUrl(cv, f.path))}: ${f.title}`,
     ),
+    ...CONTACT_FILES.map((f) => `- ${link(f.path.slice(1), absoluteUrl(cv, f.path))}: ${f.title}`),
     '',
     '## Current work',
     '',
-    ...cv.flagships.map((f) => `- ${link(f.project, f.href)}: ${f.narrative}`),
-    '',
-    '## Current roles',
-    '',
-    ...cv.now.map((n) => `- ${link(n.name, n.href)}: ${n.role}`),
+    ...cv.flagships.map((f) => `- ${link(f.project, f.href)} (${flagshipRole(f)}): ${f.pitch}`),
     '',
     '## Contact',
     '',
     ...cv.contacts.map((c) => `- ${link(`${c.k}: ${c.v}`, c.href)}`),
+    ...publicAddresses(cv).map(([k, v, href]) => `- ${link(`${k}: ${v}`, href)}`),
     '',
     '## Optional',
     '',
@@ -114,39 +172,38 @@ export function renderLlmsTxt(cv) {
   ]);
 }
 
-/** Complete CV as a single markdown document (llms-full.txt). */
-export function renderLlmsFullTxt(cv) {
+/**
+ * Complete CV as a single markdown document (llms-full.txt, cv.md).
+ * `print: true` is the PDF variant: flagships with `pdf: false` are left out.
+ */
+export function renderLlmsFullTxt(cv, { print = false } = {}) {
+  const flagships = print ? cv.flagships.filter((f) => f.pdf !== false) : cv.flagships;
   return join([
-    ...intro(cv),
-    ...facts(cv),
-    '',
+    ...fullHeader(cv),
     '## Current work',
     '',
-    ...cv.flagships.flatMap(flagshipSection),
-    '## Current roles',
+    ...flagships.flatMap((f) => flagshipSection(f, print)),
+    '## Skills',
     '',
-    ...cv.now.map((n) => `- ${n.role}, ${link(n.name, n.href)}`),
+    ...cv.skills.map(skillLine),
     '',
     '## Experience',
     '',
     ...cv.history.flatMap(historySection),
-    '## Skills',
+    '### Earlier',
     '',
-    ...cv.skills.flatMap(skillSection),
-    '## Education & recognition',
+    ...cv.earlier.map(earlierLine),
     '',
-    ...cv.education.map(qualLine),
+    '## Education & speaking',
     '',
-    '## Speaking & community',
-    '',
-    ...cv.speaking.map(qualLine),
+    ...[...cv.education, ...cv.speaking].map(qualLine),
     '',
     '## Publications',
     '',
     ...cv.publications.map(qualLine),
     '',
-    '## Contact',
+    '## Elsewhere',
     '',
-    ...cv.contacts.map((c) => `- ${c.k}: ${link(c.v, c.href)}`),
+    ...otherContacts(cv),
   ]);
 }

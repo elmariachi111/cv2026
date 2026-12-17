@@ -1,26 +1,13 @@
-// Single source of truth for CV content is root cv-data.jsx.
-// This module loads that file's source via Vite's ?raw import and evaluates it
-// in a sandbox, so the standalone CV.html page (classic script + window.CV)
-// and the Vite app share ONE data file that can never drift.
-//
-// Why not `import { CV } from '../../cv-data.jsx'`? babel-standalone on the
-// standalone page transpiles text/babel scripts as CommonJS: an `export {}`
-// statement in the shared file becomes `exports.CV = CV`, which throws
-// "exports is not defined" in classic script scope (verified in a real
-// browser). Keeping cv-data.jsx free of module syntax and evaluating the raw
-// text here is the only shape that works for BOTH consumers.
+// Single source of truth for CV content is root cv-data.jsx, a plain script
+// that assigns window.CV. This module loads its source via Vite's ?raw import
+// and evaluates it in a sandbox; scripts/lib/load-cv.mjs does the same in Node
+// for the build-time generators (llms.txt, cv.json, cv.pdf, …).
 import raw from '../../cv-data.jsx?raw';
 
-export interface SkillItem {
-  name: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  yrs: string;
-}
-
+/** a keyword line, e.g. infrastructure: Terraform, Packer, … */
 export interface SkillCategory {
-  id: string;
   title: string;
-  items: SkillItem[];
+  items: string[];
 }
 
 export interface HistoryEntry {
@@ -31,11 +18,22 @@ export interface HistoryEntry {
   logoImage?: string;
   company: string;
   role: string;
-  desc: string;
+  /** what I did; **bold** marks the keyword, [text](url) links */
+  points: string[];
   tech: string[];
+  /** alt text / caption for the photo */
   label?: string;
   image?: string;
   imagePosition?: string;
+}
+
+/** an older role, shown as one line */
+export interface EarlierEntry {
+  from: string;
+  to: string;
+  company: string;
+  role: string;
+  line: string;
 }
 
 export interface QualEntry {
@@ -49,34 +47,35 @@ export interface ContactEntry {
   k: string;
   v: string;
   href: string;
-}
-
-export interface NowEntry {
-  name: string;
-  role: string;
-  href: string;
+  /** highlighted, listed first */
+  primary?: boolean;
 }
 
 export interface Flagship {
-  tone: 'accent' | 'elgora' | 'green' | 'neutral';
-  label: string;
-  logo?: string;
-  mark?: string;
-  /** small inline mark set before the project title, e.g. 'loop-mark' */
-  titleMark?: 'loop-mark';
-  /** animated illustration on the right of the block, e.g. 'loop-spiral' */
-  illustration?: 'loop-spiral';
-  image?: string;
   project: string;
-  org?: string;
   href: string;
   docsHref?: string;
   /** link text for docsHref, instead of the bare URL */
   docsLabel?: string;
-  headline?: string;
-  narrative: string;
-  dutiesLabel?: string;
-  duties?: string[];
+  /** my role, e.g. 'Senior Engineer' or 'side quest' */
+  role: string;
+  /** more footer links after href / docsHref, e.g. { label: 'cli', href } */
+  links?: { label: string; href: string }[];
+  /** venture of another listed project: shown as a path prefix (molecule.xyz/elgora.ai) */
+  parent?: { name: string; href: string };
+  /** organisation the role is with, if not the project itself */
+  org?: string;
+  since?: string;
+  /** my current employer: also heads the experience list in cv.json / PDF */
+  job?: boolean;
+  /** false: shown on the site, left out of the PDF */
+  pdf?: boolean;
+  /** half-height panel: pitch + stack only */
+  compact?: boolean;
+  /** what the project is; **bold** marks a keyword */
+  pitch: string;
+  /** what I do there; **bold** marks the keyword */
+  points?: string[];
   stackLabel?: string;
   stack?: string[];
 }
@@ -96,23 +95,40 @@ export interface CVData {
   seo: SeoMeta;
   name: string;
   handle: string;
+  /** job title under the name (hero, PDF header) */
+  title: string;
   tagline: string;
   blurb: string;
   location: string;
   email: string;
   site: string;
-  birthYear: number;
   codingSince: number;
-  roles: string[];
+  /** how I work: the inverted bar under the hero */
   principles: string[];
+  /** hero subheadline; **bold** marks the highlight */
+  dek: string;
+  /** what I care about beyond work: the ID card's "cares" row */
+  values: string[];
   flagships: Flagship[];
-  now: NowEntry[];
   skills: SkillCategory[];
   history: HistoryEntry[];
+  earlier: EarlierEntry[];
   education: QualEntry[];
   publications: QualEntry[];
   speaking: QualEntry[];
   contacts: ContactEntry[];
+  /** public key material under the ID card; empty v = placeholder (dev only) */
+  keys: KeyEntry[];
+}
+
+export interface KeyEntry {
+  /** 'ens' | 'eth' | 'ssh' | … */
+  k: string;
+  v: string;
+  href?: string;
+  /** pgp: key algorithm and full fingerprint, shown instead of the key */
+  algo?: string;
+  fingerprint?: string;
 }
 
 // Evaluate the classic script's source once. It ends with `window.CV = CV`,
@@ -127,5 +143,4 @@ function loadCV(): CVData {
 }
 
 export const CV: CVData = loadCV();
-export const BIRTH_YEAR = CV.birthYear;
 export const CODING_SINCE = CV.codingSince;

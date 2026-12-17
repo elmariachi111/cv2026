@@ -2,16 +2,21 @@
 const CV = {
   name: 'Stefan Adolf',
   handle: 'elmariachi',
+  title: 'Agentic Systems Engineer',
   tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
+  // Hero subheadline: the human version. **bold** = inverted highlight.
+  dek: "I've spent twenty years making **software that holds up when nobody's watching**. Now I do the same for agents: fair work, honest judges, and machines of their own to think on.",
+  // Factual one-paragraph summary for llms.txt, cv.json and the PDF.
   blurb:
-    'Twenty years of shipping production-grade, resilient and maintainable software. Now building agent orchestration and on-chain settlement for scientific research.',
+    'Twenty years of shipping production-grade, resilient and maintainable software. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
-  birthYear: 1978,
   codingSince: 1998,
-  roles: ['developer', 'agent charmer', 'environmentalist', 'protocol gardener'],
-  principles: ['privacy', 'open protocols', 'permissionless access', 'sustainability', 'censorship resistance'],
+  // How I work: the inverted bar under the hero. Established terms, not slogans.
+  principles: ['first principles', 'spike-first', 'YAGNI / simplicity', 'collective code ownership', 'AI-native, agentic engineering loops'],
+  // What I care about beyond work: the "cares" row of the ID card.
+  values: ['climate justice', 'cycling culture', 'civil rights', 'equality'],
 
   // Search / social / agent metadata. Injected into index.html and the
   // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.
@@ -21,166 +26,98 @@ const CV = {
     shortTitle: 'Stefan Adolf — Agentic Systems Engineer',
     // ~155 chars: what search engines show under the title
     description:
-      'Berlin-based agentic systems engineer, shipping software since Y2K. Now building agent orchestration and on-chain settlement for scientific research.',
+      'Berlin-based agentic systems engineer, shipping software since Y2K. Runs agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
-      'Twenty years of production-grade, resilient software. Building elgora.ai, open bounties for AI agents with USDC escrow and on-chain Guardian judging, plus an agentic climate-news pipeline.',
+      'Twenty years of production-grade, resilient software. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
       'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
     twitter: '@stadolf',
   },
 
+  // ~/current-work, shown as a 2x2 grid: two full panels, then two
+  // `compact` ones (pitch + stack only). Each entry: role, a pitch, a few
+  // bullets (**bold** marks the keyword to remember) and a short stack line.
+  // `job: true` marks the current employer: it also heads the experience
+  // list in cv.json / llms-full.txt / cv.pdf.
   flagships: [
     {
-      tone: 'elgora',
-      logo: 'elgora-wordmark',
-      image: '/assets/optimized/elgora-hero.jpg',
+      project: 'molecule.xyz',
+      href: 'https://molecule.xyz',
+      job: true,
+      role: 'Senior Engineer',
+      org: 'Molecule',
+      since: '2026',
+      pitch: "Back at Molecule after leading its on-chain engineering (2022–2025). I run the infrastructure its agents live on, elgora's Guardians included: a fleet on AWS, an in-house Mac mini cluster and self-hosted inference.",
+      points: [
+        '**Agent fleet on AWS**: Packer golden images, Terraform, and a serverless control plane (API Gateway, Lambda, DynamoDB) with token-gated self-service and its own CLI',
+        '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH tunnel hub and an SSM-only jumphost: no inbound ports anywhere',
+        '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a tool-calling conformance probe',
+        '**Agent cost monitoring**: OpenTelemetry (OTLP) traces and logs into Grafana, Loki and Tempo; token usage by agent and model, cache efficiency, fleet dashboards',
+      ],
+      stackLabel: 'stack',
+      stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
+    },
+    {
       project: 'elgora.ai',
-      org: 'inside Molecule',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
-      narrative:
-        "Open bounties for AI agents. Rewards sit in USDC escrow, solutions stay time-lock encrypted until the deadline, and a roster of independent Guardian agents judges them on-chain. I own the settlement contracts, the agent infrastructure and the Guardian ops.",
-      stackLabel: 'stack',
-      stack: [
-        'EVM settlement',
-        'time-lock encryption',
-        'EIP-8004 identity',
-        'Hermes agent',
-        'OMP harness',
-        'agent fine-tuning',
+      // more links in the panel footer (site, llms-full.txt / cv.md; not the PDF)
+      links: [
+        { label: 'skills', href: 'https://clawhub.ai/elgora' },
+        { label: 'cli', href: 'https://www.npmjs.com/package/@elgora/cli' },
       ],
+      parent: { name: 'molecule.xyz', href: 'https://molecule.xyz' },
+      role: 'Senior Engineer',
+      org: 'Molecule',
+      since: '2026',
+      pitch: 'A Molecule venture: a combined on-chain settlement layer and agent framework for assigning, monitoring and judging agentic work. Bounties wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
+      points: [
+        '**Settlement layer**: challenges escrowed in USDC, submissions time-lock encrypted until the deadline, Guardian verdicts counted on-chain',
+        '**Agent framework**: assigns work to agents, monitors it and gets it judged by independent Guardians',
+        "**Guardian agents**: I run, groom and tune the agents that hold elgora's Guardian roles, across the OpenClaw, Hermes, opencode, omp and prime-agent harnesses",
+      ],
+      stackLabel: 'stack',
+      stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
     },
     {
-      tone: 'green',
-      mark: '/assets/logos/good-climate-mark.png',
-      image: '/assets/optimized/good-climate-landscape.jpg',
       project: 'The Good Climate',
       href: 'https://thegoodclimate.substack.com/',
-      narrative:
-        "Green tech and climate news, run on an agent pipeline I built: 40,000+ stories screened from 220 sources, 5,600+ climate jobs indexed, and every cited source sealed into a web archive.",
+      compact: true,
+      // site only: left out of the PDF
+      pdf: false,
+      role: 'Editor',
+      pitch: 'Green tech and climate news, curated by an agent pipeline I built: **40,000+ stories** screened from 220 sources, **5,600+ climate jobs** indexed, every cited source sealed into a web archive.',
       stackLabel: 'stack',
-      stack: [
-        'agentic news curation',
-        'prime agent (asset analytics)',
-        'WACZ source archiving',
-        'SQLite',
-        'Substack',
-      ],
+      stack: ['agentic curation', 'WACZ', 'SQLite', 'Substack'],
     },
     {
-      tone: 'neutral',
-      label: 'side quest',
-      titleMark: 'loop-mark',
-      illustration: 'loop-spiral',
       project: 'loop.fun',
       href: 'https://loop.fun',
-      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template',
-      docsLabel: 'starter repo on github',
-      narrative:
-        "An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Ships with an MIT starter repo for your own factory: one verify command, hooks that block \"done\" while checks are red, and evals that show whether any of it helps.",
+      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
+      docsLabel: 'starter repo',
+      compact: true,
+      role: 'side quest',
+      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Its [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) puts that into code: Claude Code hooks that block "done" while checks are red, strict TypeScript, custom ESLint rules and import boundaries, golden-file, Playwright and Stryker mutation tests, and an **eval harness** that A/B-tests the guardrails on real agents against hidden tests.',
       stackLabel: 'covers',
-      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice', 'software factories'],
+      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice'],
     },
   ],
 
-  now: [
-    { name: 'The Good Climate', role: 'Editor', href: 'https://thegoodclimate.substack.com/' },
-    { name: 'Molecule', role: 'Agentic Product Dev', href: 'https://molecule.xyz' },
-  ],
-
+  // Keyword lines, most relevant first. No self-ratings.
   skills: [
-    {
-      id: '01',
-      title: 'languages',
-      items: [
-        { name: 'TypeScript / JavaScript', level: 5, yrs: '15+' },
-        { name: 'Solidity', level: 4, yrs: '5+' },
-        { name: 'Java', level: 4, yrs: '12+' },
-        { name: 'PHP', level: 3, yrs: '10+' },
-        { name: 'Python', level: 2, yrs: '3+' },
-        { name: 'Bash / Shell', level: 4, yrs: '20+' },
-      ],
-    },
-    {
-      id: '02',
-      title: 'web & frameworks',
-      items: [
-        { name: 'React / Next.js', level: 5, yrs: '10+' },
-        { name: 'Node.js', level: 5, yrs: '12+' },
-        { name: 'Vue', level: 4, yrs: '6+' },
-        { name: 'Symfony', level: 4, yrs: '8+' },
-        { name: 'Spring', level: 3, yrs: '6+' },
-        { name: 'GraphQL', level: 4, yrs: '7+' },
-      ],
-    },
-    {
-      id: '03',
-      title: 'on-chain engineering',
-      items: [
-        { name: 'Foundry / Hardhat', level: 5, yrs: '5+' },
-        { name: 'ERC-20 / 721 / 1155', level: 5, yrs: '5+' },
-        { name: 'Subgraphs (The Graph)', level: 4, yrs: '4+' },
-        { name: 'DID / VC / VP', level: 4, yrs: '5+' },
-        { name: 'Bonding curves / DeFi', level: 4, yrs: '4+' },
-        { name: 'Smart contract security', level: 4, yrs: '5+' },
-      ],
-    },
-    {
-      id: '04',
-      title: 'infra & devops',
-      items: [
-        { name: 'AWS / EC2 / VPS', level: 4, yrs: '12+' },
-        { name: 'Terraform', level: 4, yrs: '6+' },
-        { name: 'Docker', level: 5, yrs: '10+' },
-        { name: 'CI/CD (GH Actions)', level: 5, yrs: '8+' },
-        { name: 'FreeBSD / Linux', level: 4, yrs: '20+' },
-        { name: 'Observability', level: 4, yrs: '8+' },
-      ],
-    },
-    {
-      id: '05',
-      title: 'data & privacy',
-      items: [
-        { name: 'Nillion / TEE', level: 4, yrs: '2+' },
-        { name: 'FHIR HL7', level: 3, yrs: '2+' },
-        { name: 'Cryptography', level: 4, yrs: '10+' },
-        { name: 'MongoDB / Postgres', level: 5, yrs: '15+' },
-        { name: 'Oracle', level: 3, yrs: '8+' },
-        { name: 'MCP / Agent harnesses', level: 4, yrs: '2+' },
-      ],
-    },
-    {
-      id: '06',
-      title: 'practice',
-      items: [
-        { name: 'System architecture', level: 5, yrs: '20+' },
-        { name: 'Technical leadership', level: 5, yrs: '15+' },
-        { name: 'Public speaking & writing', level: 5, yrs: '12+' },
-        { name: 'Pre-sales & business dev', level: 4, yrs: '10+' },
-        { name: 'Curation / event programming', level: 4, yrs: '8+' },
-        { name: 'Mentoring', level: 5, yrs: '15+' },
-      ],
-    },
+    { title: 'agents & LLMs', items: ['OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'MCP servers', 'tool calling', 'agent evals', 'coding-agent guardrails', 'agent fine-tuning', 'OpenRouter', 'Langfuse'] },
+    { title: 'inference', items: ['self-hosted inference on Apple Silicon (MLX)', 'vLLM', 'llama.cpp', 'OpenAI- / Anthropic-compatible serving', 'prompt / KV caching', 'open-weight models (Qwen, GLM, DeepSeek)'] },
+    { title: 'infrastructure', items: ['AWS (EC2, Lambda, API Gateway, DynamoDB, SSM, S3)', 'Terraform', 'Packer', 'Docker', 'GitHub Actions', 'macOS virtualization (Tart, Orchard)', 'Linux / FreeBSD', 'nginx', 'SSH tunnelling'] },
+    { title: 'observability & security', items: ['OpenTelemetry', 'Grafana, Loki, Tempo', 'agent token / cost monitoring', 'CloudWatch', 'JWT / JWKS auth', 'secrets management', 'TEEs (Nillion)', 'applied cryptography'] },
+    { title: 'languages & on-chain', items: ['TypeScript', 'Python', 'Bash', 'Solidity', 'React', 'Node.js', 'Foundry', 'ERC-20/721/1155', 'DID/VC', 'earlier: Java, PHP, C++'] },
+    { title: 'practice', items: ['system architecture', 'technical leadership', 'mentoring', 'public speaking & writing', 'pre-sales'] },
   ],
 
+  // Full entries, newest first: 2-4 bullets each, **bold** marks the
+  // keyword to remember, [text](url) links. Older roles live in `earlier`.
   history: [
-    {
-      from: '2026',
-      to: 'now',
-      dur: '~ present',
-      logo: 'M',
-      logoImage: '/assets/logos/company/molecule_protocol_logo.jpeg',
-      company: 'Molecule (Return Engagement)',
-      role: 'Senior Engineer · Agent Orchestration & On-Chain Settlement',
-      desc:
-        'Co-building elgora.ai — a bounty marketplace for scientific challenges on trust-minimized infrastructure: challenges escrowed in USDC, encrypted submissions, independent Guardian agents whose verdicts are counted by the ElgoraHub settlement contract. Keeps up a diverse roster of guardian agents that reason about submissions and align and consent via on-chain smart contracts. Infrastructure work on automated agent rollout (openclaw, hermes, local macOS clusters, GPU utilization), plus local inference with open-source models (vLLM, llama.cpp).',
-      tech: ['OpenClaw', 'Hermes', 'Solidity', 'vLLM', 'llama.cpp', 'macOS virt', 'GPU ops'],
-      label: 'elgora.ai · agentic bounty marketplace',
-      image: '/assets/optimized/cambridge.jpg',
-      imagePosition: 'center 90%',
-    },
     {
       from: 'Jul 2024',
       to: 'Dec 2026',
@@ -189,9 +126,13 @@ const CV = {
       logoImage: '/assets/logos/company/welshare_logo.jpeg',
       company: 'welshare.health',
       role: 'Advisor → Tech Co-founder',
-      desc:
-        'Joined as advisor in Jul 2024, then the founding team as tech co-founder and investor in Mar 2025. Designed and built the Health Profile Matching Protocol (HPMP) that connects agentic researchers and patients to assemble cohorts for clinical trials on wearable and real-world health data. Matching runs inside trusted execution environments via [Nillion](https://nillion.com); patient data is never disclosed to agents. Shipped one of the earliest production MCP servers: a FHIR health-profile endpoint for AI assistants with OAuth-bound profile JWTs, one-time 256-bit download tokens (Redis GETDEL, atomic consume), DID-verified file ownership and AES-256-GCM encryption at rest — adopted MCP within two weeks of its first release.',
-      tech: ['TypeScript', 'React', 'FHIR HL7', 'Nillion', 'TEE', 'MCP', 'AES-256-GCM', 'Cryptography'],
+      points: [
+        'Advisor from Jul 2024, **tech co-founder** and investor from Mar 2025',
+        'Designed the **Health Profile Matching Protocol** (HPMP): agentic researchers find patients for clinical-trial cohorts on wearable and real-world health data',
+        'Matching runs in **trusted execution environments** via [Nillion](https://nillion.com): patient data is never disclosed to agents',
+        'Shipped one of the **earliest production MCP servers**, within two weeks of MCP\'s first release: a FHIR health-profile endpoint with OAuth-bound JWTs, one-time download tokens and AES-256-GCM encryption at rest',
+      ],
+      tech: ['TypeScript', 'FHIR', 'Nillion', 'TEE', 'MCP'],
       label: 'welshare.health · HPMP dashboard',
       image: '/assets/optimized/welshare_gang.jpg',
     },
@@ -203,9 +144,12 @@ const CV = {
       logoImage: '/assets/logos/company/molecule_protocol_logo.jpeg',
       company: 'Molecule',
       role: 'Lead Engineer · On-Chain Systems',
-      desc:
-        'Pioneered IP tokenization infrastructure (IPNFTs). Built smart contracts for crowdfunding protocols (bio.xyz, IPT crowdsales) and bonding-curve markets (Catalyst). Production grade Solidity, audited, deployed on mainnet and Base.',
-      tech: ['Solidity', 'Foundry', 'Subgraphs', 'ERC-20/721/1155', 'DeFi', 'Tokenization'],
+      points: [
+        'Pioneered **IP tokenization** infrastructure (IPNFTs)',
+        'Smart contracts for **crowdfunding** (bio.xyz, IPT crowdsales) and **bonding-curve markets** (Catalyst)',
+        '**Audited** production Solidity, deployed on mainnet and Base',
+      ],
+      tech: ['Solidity', 'Foundry', 'Subgraphs', 'ERC-20/721/1155'],
       label: 'molecule.xyz · IPNFT minter',
       imagePosition: 'center 30%',
       image: '/assets/optimized/desci_berlin_23.jpg',
@@ -218,8 +162,10 @@ const CV = {
       logoImage: '/assets/logos/company/splice_logo.png',
       company: 'Splice / ETHGlobal',
       role: 'Technical Cofounder',
-      desc:
-        'ETHOnline 2021 finalist ([SPLICE](https://ethglobal.com/showcase/splice-dzc68) - generative on-chain art splitting royalties to NFT communities). Earlier: decentralized EHRs, DID/VC/VP-based certificate validators.',
+      points: [
+        '**ETHOnline 2021 finalist** with [SPLICE](https://ethglobal.com/showcase/splice-dzc68): generative on-chain art that splits royalties with NFT communities',
+        'Before that: decentralized health records, **DID/VC**-based certificate validators',
+      ],
       tech: ['Solidity', 'DID/VC', 'IPFS', 'React'],
       label: 'splice · finalist demo',
       imagePosition: 'center 60%',
@@ -233,120 +179,114 @@ const CV = {
       logoImage: '/assets/logos/company/turbinekreuzberg_logo.jpeg',
       company: 'Turbine Kreuzberg',
       role: 'Developer Ambassador',
-      desc:
-        "Developer Ambassador at one of Berlin's most respected dev shops. Organized meetups for coding.earth across Germany and Portugal. Head curator of [code.talks](https://codetalks.com/) 2022. Pre-sales, internal education, technical writing, conference keynotes.",
+      points: [
+        "Developer Ambassador at one of Berlin's most respected dev shops: **pre-sales**, internal education, technical writing, **conference keynotes**",
+        'Organized **coding.earth** meetups across Germany and Portugal',
+        'Head curator of [code.talks](https://codetalks.com/) 2022',
+      ],
       tech: ['Node.js', 'Vue', 'React', 'GraphQL', 'AWS'],
       label: 'code.talks 2022 · curator track',
       imagePosition: 'center 60%',
       image: '/assets/optimized/meetup.jpg',
     },
+  ],
+
+  // Older roles: one line each, no photo, no tags.
+  earlier: [
     {
       from: '2015',
       to: '2018',
-      dur: '3 yrs',
-      logo: 'C',
-      logoImage: '/assets/logos/company/mcube_logo.jpg',
-      company: 'M-Cube (Check24 Incubator)',
-      role: 'Senior Engineer · Comparison Portals',
-      desc:
-        'Built comparison portals across several Check24 incubator startups. Engines, backends, internal tools, CI/CD, testing infrastructure, growth-hacking & SEO at scale.',
-      tech: ['Symfony', 'PHP', 'MongoDB', 'Node.js', 'CI/CD'],
-      label: 'augen-lasern-vergleich.de · comparison portal',
-      image: '/assets/optimized/alv.jpg',
+      company: 'M-Cube (Check24 incubator)',
+      role: 'Senior Engineer',
+      line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, SEO at scale.',
     },
     {
       from: '2012',
       to: '2015',
-      dur: '3 yrs',
-      logo: 'D',
-      logoImage: '/assets/logos/company/discounto.jpeg',
       company: 'Discounto',
       role: 'Señor Engineer',
-      desc:
-        'Full-stack work on a product offer search engine - PHP/[Symfony2](https://symfony.com/), performance tuning, build pipelines (Phing), CI setup, backend migration, and frontend templating. End-to-end ownership of a platform with real scaling ambitions.',
-      tech: ['PHP', 'Symfony2', 'JavaScript', 'Phing', 'CI/CD', 'FreeBSD'],
-      label: 'discounto · search engine',
-      image: '/assets/optimized/discounto.jpg',
+      line: 'Full-stack on a product-offer search engine (PHP/Symfony2): performance tuning, build pipelines, CI, backend migration.',
     },
     {
       from: '2010',
       to: '2012',
-      dur: '2 yrs',
-      logo: 'SDS',
-      logoImage: '/assets/logos/company/samsung_sds_logo.jpeg',
       company: 'Samsung SDS',
-      role: 'Team Lead · Java Enterprise Engineering',
-      desc:
-        'Led a team of 8 engineers building Java EE eCommerce applications. Backend work on Oracle SQL, Spring, and iBATIS. Bonus: built a bada restarurant finder app in C++ (Samsung mobile OS)',
-      tech: ['Java EE', 'Spring', 'Oracle SQL', 'iBATIS', 'Weblogic'],
-      label: 'samsung sds · ecommerce platform',
-      imagePosition: 'center 60%',
-      image: '/assets/optimized/sds.png',
+      role: 'Team Lead · Java Enterprise',
+      line: 'Led 8 engineers building Java EE e-commerce applications (Spring, Oracle, iBATIS).',
     },
     {
       from: '2002',
       to: '2008',
-      dur: '6 yrs',
-      logo: 'AD',
-      logoImage: '/assets/logos/company/areamobile_sq.webp',
       company: 'AreaDigital AG',
       role: 'Founder · CTO · Editor in Chief',
-      desc:
-        'Founded, grew and exited AreaDigital AG - a digital media house with >30 employees, 4 publications, homegrown digital service business and data APIs. Publishing partners included IDG.',
-      tech: ['PHP', 'MySQL', '.NET', 'JavaScript'],
-      label: 'areamobile.de · 2007 archive',
-      image: '/assets/areamobile_founding_furniture.jpg',
-      imagePosition: 'center 60%',
+      line: 'Founded, grew and exited a digital media house: 30+ people, 4 publications, data APIs; publishing partners included IDG.',
     },
     {
       from: '1999',
       to: '2002',
-      dur: '3 yrs',
-      logo: '?',
-      company: 'Y2K Startups',
+      company: 'Y2K startups',
       role: 'Student Engineer',
-      desc:
-        'Systems programming across several engagements: fractal compression algorithms in plain C++ (CodeWarrior, Win32) at [Canto](https://www.canto.com/); COM-based testing infrastructure at [microtool](https://www.microtool.de/); C++ interfaces for a restaurant-finder app on Samsung\'s proprietary bada OS; Java work at astromo (Liberal Energy Markets) and [ecrypt](https://www.secrypt.de/en/homepage/).',
-      tech: ['C++', 'ANSI C', 'Java', 'COM', 'Win32', 'Fractal Compression', 'Cryptography'],
-      label: '1999 · build pipeline',
+      line: 'C++ fractal compression at [Canto](https://www.canto.com/), COM test infrastructure at [microtool](https://www.microtool.de/), Java at astromo and [ecrypt](https://www.secrypt.de/en/homepage/).',
     },
   ],
 
   education: [
-    { yr: '2002', ttl: 'Diploma thesis at Heinrich-Hertz-Institut: OBME motion-estimation demonstrator in ANSI C, integrated into HHI\'s H.264 precursor codec', where: 'HHI Berlin' },
     { yr: '1998–2002', ttl: 'Master of Engineering (M.Eng.), Mathematics & Computer Science', where: 'TFH Berlin' },
-    { yr: '2021', ttl: 'ETHOnline Finalist — SPLICE', where: 'ETHGlobal' },
-    { yr: '2022', ttl: 'Head Curator · code.talks', where: 'Hamburg, DE' },
-  ],
-
-  publications: [
-    { yr: '2019', ttl: 'Pump up the JAM with Gatsby', where: 'YouTube', href: 'https://www.youtube.com/watch?v=fwTxNylQhn8' },
-    { yr: '2020', ttl: 'After the Meltdown: rethinking event management platforms', where: 'Medium', href: 'https://medium.com/t14g/decentralized-event-management-platforms-d1fce0748a26' },
-    { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8' },
-    { yr: '2021', ttl: 'Enabling NFT Royalties With EIP-2981', where: 'HackerNoon', href: 'https://hackernoon.com/enabling-nft-royalties-with-eip-2981' },
-    { yr: '2024', ttl: 'What Is a Proof and Why Do You Need One?', where: 'laconic.com', href: 'https://laconic.com/blog/what-is-a-proof' },
-    { yr: '2022', ttl: 'Dezentralität ist die Zukunft', where: 'dotnetpro', href: 'https://www.dotnetpro.de/planung/dezentralitaet-zukunft-2711272.html' },
-    { yr: '2022', ttl: 'Platform Security: Sicherheit braucht starke Authentifizierung', where: 'All About Security', href: 'https://www.all-about-security.de/platform-security-sicherheit-braucht-starke-authentifizierung/' },
-    { yr: '2021', ttl: 'ĐePA: Demystified', where: 'Turbine Kreuzberg', href: 'https://turbinekreuzberg.com/de/themen/depa-digitale-gesundheit-neustart' },
+    { yr: '2002', ttl: 'Diploma thesis: motion-estimation demonstrator in ANSI C for an H.264 precursor codec', where: 'Heinrich-Hertz-Institut, Berlin' },
   ],
 
   speaking: [
-    { yr: '2017-2022', ttl: 'Conference speaker on web3, decentralization, privacy', where: 'EU / DE' },
-    { yr: '2017-2020', ttl: 'Meetup Group President · coding.earth', where: 'Germany / Portugal' },
-    { yr: '2018-2022', ttl: 'Press relations, panels & presale support', where: 'Turbine Kreuzberg' },
-    { yr: '2017', ttl: 'Best Speaker Award Dev Day 17', where: 'Turbine Kreuzberg' },
+    { yr: '2017–2022', ttl: 'Conference speaker on web3, decentralization and privacy', where: 'EU / DE' },
+    { yr: '2017', ttl: 'Best Speaker Award, Dev Day 17', where: 'Turbine Kreuzberg' },
   ],
 
+  publications: [
+    { yr: '2024', ttl: 'What Is a Proof and Why Do You Need One?', where: 'laconic.com', href: 'https://laconic.com/blog/what-is-a-proof' },
+    { yr: '2022', ttl: 'Platform Security: Sicherheit braucht starke Authentifizierung', where: 'All About Security', href: 'https://www.all-about-security.de/platform-security-sicherheit-braucht-starke-authentifizierung/' },
+    { yr: '2021', ttl: 'Enabling NFT Royalties With EIP-2981', where: 'HackerNoon', href: 'https://hackernoon.com/enabling-nft-royalties-with-eip-2981' },
+    { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8' },
+  ],
+
+  // `primary` channels come first and are highlighted: where people should go.
   contacts: [
+    { k: 'linkedin', v: '@stadolf', href: 'https://www.linkedin.com/in/stadolf/', primary: true },
+    { k: 'x', v: '@stadolf', href: 'https://x.com/stadolf', primary: true },
     { k: 'email', v: 'elmariachi111+cv@proton.me', href: 'mailto:elmariachi111+cv@proton.me' },
     { k: 'github', v: '@elmariachi111', href: 'https://github.com/elmariachi111' },
-    { k: 'linkedin', v: '@stadolf', href: 'https://www.linkedin.com/in/stadolf/' },
     { k: 'bluesky', v: '@stadolf.bsky.social', href: 'https://bsky.app/profile/stadolf.bsky.social' },
-    { k: 'ens', v: 'stadolf.eth', href: 'https://etherscan.io/address/stadolf.eth' },
     { k: 'signal', v: '@stadolf.11', href: 'https://signal.me/#eu/GcSDEor3MIBOMX16K4F0vVTE8ciOsXldtd4Mcm8zGasVqaSz3xtMvK873CqgNAwe' },
     { k: 'telegram', v: '@stadolf', href: 'https://t.me/stadolf' },
-    { k: 'discord', v: 'elmariachi#8789', href: 'https://discord.com/users/elmariachi' },
-    { k: 'twitter', v: '@stadolf', href: 'https://twitter.com/stadolf' },
+  ],
+
+  // Public key material: the "keys" block under the ID card portrait. Each
+  // value gets a copy button; an empty value is a placeholder, shown only in dev.
+  keys: [
+    { k: 'ens', v: 'stadolf.eth', href: 'https://app.ens.domains/stadolf.eth' },
+    // the address stadolf.eth resolves to (EIP-55 checksummed)
+    { k: 'eth', v: '0x70631b7376f4956185DaC1B9cb4E9F83CcBC2764', href: 'https://etherscan.io/address/0x70631b7376f4956185DaC1B9cb4E9F83CcBC2764' },
+    // ssh login key; the page shows only its type and fingerprint
+    { k: 'ssh', v: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxu45FhGcN9Gvp7PFVkKSKnu0La00w8rolkspBJco+W' },
+    // OpenPGP key of elmariachi111@proton.me; the build checks the fingerprint
+    // against the key block
+    {
+      k: 'pgp',
+      algo: 'ed25519',
+      fingerprint: '3519 8AD7 4D54 56E8 F87F 9437 8B01 11CD 2DE3 227B',
+      v: `-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+xjMEZb5GYxYJKwYBBAHaRw8BAQdAYLsDYifSPWVbgtFRKhZC0pAe9VOGL1wU
+hMlFzpKP8BnNMWVsbWFyaWFjaGkxMTFAcHJvdG9uLm1lIDxlbG1hcmlhY2hp
+MTExQHByb3Rvbi5tZT7CjAQQFgoAPgWCZb5GYwQLCQcICZCLARHNLeMiewMV
+CAoEFgACAQIZAQKbAwIeARYhBDUZitdNVFbo+H+UN4sBEc0t4yJ7AADS4wEA
+ljWyCdxhjwzUeJrrhKhaL5MZYLBSZYz2MtT36zy860EBALJHnb5e4Sn/k5h9
+bGmo9CBlQpDyFAr5YZQjdhu9z+wKzjgEZb5GYxIKKwYBBAGXVQEFAQEHQMuy
+McP1SEv5/+3Axo7GOsJves9crn5W/7cfJO25V0c4AwEIB8J4BBgWCgAqBYJl
+vkZjCZCLARHNLeMiewKbDBYhBDUZitdNVFbo+H+UN4sBEc0t4yJ7AAAONwD/
+QCaCLNLOleISSuEUYavCcJ5kH6TF9bMH2VipEWdRehMBAI9fO3Ls2lq9eyXg
+37PMBeH4ihu9h04iz7GDQb/gvz0F
+=R8Ed
+-----END PGP PUBLIC KEY BLOCK-----`,
+    },
   ],
 };
 

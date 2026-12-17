@@ -1,43 +1,32 @@
 import { CV, type HistoryEntry } from '../../../data/cv';
 import { SecHead } from './SecHead';
+import { RichText } from './RichText';
 
-function renderDesc(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return parts.map((part, i) => {
-    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    return m
-      ? <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" className="t-desc-link">{m[1]}</a>
-      : part;
-  });
-}
+const period = (from: string, to: string) => (from === to ? from : `${from} → ${to}`);
 
-const HISTORY_HUES = ['green', 'green', 'amber', 'cyan', 'magenta', 'violet', 'amber', 'cyan', 'magenta', 'cyan'] as const;
-
-function HistoryRow({ h, idx }: { h: HistoryEntry; idx: number }) {
-  const hue = HISTORY_HUES[idx] ?? 'green';
-  const year = h.from.match(/\d{4}/)?.[0]; // "2025" or "Jul 2024"
-  const era = year ? `'${year.slice(2)}` : h.from;
+function HistoryRow({ h, current }: { h: HistoryEntry; current: boolean }) {
   return (
-    <div className="t-history-row" data-hue={hue} data-era={era}>
+    <div className="t-history-row">
       <div className="t-when">
-        <span className="yr">{h.from} → {h.to}</span>
-        
-        {idx === 0 ? <span className="badge">CURRENT</span> : <span className="dur">{h.dur}</span>}
+        <span className="yr">{period(h.from, h.to)}</span>
+        {current ? <span className="badge">CURRENT</span> : <span className="dur">{h.dur}</span>}
       </div>
 
       <div>
         <div className="t-company">
           <div className="t-logo">
-            {h.logoImage
-              ? <img src={h.logoImage} alt={h.company} className="t-logo-img-co" />
-              : h.logo}
+            {h.logoImage ? <img src={h.logoImage} alt={h.company} className="t-logo-img-co" /> : h.logo}
           </div>
           <div>
             <div className="t-co-name">{h.company}</div>
             <div className="t-co-role">{h.role}</div>
           </div>
         </div>
-        <p className="t-desc">{renderDesc(h.desc)}</p>
+        <ul className="t-points">
+          {h.points.map((p) => (
+            <li key={p}><RichText text={p} /></li>
+          ))}
+        </ul>
         <div className="t-tech">
           {h.tech.map((t) => (
             <span key={t} className="t-tech-tag">{t}</span>
@@ -45,39 +34,51 @@ function HistoryRow({ h, idx }: { h: HistoryEntry; idx: number }) {
         </div>
       </div>
 
-      <div className="t-screen">
-        <div className="t-scr-bar">
-          <span className="t-scr-d" />
-          <span className="t-scr-d" />
-          <span className="t-scr-d" />
-          <span style={{ marginLeft: 6 }}>
-            {h.company.toLowerCase().replace(/\s+/g, '-')}.png
-          </span>
+      {h.image && (
+        <div className="t-screen">
+          <div className="t-scr-bar">
+            <span className="t-scr-d" />
+            <span className="t-scr-d" />
+            <span className="t-scr-d" />
+            <span style={{ marginLeft: 6 }}>{h.company.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}.jpg</span>
+          </div>
+          <div className="t-scr-body">
+            <img
+              src={h.image}
+              alt={h.label ?? h.company}
+              className="t-scr-img"
+              style={h.imagePosition ? { objectPosition: h.imagePosition } : undefined}
+            />
+          </div>
         </div>
-        <div className="t-scr-body">
-          {h.image
-            ? <img src={h.image} alt={h.label} className="t-scr-img" style={h.imagePosition ? { objectPosition: h.imagePosition } : undefined} />
-            : <span className="t-scr-label">{h.label}</span>
-          }
-        </div>
-      </div>
+      )}
     </div>
   );
 }
 
 export function HistorySection() {
   return (
-    <section className="t-section" data-hue="amber">
-      <SecHead
-        num="01"
-        marker="#"
-        title="tail -20 history.log"
-        hint={<><span className="acc">{CV.history.length}</span> entries · descending</>}
-      />
+    <section className="t-section">
+      <SecHead num="01" marker="#" title="tail history.log" hint="newest first" />
       <div className="t-history">
         {CV.history.map((h, i) => (
-          <HistoryRow key={i} h={h} idx={i} />
+          <HistoryRow key={`${h.company}-${h.from}`} h={h} current={h.to === 'now' && i === 0} />
         ))}
+        <div className="t-earlier">
+          <div className="t-earlier-head">// earlier</div>
+          <ul>
+            {CV.earlier.map((e) => (
+              <li key={e.company}>
+                <span className="t-earlier-yr">{period(e.from, e.to)}</span>
+                <span>
+                  <span className="t-earlier-co">{e.company}</span>
+                  <span className="t-earlier-role"> · {e.role}</span>
+                  <span className="t-earlier-line"><RichText text={e.line} /></span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

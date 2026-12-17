@@ -3,7 +3,7 @@ import { TechLogoGrid } from './TechLogoGrid';
 
 export function SkillsSection() {
   return (
-    <section className="t-section" data-hue="green">
+    <section className="t-section">
       <SecHead
         num="00"
         marker="//"

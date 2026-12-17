@@ -12,6 +12,13 @@ export const CV_FORMATS = [
   { path: '/cv.pdf', type: 'application/pdf', title: 'CV as PDF' },
 ];
 
+/** Other generated downloads: contact card and public keys (see contact-files.mjs). */
+export const CONTACT_FILES = [
+  { path: '/contact.vcf', type: 'text/vcard', title: 'Contact card (vCard)' },
+  { path: '/.well-known/keys/ssh.pub', type: 'text/plain', title: 'SSH public key (authorized_keys format)' },
+  { path: '/.well-known/keys/pgp.asc', type: 'application/pgp-keys', title: 'OpenPGP public key (ASCII-armored)' },
+];
+
 /** Common guesses, redirected to the real files. */
 export const ALIASES = {
   '/llm.txt': '/llms.txt',
@@ -24,6 +31,13 @@ export const ALIASES = {
   '/resume.pdf': '/cv.pdf',
   '/cv': '/cv.pdf',
   '/resume': '/cv.pdf',
+  '/vcard': '/contact.vcf',
+  '/stefan-adolf.vcf': '/contact.vcf',
+  '/keys': '/.well-known/keys/ssh.pub',
+  '/ssh.pub': '/.well-known/keys/ssh.pub',
+  '/pgp': '/.well-known/keys/pgp.asc',
+  '/gpg': '/.well-known/keys/pgp.asc',
+  '/pgp.asc': '/.well-known/keys/pgp.asc',
 };
 
 /** Remove markdown link syntax: "[Nillion](https://…)" -> "Nillion". */

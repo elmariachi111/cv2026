@@ -16,17 +16,24 @@
 3. Official site (e.g. `https://www.getfoundry.sh/foundry-logo.png`) — PNG is fine, Vite handles it
 4. Text abbreviation badge in the component (no file needed)
 
-**Rendering:** mono logos get `filter: brightness(0) invert(0.8)` (flatten, then light gray), so black or dark source fills still read on the dark tiles. Brand-colored logos (AWS, GCP, Langfuse) should skip the filter — use a `colored` flag in the data model.
+**Rendering:** everything is shown in grayscale (the site uses one accent color, no brand colors). Mono logos get `filter: brightness(0) invert(0.8)` (flatten, then light gray), so black or dark source fills still read on the dark tiles. Multi-color logos whose shading matters (AWS, GCP, Python, Postgres…) set the `colored` flag, which swaps that for `grayscale(1)`. A logo that is one dark solid shape (e.g. Base's blue square) should NOT be `colored`, or it disappears on the dark tile.
+
+## Visual style
+
+One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor and a few "live" markers; everything else is grays. Inline highlights (`**bold**` in the data) are reverse video on `--t-hilite`, a desaturated version of the accent; the inverted bars (how I work, panel footers) stay gray. No glows (`text-shadow`/`box-shadow`), no ambient gradients, no per-section or per-entry hue coding, no brand palettes on the flagship cards. Gradients are only allowed where they do a job (hero photo fade, marquee edge fade).
 
 ## Stack
 
-Vite + React 19, no Next.js. Use plain `<img>` tags, not `next/image`.
+Vite + React 19, no Next.js, no Tailwind or UI kit: styles are plain CSS (`src/styles/index.css` reset + `src/styles/terminal.css`), and `react`/`react-dom` are the only runtime deps. Use plain `<img>` tags, not `next/image`.
 
 ## SEO, discoverability & agent-readable output
 
 All derived from `cv-data.jsx` by `scripts/vite-plugin-agent-readable.mjs`: don't hand-edit meta tags in `index.html` or add these files to `public/`.
 - Title, description, OG/Twitter copy: the `seo` block in `cv-data.jsx`.
-- Generated on build (served in dev): `llms.txt`, `llms-full.txt`, `cv.md`, `cv.txt`, `cv.json` (JSON Resume), `robots.txt`, `sitemap.xml`, `404.html`, Netlify `_headers` / `_redirects`. The list of formats lives in `scripts/lib/resources.mjs`.
+- Generated on build (served in dev): `llms.txt`, `llms-full.txt`, `cv.md`, `cv.txt`, `cv.json` (JSON Resume), `contact.vcf`, `/.well-known/keys/ssh.pub` (from `CV.keys`), `robots.txt`, `sitemap.xml`, `404.html`, Netlify `_headers` / `_redirects`. The list of formats lives in `scripts/lib/resources.mjs`.
+- Favicons and the vCard photo come from `src-assets/pfp.png` and `public/portrait.jpg` via `python3 scripts/render-icons.py`; rerun it when either changes. Keep photos as JPEGs sized for display (a few hundred KB at most), not multi-MB PNGs.
 - `#root` is pre-filled with the CV as static HTML for no-JS agents; React replaces it on mount.
 - `public/og-image.jpg` and `public/cv.pdf` need Chrome, so they're rendered locally and committed: run `pnpm assets` after changing `cv-data.jsx` (the build warns when they're stale, via `scripts/generated-assets.json`).
 - Hosting is Netlify (static `dist/`).
+- The footer's CO₂ figure is NOAA's latest Mauna Loa weekly mean, fetched at build time (`scripts/lib/co2.mjs`, injected as `__CO2__`); offline builds hide it, and `CO2_PPM=… pnpm dev` fakes one. It's only as fresh as the last deploy.
+- Never publish the birth year anywhere (data, generated files, copy); the footer's "born at 334 ppm" is the only hint.

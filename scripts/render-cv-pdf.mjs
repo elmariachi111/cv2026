@@ -14,7 +14,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ACCENT = '#1f7a4d'; // the site's green, darkened for paper
 
 const PRINT_CSS = `
-  @page { size: A4; margin: 16mm 17mm 18mm; }
+  @page { size: A4; margin: 14mm 16mm 16mm; }
   * { box-sizing: border-box; }
   body { margin: 0; color: #1c1e21; font: 9.6pt/1.5 "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; }
   h1, h2, h3 { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 600; break-after: avoid; }
@@ -30,10 +30,14 @@ const PRINT_CSS = `
   li { margin: 0 0 1.5pt; }
   a { color: ${ACCENT}; text-decoration: none; }
   strong { font-weight: 600; }
-  /* the facts list under the name: compact, two columns */
-  blockquote + ul { columns: 2; column-gap: 18pt; padding-left: 0; list-style: none; color: #4a4e55; }
-  /* skill lists (the only h3 directly followed by a list): two columns */
-  h3 + ul { columns: 2; column-gap: 18pt; }
+  /* header: title line, dek, contact line, how-I-work / cares lines */
+  h1 + p { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; color: #6b7079; margin-bottom: 6pt; }
+  blockquote { margin-top: 0; }
+  blockquote strong { font-weight: 400; background: #97d8b0; color: #1c1e21; padding: 0 2pt; } /* the site's --t-hilite */
+  blockquote + p { margin-bottom: 6pt; }
+  blockquote + p ~ p { margin-bottom: 1pt; color: #4a4e55; }
+  /* last section (other contacts, keys): one column, addresses are long */
+  h2:last-of-type + ul { columns: 1; }
   /* keep an entry's heading with its first lines */
   h3 + p { break-before: avoid; }
 `;
@@ -48,13 +52,13 @@ function documentHtml(cv) {
   <style>${PRINT_CSS}</style>
 </head>
 <body>
-${markdownToHtml(renderLlmsFullTxt(cv))}
+${markdownToHtml(renderLlmsFullTxt(cv, { print: true }))}
 </body>
 </html>`;
 }
 
 const footer = (cv) => `
-  <div style="width:100%; font: 7pt -apple-system, Helvetica, sans-serif; color:#9aa0a8; padding: 0 17mm; display:flex; justify-content:space-between;">
+  <div style="width:100%; font: 7pt -apple-system, Helvetica, sans-serif; color:#9aa0a8; padding: 0 16mm; display:flex; justify-content:space-between;">
     <span>${escapeHtml(cv.name)} · ${escapeHtml(cv.seo.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} · machine-readable: /cv.json, /llms.txt</span>
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
   </div>`;
