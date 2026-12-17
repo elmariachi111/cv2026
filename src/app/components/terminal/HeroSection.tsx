@@ -32,7 +32,7 @@ export function HeroSection() {
           <h1>
             <span>Stefan Adolf</span>
             <br />
-            <span className="sub">// agentic systems engineer</span>
+            <span className="sub">// {CV.title.toLowerCase()}</span>
           </h1>
 
           <p className="t-tagline">

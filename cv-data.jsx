@@ -2,6 +2,7 @@
 const CV = {
   name: 'Stefan Adolf',
   handle: 'elmariachi',
+  title: 'Agentic Systems Engineer',
   tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
   // Hero subheadline: the human version. **bold** = inverted highlight.
   dek: "I've spent twenty years making software that **holds up when nobody's watching**. Now I do the same for agents: fair work, honest judges, and machines of their own to think on.",
@@ -13,7 +14,6 @@ const CV = {
   site: 'stadolf.de',
   birthYear: 1978,
   codingSince: 1998,
-  roles: ['developer', 'agent charmer', 'environmentalist', 'protocol gardener'],
   // How I work: the inverted bar under the hero. Short, imperative-ish.
   principles: ['think it through', 'spike before deciding', 'ship lean, strip it down', 'one repo, no silos', 'AI-heavy, humans in the loop'],
   // What I care about beyond work: the "cares" row of the ID card.

@@ -23,13 +23,20 @@ function flagshipRole(f) {
     .join(', ');
 }
 
+// "Senior Engineer @ Molecule · 2026 – now · molecule.xyz · docs"; a venture's
+// org is already in its heading (molecule.xyz/elgora.ai)
+function flagshipMeta(f) {
+  const role = f.org && !f.parent ? `${f.role} @ ${f.org}` : capitalize(f.role);
+  const links = [urlLink(f.href)];
+  if (f.docsHref && f.docsHref !== f.href) links.push(f.docsLabel ? link(f.docsLabel, f.docsHref) : urlLink(f.docsHref));
+  return [role, f.since ? `${f.since} – now` : null, ...links].filter(Boolean).join(' · ');
+}
+
 function flagshipSection(f) {
-  const links = [`Website: ${urlLink(f.href)}`];
-  if (f.docsHref && f.docsHref !== f.href) links.push(`${/github\.com/.test(f.docsHref) ? 'Code' : 'Docs'}: ${urlLink(f.docsHref)}`);
   return [
-    `### ${f.project}`,
+    `### ${f.parent ? `${f.parent.name}/` : ''}${f.project}`,
     '',
-    `${flagshipRole(f)} · ${links.join(' · ')}`,
+    flagshipMeta(f),
     '',
     f.pitch,
     '',
@@ -51,12 +58,6 @@ function historySection(h) {
     `Tech: ${h.tech.join(', ')}`,
     '',
   ];
-}
-
-// the current employer, which lives in the current-work section
-function currentJobSection(f, cv) {
-  const projects = cv.flagships.filter((p) => p.org === f.org).map((p) => p.project).join(', ');
-  return [`### ${f.role} · ${f.org}`, '', `${f.since} – now`, '', `- See current work: ${projects}`, ''];
 }
 
 function earlierLine(e) {
@@ -87,9 +88,39 @@ function facts(cv) {
     `- Website: ${urlLink(cv.seo.url)}`,
     `- Email: ${cv.email}`,
     `- Follow: ${cv.contacts.filter((c) => c.primary).map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)).join(' · ')}`,
-    `- Roles: ${cv.roles.join(' · ')}`,
     `- How I work: ${cv.principles.join('; ')}`,
     `- Cares about: ${cv.values.join('; ')}`,
+  ];
+}
+
+// Header of the full CV (cv.md, llms-full.txt, PDF): mirrors the page's hero
+function fullHeader(cv) {
+  const primary = cv.contacts.filter((c) => c.primary);
+  return [
+    `# ${cv.name}`,
+    '',
+    `${cv.title} · ${cv.location}`,
+    '',
+    `> ${cv.dek}`,
+    '',
+    [
+      urlLink(cv.seo.url),
+      link(cv.email, `mailto:${cv.email}`),
+      ...primary.map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)),
+    ].join(' · '),
+    '',
+    `**How I work:** ${cv.principles.join(' · ')}`,
+    '',
+    `**Cares about:** ${cv.values.join(' · ')}`,
+    '',
+  ];
+}
+
+// contacts not already in the header
+function otherContacts(cv) {
+  return [
+    ...cv.contacts.filter((c) => !c.primary && c.k !== 'email').map((c) => `- ${c.k}: ${link(c.v, c.href)}`),
+    ...publicAddresses(cv).map(([k, v, href]) => `- ${k}: ${link(v, href)}`),
   ];
 }
 
@@ -139,9 +170,7 @@ export function renderLlmsTxt(cv) {
 /** Complete CV as a single markdown document (llms-full.txt). */
 export function renderLlmsFullTxt(cv) {
   return join([
-    ...intro(cv),
-    ...facts(cv),
-    '',
+    ...fullHeader(cv),
     '## Current work',
     '',
     ...cv.flagships.flatMap(flagshipSection),
@@ -151,7 +180,6 @@ export function renderLlmsFullTxt(cv) {
     '',
     '## Experience',
     '',
-    ...cv.flagships.filter((f) => f.job).flatMap((f) => currentJobSection(f, cv)),
     ...cv.history.flatMap(historySection),
     '### Earlier',
     '',
@@ -165,9 +193,8 @@ export function renderLlmsFullTxt(cv) {
     '',
     ...cv.publications.map(qualLine),
     '',
-    '## Contact',
+    '## Elsewhere',
     '',
-    ...cv.contacts.map((c) => `- ${c.k}: ${link(c.v, c.href)}`),
-    ...publicAddresses(cv).map(([k, v, href]) => `- ${k}: ${link(v, href)}`),
+    ...otherContacts(cv),
   ]);
 }

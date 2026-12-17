@@ -91,6 +91,8 @@ export interface CVData {
   seo: SeoMeta;
   name: string;
   handle: string;
+  /** job title under the name (hero, PDF header) */
+  title: string;
   tagline: string;
   blurb: string;
   location: string;
@@ -98,7 +100,6 @@ export interface CVData {
   site: string;
   birthYear: number;
   codingSince: number;
-  roles: string[];
   /** how I work: the inverted bar under the hero */
   principles: string[];
   /** hero subheadline; **bold** marks the highlight */

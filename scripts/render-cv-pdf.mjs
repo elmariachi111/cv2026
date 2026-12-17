@@ -30,8 +30,12 @@ const PRINT_CSS = `
   li { margin: 0 0 1.5pt; }
   a { color: ${ACCENT}; text-decoration: none; }
   strong { font-weight: 600; }
-  /* the facts list under the name: compact, two columns */
-  blockquote + ul { columns: 2; column-gap: 18pt; padding-left: 0; list-style: none; color: #4a4e55; }
+  /* header: title line, dek, contact line, how-I-work / cares lines */
+  h1 + p { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; color: #6b7079; margin-bottom: 6pt; }
+  blockquote { margin-top: 0; }
+  blockquote strong { font-weight: 400; background: #1c1e21; color: #fff; padding: 0 2pt; }
+  blockquote + p { margin-bottom: 6pt; }
+  blockquote + p ~ p { margin-bottom: 1pt; color: #4a4e55; }
   /* contact (the last section): three columns */
   h2:last-of-type + ul { columns: 3; column-gap: 18pt; }
   /* keep an entry's heading with its first lines */
