@@ -67,7 +67,9 @@ function KeyRow({ entry }: { entry: KeyEntry }) {
     <div className="t-key-row">
       <span className="k">{entry.k}</span>
       <span className="v">
-        {entry.href && entry.k !== 'eth' ? (
+        {entry.k === 'ssh' ? (
+          <a href="/.well-known/keys/ssh.pub" target="_blank" rel="noreferrer">{shown}</a>
+        ) : entry.href && entry.k !== 'eth' ? (
           <a href={entry.href} target="_blank" rel="noreferrer">{shown}</a>
         ) : (
           shown
@@ -82,7 +84,7 @@ export function IdCard() {
   return (
     <aside className="t-neofetch">
       <div className="portrait">
-        <img src="/portrait.png" alt="Stefan Adolf" />
+        <img src="/portrait.jpg" alt="Stefan Adolf" />
       </div>
       <div className="t-neo-row">
         <span className="k">cares</span>

@@ -25,6 +25,10 @@ export function ContactSection() {
             </div>
             <div className="t-contact-grid">
               {rest.map((c) => <Cell key={c.k} c={c} />)}
+              <a className="t-c-cell is-file" href="/contact.vcf" download="stefan-adolf.vcf">
+                <span className="k">vcard</span>
+                <span className="v">save contact (.vcf)</span>
+              </a>
             </div>
           </div>
           <IdCard />

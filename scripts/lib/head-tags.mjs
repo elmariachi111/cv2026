@@ -23,6 +23,10 @@ export function headTags(cv) {
     name('description', seo.description),
     name('author', cv.name),
     { tag: 'link', attrs: { rel: 'canonical', href: seo.url }, injectTo: 'head' },
+    // rendered from src-assets/pfp.png by scripts/render-icons.py
+    { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }, injectTo: 'head' },
+    { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/icon-192.png', sizes: '192x192' }, injectTo: 'head' },
+    { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }, injectTo: 'head' },
 
     // machine-readable versions of this page (llms.txt, markdown, JSON Resume, PDF)
     ...CV_FORMATS.map((f) => ({
@@ -80,7 +84,7 @@ export function jsonLd(cv) {
       jobTitle: cv.seo.shortTitle.split('—').pop().trim(),
       description: `${cv.tagline} ${cv.blurb}`,
       url: cv.seo.url,
-      image: absoluteUrl(cv, '/portrait.png'),
+      image: absoluteUrl(cv, '/portrait.jpg'),
       email: `mailto:${cv.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
       worksFor: { '@type': 'Organization', name: employer },

@@ -209,8 +209,9 @@
 }
 .t-tagline .acc { color: var(--t-fg); }
 
-/* CV download link under the dek: bordered, inverts on hover */
-.t-root a.t-pdf {
+/* download links under the dek (cv.pdf, llms.txt): bordered, invert on hover */
+.t-hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.t-root a.t-dl {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -220,14 +221,15 @@
   background: var(--t-bg-elev);
   border: 1px solid var(--t-line-strong);
 }
-.t-root a.t-pdf:hover,
-.t-root a.t-pdf:focus-visible { color: var(--t-bg); background: var(--t-fg); border-color: var(--t-fg); outline: none; }
-.t-pdf-icon { flex-shrink: 0; }
-.t-pdf-icon .t-pdf-label { fill: var(--t-bg-elev); }
-.t-root a.t-pdf:hover .t-pdf-label,
-.t-root a.t-pdf:focus-visible .t-pdf-label { fill: var(--t-fg); }
-.t-pdf-sub { color: var(--t-fg-mute); }
-.t-root a.t-pdf:hover .t-pdf-sub { color: color-mix(in srgb, var(--t-bg), transparent 35%); }
+.t-root a.t-dl:hover,
+.t-root a.t-dl:focus-visible { color: var(--t-bg); background: var(--t-fg); border-color: var(--t-fg); outline: none; }
+.t-dl-icon { flex-shrink: 0; }
+.t-dl-icon .t-dl-label { fill: var(--t-bg-elev); }
+.t-root a.t-dl:hover .t-dl-label,
+.t-root a.t-dl:focus-visible .t-dl-label { fill: var(--t-fg); }
+.t-dl-sub { color: var(--t-fg-mute); }
+.t-root a.t-dl:hover .t-dl-sub,
+.t-root a.t-dl:focus-visible .t-dl-sub { color: color-mix(in srgb, var(--t-bg), transparent 35%); }
 
 /* ── How I work: inverted bar closing the hero ─────────────────────── */
 
@@ -676,6 +678,7 @@
 }
 .t-root .t-c-cell:hover { background: var(--t-bg-panel); border-bottom-color: transparent; }
 .t-c-cell:hover::after { color: var(--t-accent); }
+.t-c-cell.is-file::after { content: '↓'; }
 .t-c-cell .k { font-size: 10px; letter-spacing: 0.14em; color: var(--t-fg-mute); }
 .t-c-cell .v { font-size: 14px; color: var(--t-fg); word-break: break-all; }
 .t-c-cell:hover .v { color: var(--t-accent); }

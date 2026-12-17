@@ -2,7 +2,7 @@
 // to the real resources, and Netlify _headers / _redirects.
 import { execFileSync } from 'node:child_process';
 import { absoluteUrl, CV_DATA_PATH } from './load-cv.mjs';
-import { ALIASES, CV_FORMATS } from './resources.mjs';
+import { ALIASES, CONTACT_FILES, CV_FORMATS } from './resources.mjs';
 import { escapeHtml } from './markdown-to-html.mjs';
 
 /** Last commit date of cv-data.jsx (the content), falling back to today. */
@@ -105,6 +105,12 @@ export function renderNetlifyHeaders(cv) {
     ...CV_FORMATS.map((f) => [
       f.path,
       `  Content-Type: ${f.type}${f.type.startsWith('text/') || f.type.endsWith('json') ? '; charset=utf-8' : ''}`,
+      '  Access-Control-Allow-Origin: *',
+      '  Cache-Control: public, max-age=3600',
+    ]),
+    ...CONTACT_FILES.map((f) => [
+      f.path,
+      `  Content-Type: ${f.type}; charset=utf-8`,
       '  Access-Control-Allow-Origin: *',
       '  Cache-Control: public, max-age=3600',
     ]),

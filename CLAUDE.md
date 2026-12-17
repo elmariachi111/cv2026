@@ -30,7 +30,8 @@ Vite + React 19, no Next.js, no Tailwind or UI kit: styles are plain CSS (`src/s
 
 All derived from `cv-data.jsx` by `scripts/vite-plugin-agent-readable.mjs`: don't hand-edit meta tags in `index.html` or add these files to `public/`.
 - Title, description, OG/Twitter copy: the `seo` block in `cv-data.jsx`.
-- Generated on build (served in dev): `llms.txt`, `llms-full.txt`, `cv.md`, `cv.txt`, `cv.json` (JSON Resume), `robots.txt`, `sitemap.xml`, `404.html`, Netlify `_headers` / `_redirects`. The list of formats lives in `scripts/lib/resources.mjs`.
+- Generated on build (served in dev): `llms.txt`, `llms-full.txt`, `cv.md`, `cv.txt`, `cv.json` (JSON Resume), `contact.vcf`, `/.well-known/keys/ssh.pub` (from `CV.keys`), `robots.txt`, `sitemap.xml`, `404.html`, Netlify `_headers` / `_redirects`. The list of formats lives in `scripts/lib/resources.mjs`.
+- Favicons and the vCard photo come from `src-assets/pfp.png` and `public/portrait.jpg` via `python3 scripts/render-icons.py`; rerun it when either changes. Keep photos as JPEGs sized for display (a few hundred KB at most), not multi-MB PNGs.
 - `#root` is pre-filled with the CV as static HTML for no-JS agents; React replaces it on mount.
 - `public/og-image.jpg` and `public/cv.pdf` need Chrome, so they're rendered locally and committed: run `pnpm assets` after changing `cv-data.jsx` (the build warns when they're stale, via `scripts/generated-assets.json`).
 - Hosting is Netlify (static `dist/`).

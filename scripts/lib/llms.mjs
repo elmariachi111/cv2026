@@ -2,7 +2,7 @@
 //   /llms.txt       short index: who, what, where to read more
 //   /llms-full.txt  the complete CV as one markdown document
 import { absoluteUrl } from './load-cv.mjs';
-import { CV_FORMATS } from './resources.mjs';
+import { CONTACT_FILES, CV_FORMATS } from './resources.mjs';
 
 const LLMS_FULL_PATH = '/llms-full.txt';
 const PROFILE_NAMES = { linkedin: 'LinkedIn', x: 'X', github: 'GitHub' };
@@ -151,6 +151,7 @@ export function renderLlmsTxt(cv) {
     ...CV_FORMATS.filter((f) => f.path !== '/llms.txt').map(
       (f) => `- ${link(f.path.slice(1), absoluteUrl(cv, f.path))}: ${f.title}`,
     ),
+    ...CONTACT_FILES.map((f) => `- ${link(f.path.slice(1), absoluteUrl(cv, f.path))}: ${f.title}`),
     '',
     '## Current work',
     '',

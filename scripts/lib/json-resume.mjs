@@ -82,7 +82,7 @@ export function renderJsonResume(cv) {
     basics: {
       name: cv.name,
       label: cv.seo.shortTitle.split('—').pop().trim(),
-      image: absoluteUrl(cv, '/portrait.png'),
+      image: absoluteUrl(cv, '/portrait.jpg'),
       email: cv.email,
       url: cv.seo.url,
       summary: `${cv.tagline} ${cv.blurb}`,
