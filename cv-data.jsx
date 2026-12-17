@@ -64,6 +64,11 @@ const CV = {
       project: 'elgora.ai',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
+      // more links in the panel footer (site, llms-full.txt / cv.md; not the PDF)
+      links: [
+        { label: 'skills', href: 'https://clawhub.ai/elgora' },
+        { label: 'cli', href: 'https://www.npmjs.com/package/@elgora/cli' },
+      ],
       parent: { name: 'molecule.xyz', href: 'https://molecule.xyz' },
       role: 'Senior Engineer',
       org: 'Molecule',

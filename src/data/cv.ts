@@ -59,6 +59,8 @@ export interface Flagship {
   docsLabel?: string;
   /** my role, e.g. 'Senior Engineer' or 'side quest' */
   role: string;
+  /** more footer links after href / docsHref, e.g. { label: 'cli', href } */
+  links?: { label: string; href: string }[];
   /** venture of another listed project: shown as a path prefix (molecule.xyz/elgora.ai) */
   parent?: { name: string; href: string };
   /** organisation the role is with, if not the project itself */

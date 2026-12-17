@@ -43,6 +43,11 @@ function WorkEntry({ f }: { f: Flagship }) {
               → {url === f.docsHref && f.docsLabel ? f.docsLabel : bareUrl(url)}
             </a>
           ))}
+          {f.links?.map((l) => (
+            <a href={l.href} target="_blank" rel="noreferrer" key={l.href}>
+              → {l.label}
+            </a>
+          ))}
         </span>
       </footer>
     </article>

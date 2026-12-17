@@ -25,19 +25,20 @@ function flagshipRole(f) {
 
 // "Senior Engineer @ Molecule · 2026 – now · molecule.xyz · docs"; a venture's
 // org is already in its heading (molecule.xyz/elgora.ai)
-function flagshipMeta(f) {
+function flagshipMeta(f, print) {
   const role = f.org && !f.parent ? `${f.role} @ ${f.org}` : capitalize(f.role);
   const links = [urlLink(f.href)];
   // full URLs, so they still read on paper
   if (f.docsHref && f.docsHref !== f.href) links.push(urlLink(f.docsHref));
+  if (!print) links.push(...(f.links ?? []).map((l) => link(l.label, l.href)));
   return [role, f.since ? `${f.since} – now` : null, ...links].filter(Boolean).join(' · ');
 }
 
-function flagshipSection(f) {
+function flagshipSection(f, print) {
   return [
     `### ${f.parent ? `${f.parent.name}/` : ''}${f.project}`,
     '',
-    flagshipMeta(f),
+    flagshipMeta(f, print),
     '',
     f.pitch,
     '',
@@ -181,7 +182,7 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
     ...fullHeader(cv),
     '## Current work',
     '',
-    ...flagships.flatMap(flagshipSection),
+    ...flagships.flatMap((f) => flagshipSection(f, print)),
     '## Skills',
     '',
     ...cv.skills.map(skillLine),
