@@ -1,4 +1,4 @@
-import { CV, BIRTH_YEAR, CODING_SINCE } from '../../../data/cv';
+import { CV, CODING_SINCE } from '../../../data/cv';
 import { useClock, uptimeFrom } from './hooks';
 
 export function TerminalFooter() {

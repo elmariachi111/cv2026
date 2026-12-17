@@ -1,43 +1,99 @@
-import { CV, BIRTH_YEAR, CODING_SINCE } from '../../../data/cv';
-import { useClock, pad, ageNow, uptimeFrom } from './hooks';
+import { useEffect, useState } from 'react';
+import { CV, type KeyEntry } from '../../../data/cv';
 
-const ASCII = [
-  '   ██╗  ██╗ █████╗  ██████╗██╗  ██╗',
-  '   ██║  ██║██╔══██╗██╔════╝██║ ██╔╝',
-  '   ███████║███████║██║     █████╔╝ ',
-  '   ██╔══██║██╔══██║██║     ██╔═██╗ ',
-  '   ██║  ██║██║  ██║╚██████╗██║  ██╗',
-  '   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝',
-].join('\n');
+const SHOW_PLACEHOLDERS = import.meta.env.DEV;
 
-function NeoRow({ k, v }: { k: string; v: React.ReactNode }) {
+/** OpenSSH-style fingerprint: SHA256 of the key blob, unpadded base64. */
+async function sshFingerprint(pubkey: string): Promise<string> {
+  const blob = Uint8Array.from(atob(pubkey.split(/\s+/)[1] ?? ''), (c) => c.charCodeAt(0));
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', blob));
+  return 'SHA256:' + btoa(String.fromCharCode(...hash)).replace(/=+$/, '');
+}
+
+function CopyButton({ text, what }: { text: string; what: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  useEffect(() => {
+    if (state === 'idle') return;
+    const id = setTimeout(() => setState('idle'), 1600);
+    return () => clearTimeout(id);
+  }, [state]);
+  const copy = () =>
+    navigator.clipboard.writeText(text).then(
+      () => setState('copied'),
+      () => setState('failed'),
+    );
   return (
-    <div className="t-neo-row">
-      <span className="k">{k}</span>
-      <span className="v">{v}</span>
+    <button type="button" className={`t-copy is-${state}`} onClick={copy} aria-label={`copy ${what}`}>
+      {state === 'copied' ? 'copied' : state === 'failed' ? 'failed' : 'copy'}
+    </button>
+  );
+}
+
+const short = (addr: string) => `${addr.slice(0, 6)}…${addr.slice(-4)}`;
+
+function KeyRow({ entry }: { entry: KeyEntry }) {
+  const [fp, setFp] = useState('');
+  useEffect(() => {
+    if (entry.k === 'ssh' && entry.v) sshFingerprint(entry.v).then(setFp, () => setFp(''));
+  }, [entry]);
+
+  if (!entry.v) {
+    if (!SHOW_PLACEHOLDERS) return null;
+    return (
+      <div className="t-key-row is-placeholder">
+        <span className="k">{entry.k}</span>
+        <span className="v">pending</span>
+      </div>
+    );
+  }
+
+  let shown: React.ReactNode = entry.v;
+  let what = entry.k;
+  if (entry.k === 'eth') {
+    shown = <span title={entry.v}>{short(entry.v)}</span>;
+    what = 'ethereum address';
+  } else if (entry.k === 'ssh') {
+    const type = entry.v.split(/\s+/)[0].replace(/^ssh-/, '');
+    shown = (
+      <span title={fp}>
+        {type}
+        {fp && <span className="fp"> {fp.slice(7, 15)}…</span>}
+      </span>
+    );
+    what = 'ssh public key';
+  }
+
+  return (
+    <div className="t-key-row">
+      <span className="k">{entry.k}</span>
+      <span className="v">
+        {entry.href && entry.k !== 'eth' ? (
+          <a href={entry.href} target="_blank" rel="noreferrer">{shown}</a>
+        ) : (
+          shown
+        )}
+      </span>
+      <CopyButton text={entry.v} what={what} />
     </div>
   );
 }
 
 export function IdCard() {
-  const t = useClock();
-  const time = `${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}`;
-
   return (
     <aside className="t-neofetch">
       <div className="portrait">
         <img src="/portrait.png" alt="Stefan Adolf" />
       </div>
-      <NeoRow k="user"   v={CV.handle} />
-      <NeoRow k="location"   v="berlin neukölln" />
-      <NeoRow k="role"   v="agentic systems engineer" />
-      <NeoRow k="shell"  v="zsh + tmux" />
-      <NeoRow k="cares"  v={CV.values.join(' · ')} />
-      <hr />
-      <NeoRow k="age"    v={`${ageNow()}y`} />
-      <NeoRow k="born"   v={`${BIRTH_YEAR}.01 · DE`} />
-      <NeoRow k="uptime" v={`${uptimeFrom(CODING_SINCE)} yrs coding`} />
-      <NeoRow k="clock"  v={time} />
+      <div className="t-neo-row">
+        <span className="k">cares</span>
+        <span className="v">{CV.values.join(' · ')}</span>
+      </div>
+      <div className="t-keys">
+        <div className="t-keys-head">// keys</div>
+        {CV.keys.map((entry) => (
+          <KeyRow entry={entry} key={entry.k} />
+        ))}
+      </div>
     </aside>
   );
 }

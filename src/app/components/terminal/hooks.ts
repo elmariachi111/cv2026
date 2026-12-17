@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { BIRTH_YEAR, CODING_SINCE } from '../../../data/cv';
 
 export function useClock() {
   const [t, setT] = useState(() => new Date());
@@ -19,9 +18,3 @@ export function uptimeFrom(year: number): string {
   const diff = Date.now() - start.getTime();
   return (diff / (1000 * 60 * 60 * 24 * 365.25)).toFixed(2);
 }
-
-export function ageNow(): number {
-  return Math.floor(Number(uptimeFrom(BIRTH_YEAR)));
-}
-
-export { BIRTH_YEAR, CODING_SINCE };

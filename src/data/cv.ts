@@ -113,6 +113,15 @@ export interface CVData {
   publications: QualEntry[];
   speaking: QualEntry[];
   contacts: ContactEntry[];
+  /** public key material under the ID card; empty v = placeholder (dev only) */
+  keys: KeyEntry[];
+}
+
+export interface KeyEntry {
+  /** 'ens' | 'eth' | 'ssh' | … */
+  k: string;
+  v: string;
+  href?: string;
 }
 
 // Evaluate the classic script's source once. It ends with `window.CV = CV`,

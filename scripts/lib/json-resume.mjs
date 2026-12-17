@@ -87,7 +87,7 @@ export function renderJsonResume(cv) {
       url: cv.seo.url,
       summary: `${cv.tagline} ${cv.blurb}`,
       location: { city: 'Berlin', countryCode: 'DE' },
-      profiles: cv.contacts
+      profiles: [...cv.contacts, ...cv.keys.filter((c) => c.v && c.href)]
         .filter((c) => NETWORKS[c.k])
         .map((c) => ({ network: NETWORKS[c.k], username: c.v.replace(/^@/, ''), url: c.href })),
     },

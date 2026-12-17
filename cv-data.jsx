@@ -250,7 +250,16 @@ const CV = {
     { k: 'bluesky', v: '@stadolf.bsky.social', href: 'https://bsky.app/profile/stadolf.bsky.social' },
     { k: 'signal', v: '@stadolf.11', href: 'https://signal.me/#eu/GcSDEor3MIBOMX16K4F0vVTE8ciOsXldtd4Mcm8zGasVqaSz3xtMvK873CqgNAwe' },
     { k: 'telegram', v: '@stadolf', href: 'https://t.me/stadolf' },
-    { k: 'ens', v: 'stadolf.eth', href: 'https://etherscan.io/address/stadolf.eth' },
+  ],
+
+  // Public key material: the "keys" block under the ID card portrait. Each
+  // value gets a copy button; an empty value is a placeholder, shown only in dev.
+  keys: [
+    { k: 'ens', v: 'stadolf.eth', href: 'https://app.ens.domains/stadolf.eth' },
+    // TODO: the 0x address stadolf.eth resolves to
+    { k: 'eth', v: '', href: 'https://etherscan.io/address/stadolf.eth' },
+    // ssh login key; the page shows only its type and fingerprint
+    { k: 'ssh', v: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxu45FhGcN9Gvp7PFVkKSKnu0La00w8rolkspBJco+W' },
   ],
 };
 

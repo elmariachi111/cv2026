@@ -93,6 +93,16 @@ function facts(cv) {
   ];
 }
 
+/** ENS name and Ethereum address from cv.keys (the ssh key stays on the page). */
+function publicAddresses(cv) {
+  const ens = cv.keys.find((x) => x.k === 'ens');
+  const eth = cv.keys.find((x) => x.k === 'eth' && x.v);
+  return [
+    ens && ['ens', ens.v, ens.href],
+    eth && ['ethereum', eth.v, `https://etherscan.io/address/${eth.v}`],
+  ].filter(Boolean);
+}
+
 /** Short llms.txt index. */
 export function renderLlmsTxt(cv) {
   const full = absoluteUrl(cv, LLMS_FULL_PATH);
@@ -118,6 +128,7 @@ export function renderLlmsTxt(cv) {
     '## Contact',
     '',
     ...cv.contacts.map((c) => `- ${link(`${c.k}: ${c.v}`, c.href)}`),
+    ...publicAddresses(cv).map(([k, v, href]) => `- ${link(`${k}: ${v}`, href)}`),
     '',
     '## Optional',
     '',
@@ -157,5 +168,6 @@ export function renderLlmsFullTxt(cv) {
     '## Contact',
     '',
     ...cv.contacts.map((c) => `- ${c.k}: ${link(c.v, c.href)}`),
+    ...publicAddresses(cv).map(([k, v, href]) => `- ${k}: ${link(v, href)}`),
   ]);
 }
