@@ -3,6 +3,9 @@ const CV = {
   name: 'Stefan Adolf',
   handle: 'elmariachi',
   tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
+  // Hero subheadline: the human version. **bold** = inverted highlight.
+  dek: "I've spent twenty years making software that **holds up when nobody's watching**. Now I do the same for agents: fair work, honest judges, and machines of their own to think on.",
+  // Factual one-paragraph summary for llms.txt, cv.json and the PDF.
   blurb:
     'Twenty years of shipping production-grade, resilient and maintainable software. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
   location: 'Berlin, DE',

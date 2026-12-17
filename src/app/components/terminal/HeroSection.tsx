@@ -1,4 +1,5 @@
 import { CV } from "../../../data/cv";
+import { RichText } from "./RichText";
 
 export function HeroSection() {
   return (
@@ -23,10 +24,7 @@ export function HeroSection() {
           </h1>
 
           <p className="t-tagline">
-            twenty years of shipping{" "}
-            <span className="acc">production-grade, resilient and maintainable</span>{" "}
-            software. Now building an on-chain settlement layer for agentic
-            work, and running the agent fleets and self-hosted inference behind it.
+            <RichText text={CV.dek} />
           </p>
 
         </div>

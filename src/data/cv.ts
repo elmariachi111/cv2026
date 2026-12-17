@@ -101,6 +101,8 @@ export interface CVData {
   roles: string[];
   /** how I work: the inverted bar under the hero */
   principles: string[];
+  /** hero subheadline; **bold** marks the highlight */
+  dek: string;
   /** what I care about beyond work: the ID card's "cares" row */
   values: string[];
   flagships: Flagship[];
