@@ -36,8 +36,8 @@ const PRINT_CSS = `
   blockquote strong { font-weight: 400; background: #1c1e21; color: #fff; padding: 0 2pt; }
   blockquote + p { margin-bottom: 6pt; }
   blockquote + p ~ p { margin-bottom: 1pt; color: #4a4e55; }
-  /* contact (the last section): three columns */
-  h2:last-of-type + ul { columns: 3; column-gap: 18pt; }
+  /* last section (other contacts, keys): one column, addresses are long */
+  h2:last-of-type + ul { columns: 1; }
   /* keep an entry's heading with its first lines */
   h3 + p { break-before: avoid; }
 `;
