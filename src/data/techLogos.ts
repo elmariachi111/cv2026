@@ -24,7 +24,7 @@ export const TECH_LOGOS: TechLogo[] = [
 
   // Blockchain
   { id: 'ethereum',     name: 'Ethereum',     logo: '/assets/logos/ethereum.svg'                     },
-  { id: 'base',         name: 'Base',         logo: '/assets/logos/base.svg',         colored: true  },
+  { id: 'base',         name: 'Base',         logo: '/assets/logos/base.svg' },
   { id: 'openzeppelin', name: 'OpenZeppelin', logo: '/assets/logos/openzeppelin.svg', colored: true  },
   { id: 'foundry',      name: 'Foundry',      logo: '/assets/logos/foundry.png',      colored: true  },
   { id: 'thegraph',     name: 'The Graph',    logo: '/assets/logos/thegraph.svg',     colored: true  },

@@ -23,7 +23,7 @@ function QualList({ items }: { items: QualEntry[] }) {
 
 export function QualificationsSection() {
   return (
-    <section className="t-section" data-hue="magenta">
+    <section className="t-section">
       <SecHead
         num="02"
         marker=">>>"

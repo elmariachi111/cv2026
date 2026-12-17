@@ -11,14 +11,9 @@ function renderDesc(text: string) {
   });
 }
 
-const HISTORY_HUES = ['green', 'green', 'amber', 'cyan', 'magenta', 'violet', 'amber', 'cyan', 'magenta', 'cyan'] as const;
-
 function HistoryRow({ h, idx }: { h: HistoryEntry; idx: number }) {
-  const hue = HISTORY_HUES[idx] ?? 'green';
-  const year = h.from.match(/\d{4}/)?.[0]; // "2025" or "Jul 2024"
-  const era = year ? `'${year.slice(2)}` : h.from;
   return (
-    <div className="t-history-row" data-hue={hue} data-era={era}>
+    <div className="t-history-row">
       <div className="t-when">
         <span className="yr">{h.from} → {h.to}</span>
         
@@ -67,7 +62,7 @@ function HistoryRow({ h, idx }: { h: HistoryEntry; idx: number }) {
 
 export function HistorySection() {
   return (
-    <section className="t-section" data-hue="amber">
+    <section className="t-section">
       <SecHead
         num="01"
         marker="#"

@@ -4,33 +4,19 @@ import { SecHead } from './SecHead';
 import { LoopMark } from './loopfun/LoopMark';
 import { LoopSpiral } from './loopfun/LoopSpiral';
 
-// Hues cycle over CV.principles, in order.
-const HUES = [
-  'var(--t-magenta)',
-  'var(--t-accent)',
-  'var(--t-cyan)',
-  'var(--t-violet)',
-  'var(--t-amber)',
-];
-
-const VALUES = CV.principles.map((txt, i) => ({ txt, hue: HUES[i % HUES.length] }));
-
 export function NowStrip() {
   return (
     <>
       <div className="t-values-strip">
         <span className="lbl">// operating principles</span>
-        {VALUES.map((v, i) => (
-          <span key={v.txt} style={{ display: 'contents' }}>
-            <span className="val" style={{ '--vhue': v.hue } as React.CSSProperties}>
-              <span className="dot" />
-              <span className="txt">{v.txt}</span>
-            </span>
-            {i < VALUES.length - 1 && <span className="sep">·</span>}
+        {CV.principles.map((txt, i) => (
+          <span key={txt} style={{ display: 'contents' }}>
+            <span className="val">{txt}</span>
+            {i < CV.principles.length - 1 && <span className="sep">·</span>}
           </span>
         ))}
       </div>
-      <section className="t-section t-now" data-hue="cyan">
+      <section className="t-section t-now">
         <SecHead
           marker="//"
           title="ls ~/current-work"
@@ -41,9 +27,6 @@ export function NowStrip() {
           className={`t-flagship${f.tone !== 'accent' ? ` is-${f.tone}` : ''}${f.illustration ? ' has-illustration' : ''}`}
           key={f.project}
         >
-          {f.image && (
-            <img className="f-photo" src={f.image} alt="" aria-hidden="true" />
-          )}
           {f.illustration === 'loop-spiral' && <LoopSpiral className="f-illustration" />}
           <div className="f-head">
             {f.label && (

@@ -12,7 +12,6 @@ export default function App() {
   return (
     <div className="t-root">
       <div className="t-scanlines" />
-      <div className="t-vignette" />
       <div className="t-cv">
         <TopBar />
         <HeroSection />

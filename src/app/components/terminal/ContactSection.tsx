@@ -4,7 +4,7 @@ import { IdCard } from './IdCard';
 
 export function ContactSection() {
   return (
-    <section className="t-section" data-hue="cyan">
+    <section className="t-section">
       <SecHead
         num="03"
         marker="//"

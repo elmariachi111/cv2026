@@ -25,17 +25,10 @@ function composeOgFrame(flagships) {
     el.remove();
     el = next;
   }
-  const hues = ['var(--t-accent)', 'var(--t-cyan)', 'var(--t-violet)', 'var(--t-amber)'];
   const now = strip.cloneNode(false);
   now.innerHTML =
     '<span class="lbl">// now building</span>' +
-    flagships
-      .map(
-        (f, i) =>
-          `<span class="val" style="--vhue:${hues[i % hues.length]}"><span class="dot"></span>` +
-          `<span class="txt">${f.project}</span></span>`,
-      )
-      .join('<span class="sep">·</span>');
+    flagships.map((f) => `<span class="val">${f.project}</span>`).join('<span class="sep">·</span>');
   cv.appendChild(now);
   // center the trimmed CV vertically in the frame
   cv.style.paddingTop = cv.style.paddingBottom = '0';

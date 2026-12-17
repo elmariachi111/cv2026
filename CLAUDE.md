@@ -16,7 +16,11 @@
 3. Official site (e.g. `https://www.getfoundry.sh/foundry-logo.png`) — PNG is fine, Vite handles it
 4. Text abbreviation badge in the component (no file needed)
 
-**Rendering:** mono logos get `filter: brightness(0) invert(0.8)` (flatten, then light gray), so black or dark source fills still read on the dark tiles. Brand-colored logos (AWS, GCP, Langfuse) should skip the filter — use a `colored` flag in the data model.
+**Rendering:** everything is shown in grayscale (the site uses one accent color, no brand colors). Mono logos get `filter: brightness(0) invert(0.8)` (flatten, then light gray), so black or dark source fills still read on the dark tiles. Multi-color logos whose shading matters (AWS, GCP, Python, Postgres…) set the `colored` flag, which swaps that for `grayscale(1)`. A logo that is one dark solid shape (e.g. Base's blue square) should NOT be `colored`, or it disappears on the dark tile.
+
+## Visual style
+
+One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor and a few "live" markers; everything else is grays. No glows (`text-shadow`/`box-shadow`), no ambient gradients, no per-section or per-entry hue coding, no brand palettes on the flagship cards. Gradients are only allowed where they do a job (hero photo fade, marquee edge fade).
 
 ## Stack
 
