@@ -209,6 +209,26 @@
 }
 .t-tagline .acc { color: var(--t-fg); }
 
+/* CV download link under the dek: bordered, inverts on hover */
+.t-root a.t-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 10px;
+  font-size: 13px;
+  color: var(--t-fg);
+  background: var(--t-bg-elev);
+  border: 1px solid var(--t-line-strong);
+}
+.t-root a.t-pdf:hover,
+.t-root a.t-pdf:focus-visible { color: var(--t-bg); background: var(--t-fg); border-color: var(--t-fg); outline: none; }
+.t-pdf-icon { flex-shrink: 0; }
+.t-pdf-icon .t-pdf-label { fill: var(--t-bg-elev); }
+.t-root a.t-pdf:hover .t-pdf-label,
+.t-root a.t-pdf:focus-visible .t-pdf-label { fill: var(--t-fg); }
+.t-pdf-sub { color: var(--t-fg-mute); }
+.t-root a.t-pdf:hover .t-pdf-sub { color: color-mix(in srgb, var(--t-bg), transparent 35%); }
+
 /* ── How I work: inverted bar closing the hero ─────────────────────── */
 
 .t-principles {
