@@ -1,3 +1,1 @@
-This Figma Make file includes components from [shadcn/ui](https://ui.shadcn.com/) used under [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
-
-This Figma Make file includes photos from [Unsplash](https://unsplash.com) used under [license](https://unsplash.com/license).
+Technology logos are from [Simple Icons](https://simpleicons.org/) ([CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)) and [Iconify / SVG Logos](https://github.com/gilbarbara/logos) ([CC0 1.0](https://github.com/gilbarbara/logos/blob/main/LICENSE.txt)); the marks themselves belong to their respective owners.

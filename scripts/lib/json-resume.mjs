@@ -9,9 +9,8 @@ const NETWORKS = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
   bluesky: 'Bluesky',
-  twitter: 'X',
+  x: 'X',
   telegram: 'Telegram',
-  discord: 'Discord',
   signal: 'Signal',
   ens: 'ENS',
 };

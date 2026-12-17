@@ -5,7 +5,7 @@ import { escapeHtml } from './markdown-to-html.mjs';
 import { CV_FORMATS } from './resources.mjs';
 
 // Contacts that are public profiles of the same person (schema.org sameAs).
-const PROFILE_KEYS = new Set(['github', 'linkedin', 'bluesky', 'twitter']);
+const PROFILE_KEYS = new Set(['linkedin', 'x', 'github', 'bluesky']);
 
 // actual pixel size of the rendered image (1.91:1, rendered at 2x)
 export const OG_IMAGE_SIZE = { width: 2400, height: 1260 };

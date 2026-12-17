@@ -24,7 +24,7 @@ One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor
 
 ## Stack
 
-Vite + React 19, no Next.js. Use plain `<img>` tags, not `next/image`.
+Vite + React 19, no Next.js, no Tailwind or UI kit: styles are plain CSS (`src/styles/index.css` reset + `src/styles/terminal.css`), and `react`/`react-dom` are the only runtime deps. Use plain `<img>` tags, not `next/image`.
 
 ## SEO, discoverability & agent-readable output
 

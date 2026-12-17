@@ -1,14 +1,7 @@
-// Single source of truth for CV content is root cv-data.jsx.
-// This module loads that file's source via Vite's ?raw import and evaluates it
-// in a sandbox, so the standalone CV.html page (classic script + window.CV)
-// and the Vite app share ONE data file that can never drift.
-//
-// Why not `import { CV } from '../../cv-data.jsx'`? babel-standalone on the
-// standalone page transpiles text/babel scripts as CommonJS: an `export {}`
-// statement in the shared file becomes `exports.CV = CV`, which throws
-// "exports is not defined" in classic script scope (verified in a real
-// browser). Keeping cv-data.jsx free of module syntax and evaluating the raw
-// text here is the only shape that works for BOTH consumers.
+// Single source of truth for CV content is root cv-data.jsx, a plain script
+// that assigns window.CV. This module loads its source via Vite's ?raw import
+// and evaluates it in a sandbox; scripts/lib/load-cv.mjs does the same in Node
+// for the build-time generators (llms.txt, cv.json, cv.pdf, …).
 import raw from '../../cv-data.jsx?raw';
 
 /** a keyword line, e.g. infrastructure: Terraform, Packer, … */
@@ -54,6 +47,8 @@ export interface ContactEntry {
   k: string;
   v: string;
   href: string;
+  /** highlighted, listed first */
+  primary?: boolean;
 }
 
 export interface Flagship {

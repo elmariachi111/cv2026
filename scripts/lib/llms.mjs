@@ -5,6 +5,7 @@ import { absoluteUrl } from './load-cv.mjs';
 import { CV_FORMATS } from './resources.mjs';
 
 const LLMS_FULL_PATH = '/llms-full.txt';
+const PROFILE_NAMES = { linkedin: 'LinkedIn', x: 'X', github: 'GitHub' };
 
 const join = (lines) => lines.filter((l) => l !== null && l !== undefined).join('\n') + '\n';
 const link = (text, href) => (href ? `[${text}](${href})` : text);
@@ -85,6 +86,7 @@ function facts(cv) {
     `- Writing code since: ${cv.codingSince}`,
     `- Website: ${urlLink(cv.seo.url)}`,
     `- Email: ${cv.email}`,
+    `- Follow: ${cv.contacts.filter((c) => c.primary).map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)).join(' · ')}`,
     `- Roles: ${cv.roles.join(' · ')}`,
     `- Operating principles: ${cv.principles.join(', ')}`,
   ];

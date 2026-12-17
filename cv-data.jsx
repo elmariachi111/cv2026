@@ -234,16 +234,16 @@ const CV = {
     { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8' },
   ],
 
+  // `primary` channels come first and are highlighted: where people should go.
   contacts: [
+    { k: 'linkedin', v: '@stadolf', href: 'https://www.linkedin.com/in/stadolf/', primary: true },
+    { k: 'x', v: '@stadolf', href: 'https://x.com/stadolf', primary: true },
     { k: 'email', v: 'elmariachi111+cv@proton.me', href: 'mailto:elmariachi111+cv@proton.me' },
     { k: 'github', v: '@elmariachi111', href: 'https://github.com/elmariachi111' },
-    { k: 'linkedin', v: '@stadolf', href: 'https://www.linkedin.com/in/stadolf/' },
     { k: 'bluesky', v: '@stadolf.bsky.social', href: 'https://bsky.app/profile/stadolf.bsky.social' },
-    { k: 'ens', v: 'stadolf.eth', href: 'https://etherscan.io/address/stadolf.eth' },
     { k: 'signal', v: '@stadolf.11', href: 'https://signal.me/#eu/GcSDEor3MIBOMX16K4F0vVTE8ciOsXldtd4Mcm8zGasVqaSz3xtMvK873CqgNAwe' },
     { k: 'telegram', v: '@stadolf', href: 'https://t.me/stadolf' },
-    { k: 'discord', v: 'elmariachi#8789', href: 'https://discord.com/users/elmariachi' },
-    { k: 'twitter', v: '@stadolf', href: 'https://twitter.com/stadolf' },
+    { k: 'ens', v: 'stadolf.eth', href: 'https://etherscan.io/address/stadolf.eth' },
   ],
 };
 
