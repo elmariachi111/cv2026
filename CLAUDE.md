@@ -35,3 +35,5 @@ All derived from `cv-data.jsx` by `scripts/vite-plugin-agent-readable.mjs`: don'
 - `#root` is pre-filled with the CV as static HTML for no-JS agents; React replaces it on mount.
 - `public/og-image.jpg` and `public/cv.pdf` need Chrome, so they're rendered locally and committed: run `pnpm assets` after changing `cv-data.jsx` (the build warns when they're stale, via `scripts/generated-assets.json`).
 - Hosting is Netlify (static `dist/`).
+- The footer's CO₂ figure is NOAA's latest Mauna Loa weekly mean, fetched at build time (`scripts/lib/co2.mjs`, injected as `__CO2__`); offline builds hide it, and `CO2_PPM=… pnpm dev` fakes one. It's only as fresh as the last deploy.
+- Never publish the birth year anywhere (data, generated files, copy); the footer's "born at 334 ppm" is the only hint.

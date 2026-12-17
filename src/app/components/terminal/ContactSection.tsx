@@ -1,6 +1,7 @@
 import { CV, type ContactEntry } from '../../../data/cv';
 import { SecHead } from './SecHead';
 import { IdCard } from './IdCard';
+import { KeysPanel } from './KeysPanel';
 
 function Cell({ c }: { c: ContactEntry }) {
   return (
@@ -30,6 +31,7 @@ export function ContactSection() {
                 <span className="v">save contact (.vcf)</span>
               </a>
             </div>
+            <KeysPanel />
           </div>
           <IdCard />
         </div>

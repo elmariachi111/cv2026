@@ -3,6 +3,7 @@ import path from 'path'
 import { execFileSync } from 'child_process'
 import react from '@vitejs/plugin-react'
 import { agentReadable } from './scripts/vite-plugin-agent-readable.mjs'
+import { latestCo2 } from './scripts/lib/co2.mjs'
 
 // Branch and short commit for the top bar. Netlify checks out a detached HEAD
 // and sets BRANCH / COMMIT_REF instead.
@@ -16,10 +17,12 @@ function git(...args: string[]): string {
 const gitBranch = process.env.BRANCH || git('rev-parse', '--abbrev-ref', 'HEAD').replace(/^HEAD$/, '') || 'main'
 const gitSha = (process.env.COMMIT_REF || git('rev-parse', 'HEAD')).slice(0, 7)
 
-export default defineConfig({
+export default defineConfig(async () => ({
   define: {
     __GIT_BRANCH__: JSON.stringify(gitBranch),
     __GIT_SHA__: JSON.stringify(gitSha),
+    // footer: latest Mauna Loa weekly mean, or null when NOAA can't be reached
+    __CO2__: JSON.stringify(await latestCo2()),
   },
   plugins: [
     react(),
@@ -35,4 +38,4 @@ export default defineConfig({
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
-})
+}))

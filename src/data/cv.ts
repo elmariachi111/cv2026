@@ -102,7 +102,6 @@ export interface CVData {
   location: string;
   email: string;
   site: string;
-  birthYear: number;
   codingSince: number;
   /** how I work: the inverted bar under the hero */
   principles: string[];
@@ -144,5 +143,4 @@ function loadCV(): CVData {
 }
 
 export const CV: CVData = loadCV();
-export const BIRTH_YEAR = CV.birthYear;
 export const CODING_SINCE = CV.codingSince;

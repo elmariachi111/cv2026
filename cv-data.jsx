@@ -12,12 +12,11 @@ const CV = {
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
-  birthYear: 1978,
   codingSince: 1998,
   // How I work: the inverted bar under the hero. Established terms, not slogans.
   principles: ['first principles', 'spike-first', 'YAGNI / simplicity', 'collective code ownership', 'AI-native, agentic engineering loops'],
   // What I care about beyond work: the "cares" row of the ID card.
-  values: ['fairness', 'climate', 'civil rights & democracy'],
+  values: ['climate justice', 'cycling culture', 'civil rights', 'equality'],
 
   // Search / social / agent metadata. Injected into index.html and the
   // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.
