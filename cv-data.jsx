@@ -58,7 +58,7 @@ const CV = {
       project: 'elgora.ai',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
-      role: 'main assignment',
+      role: 'Senior Engineer',
       org: 'Molecule',
       since: '2026',
       pitch: 'A combined on-chain settlement layer and agent framework for assigning, monitoring and judging agentic work. Bounties wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
