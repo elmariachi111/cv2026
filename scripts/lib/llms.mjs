@@ -45,11 +45,15 @@ function historySection(h) {
     '',
     `${period} (${h.dur})`,
     '',
-    h.desc,
+    ...h.points.map((p) => `- ${p}`),
     '',
     `Tech: ${h.tech.join(', ')}`,
     '',
   ];
+}
+
+function earlierLine(e) {
+  return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${e.line}`;
 }
 
 function skillSection(cat) {
@@ -129,6 +133,10 @@ export function renderLlmsFullTxt(cv) {
     '## Experience',
     '',
     ...cv.history.flatMap(historySection),
+    '### Earlier',
+    '',
+    ...cv.earlier.map(earlierLine),
+    '',
     '## Skills',
     '',
     ...cv.skills.flatMap(skillSection),

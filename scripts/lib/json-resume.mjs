@@ -42,9 +42,18 @@ function work(h) {
     position: h.role,
     startDate: isoDate(h.from),
     ...(h.to === 'now' ? {} : { endDate: isoDate(h.to) }),
-    summary: stripMarkdownLinks(h.desc),
-    highlights: h.label ? [h.label] : [],
+    highlights: h.points.map((p) => stripMarkdownLinks(p).replace(/\*\*/g, '')),
     keywords: h.tech,
+  };
+}
+
+function earlierWork(e) {
+  return {
+    name: e.company,
+    position: e.role,
+    startDate: isoDate(e.from),
+    endDate: isoDate(e.to),
+    summary: stripMarkdownLinks(e.line),
   };
 }
 
@@ -69,7 +78,7 @@ export function renderJsonResume(cv) {
         .filter((c) => NETWORKS[c.k])
         .map((c) => ({ network: NETWORKS[c.k], username: c.v.replace(/^@/, ''), url: c.href })),
     },
-    work: cv.history.map(work),
+    work: [...cv.history.map(work), ...cv.earlier.map(earlierWork)],
     education: cv.education.filter((e) => DEGREE.test(e.ttl)).map(education),
     awards: [...cv.education, ...cv.speaking]
       .filter((e) => AWARD.test(e.ttl))

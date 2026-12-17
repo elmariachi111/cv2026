@@ -31,11 +31,22 @@ export interface HistoryEntry {
   logoImage?: string;
   company: string;
   role: string;
-  desc: string;
+  /** what I did; **bold** marks the keyword, [text](url) links */
+  points: string[];
   tech: string[];
+  /** alt text / caption for the photo */
   label?: string;
   image?: string;
   imagePosition?: string;
+}
+
+/** an older role, shown as one line */
+export interface EarlierEntry {
+  from: string;
+  to: string;
+  company: string;
+  role: string;
+  line: string;
 }
 
 export interface QualEntry {
@@ -97,6 +108,7 @@ export interface CVData {
   flagships: Flagship[];
   skills: SkillCategory[];
   history: HistoryEntry[];
+  earlier: EarlierEntry[];
   education: QualEntry[];
   publications: QualEntry[];
   speaking: QualEntry[];

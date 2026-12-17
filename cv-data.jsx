@@ -154,6 +154,8 @@ const CV = {
     },
   ],
 
+  // Full entries, newest first: 2-4 bullets each, **bold** marks the
+  // keyword to remember, [text](url) links. Older roles live in `earlier`.
   history: [
     {
       from: '2026',
@@ -161,11 +163,12 @@ const CV = {
       dur: '~ present',
       logo: 'M',
       logoImage: '/assets/logos/company/molecule_protocol_logo.jpeg',
-      company: 'Molecule (Return Engagement)',
-      role: 'Senior Engineer · Agent Orchestration & On-Chain Settlement',
-      desc:
-        'Back at Molecule to co-build [elgora.ai](https://elgora.ai), a bounty marketplace for scientific challenges (see current work): settlement contracts, Guardian agent ops and the agent infrastructure behind them.',
-      tech: ['OpenClaw', 'Hermes', 'Solidity', 'vLLM', 'llama.cpp', 'macOS virt', 'GPU ops'],
+      company: 'Molecule',
+      role: 'Senior Engineer · elgora.ai',
+      points: [
+        'Back at Molecule to co-build [elgora.ai](https://elgora.ai), open bounties for AI agents: **settlement contracts**, **Guardian agent ops** and the agent infrastructure behind them (see current work)',
+      ],
+      tech: ['Solidity', 'OpenClaw', 'Hermes', 'vLLM'],
       label: 'elgora.ai · agentic bounty marketplace',
       image: '/assets/optimized/cambridge.jpg',
       imagePosition: 'center 90%',
@@ -178,9 +181,13 @@ const CV = {
       logoImage: '/assets/logos/company/welshare_logo.jpeg',
       company: 'welshare.health',
       role: 'Advisor → Tech Co-founder',
-      desc:
-        'Joined as advisor in Jul 2024, then the founding team as tech co-founder and investor in Mar 2025. Designed and built the Health Profile Matching Protocol (HPMP) that connects agentic researchers and patients to assemble cohorts for clinical trials on wearable and real-world health data. Matching runs inside trusted execution environments via [Nillion](https://nillion.com); patient data is never disclosed to agents. Shipped one of the earliest production MCP servers: a FHIR health-profile endpoint for AI assistants with OAuth-bound profile JWTs, one-time 256-bit download tokens (Redis GETDEL, atomic consume), DID-verified file ownership and AES-256-GCM encryption at rest — adopted MCP within two weeks of its first release.',
-      tech: ['TypeScript', 'React', 'FHIR HL7', 'Nillion', 'TEE', 'MCP', 'AES-256-GCM', 'Cryptography'],
+      points: [
+        'Advisor from Jul 2024, **tech co-founder** and investor from Mar 2025',
+        'Designed the **Health Profile Matching Protocol** (HPMP): agentic researchers find patients for clinical-trial cohorts on wearable and real-world health data',
+        'Matching runs in **trusted execution environments** via [Nillion](https://nillion.com): patient data is never disclosed to agents',
+        'Shipped one of the **earliest production MCP servers**, within two weeks of MCP\'s first release: a FHIR health-profile endpoint with OAuth-bound JWTs, one-time download tokens and AES-256-GCM encryption at rest',
+      ],
+      tech: ['TypeScript', 'FHIR', 'Nillion', 'TEE', 'MCP'],
       label: 'welshare.health · HPMP dashboard',
       image: '/assets/optimized/welshare_gang.jpg',
     },
@@ -192,9 +199,12 @@ const CV = {
       logoImage: '/assets/logos/company/molecule_protocol_logo.jpeg',
       company: 'Molecule',
       role: 'Lead Engineer · On-Chain Systems',
-      desc:
-        'Pioneered IP tokenization infrastructure (IPNFTs). Built smart contracts for crowdfunding protocols (bio.xyz, IPT crowdsales) and bonding-curve markets (Catalyst). Production grade Solidity, audited, deployed on mainnet and Base.',
-      tech: ['Solidity', 'Foundry', 'Subgraphs', 'ERC-20/721/1155', 'DeFi', 'Tokenization'],
+      points: [
+        'Pioneered **IP tokenization** infrastructure (IPNFTs)',
+        'Smart contracts for **crowdfunding** (bio.xyz, IPT crowdsales) and **bonding-curve markets** (Catalyst)',
+        '**Audited** production Solidity, deployed on mainnet and Base',
+      ],
+      tech: ['Solidity', 'Foundry', 'Subgraphs', 'ERC-20/721/1155'],
       label: 'molecule.xyz · IPNFT minter',
       imagePosition: 'center 30%',
       image: '/assets/optimized/desci_berlin_23.jpg',
@@ -207,8 +217,10 @@ const CV = {
       logoImage: '/assets/logos/company/splice_logo.png',
       company: 'Splice / ETHGlobal',
       role: 'Technical Cofounder',
-      desc:
-        'ETHOnline 2021 finalist ([SPLICE](https://ethglobal.com/showcase/splice-dzc68) - generative on-chain art splitting royalties to NFT communities). Earlier: decentralized EHRs, DID/VC/VP-based certificate validators.',
+      points: [
+        '**ETHOnline 2021 finalist** with [SPLICE](https://ethglobal.com/showcase/splice-dzc68): generative on-chain art that splits royalties with NFT communities',
+        'Before that: decentralized health records, **DID/VC**-based certificate validators',
+      ],
       tech: ['Solidity', 'DID/VC', 'IPFS', 'React'],
       label: 'splice · finalist demo',
       imagePosition: 'center 60%',
@@ -222,82 +234,54 @@ const CV = {
       logoImage: '/assets/logos/company/turbinekreuzberg_logo.jpeg',
       company: 'Turbine Kreuzberg',
       role: 'Developer Ambassador',
-      desc:
-        "Developer Ambassador at one of Berlin's most respected dev shops. Organized meetups for coding.earth across Germany and Portugal. Head curator of [code.talks](https://codetalks.com/) 2022. Pre-sales, internal education, technical writing, conference keynotes.",
+      points: [
+        "Developer Ambassador at one of Berlin's most respected dev shops: **pre-sales**, internal education, technical writing, **conference keynotes**",
+        'Organized **coding.earth** meetups across Germany and Portugal',
+        'Head curator of [code.talks](https://codetalks.com/) 2022',
+      ],
       tech: ['Node.js', 'Vue', 'React', 'GraphQL', 'AWS'],
       label: 'code.talks 2022 · curator track',
       imagePosition: 'center 60%',
       image: '/assets/optimized/meetup.jpg',
     },
+  ],
+
+  // Older roles: one line each, no photo, no tags.
+  earlier: [
     {
       from: '2015',
       to: '2018',
-      dur: '3 yrs',
-      logo: 'C',
-      logoImage: '/assets/logos/company/mcube_logo.jpg',
-      company: 'M-Cube (Check24 Incubator)',
-      role: 'Senior Engineer · Comparison Portals',
-      desc:
-        'Built comparison portals across several Check24 incubator startups. Engines, backends, internal tools, CI/CD, testing infrastructure, growth-hacking & SEO at scale.',
-      tech: ['Symfony', 'PHP', 'MongoDB', 'Node.js', 'CI/CD'],
-      label: 'augen-lasern-vergleich.de · comparison portal',
-      image: '/assets/optimized/alv.jpg',
+      company: 'M-Cube (Check24 incubator)',
+      role: 'Senior Engineer',
+      line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, SEO at scale.',
     },
     {
       from: '2012',
       to: '2015',
-      dur: '3 yrs',
-      logo: 'D',
-      logoImage: '/assets/logos/company/discounto.jpeg',
       company: 'Discounto',
       role: 'Señor Engineer',
-      desc:
-        'Full-stack work on a product offer search engine - PHP/[Symfony2](https://symfony.com/), performance tuning, build pipelines (Phing), CI setup, backend migration, and frontend templating. End-to-end ownership of a platform with real scaling ambitions.',
-      tech: ['PHP', 'Symfony2', 'JavaScript', 'Phing', 'CI/CD', 'FreeBSD'],
-      label: 'discounto · search engine',
-      image: '/assets/optimized/discounto.jpg',
+      line: 'Full-stack on a product-offer search engine (PHP/Symfony2): performance tuning, build pipelines, CI, backend migration.',
     },
     {
       from: '2010',
       to: '2012',
-      dur: '2 yrs',
-      logo: 'SDS',
-      logoImage: '/assets/logos/company/samsung_sds_logo.jpeg',
       company: 'Samsung SDS',
-      role: 'Team Lead · Java Enterprise Engineering',
-      desc:
-        'Led a team of 8 engineers building Java EE eCommerce applications. Backend work on Oracle SQL, Spring, and iBATIS. Bonus: built a bada restarurant finder app in C++ (Samsung mobile OS)',
-      tech: ['Java EE', 'Spring', 'Oracle SQL', 'iBATIS', 'Weblogic'],
-      label: 'samsung sds · ecommerce platform',
-      imagePosition: 'center 60%',
-      image: '/assets/optimized/sds.png',
+      role: 'Team Lead · Java Enterprise',
+      line: 'Led 8 engineers building Java EE e-commerce applications (Spring, Oracle, iBATIS).',
     },
     {
       from: '2002',
       to: '2008',
-      dur: '6 yrs',
-      logo: 'AD',
-      logoImage: '/assets/logos/company/areamobile_sq.webp',
       company: 'AreaDigital AG',
       role: 'Founder · CTO · Editor in Chief',
-      desc:
-        'Founded, grew and exited AreaDigital AG - a digital media house with >30 employees, 4 publications, homegrown digital service business and data APIs. Publishing partners included IDG.',
-      tech: ['PHP', 'MySQL', '.NET', 'JavaScript'],
-      label: 'areamobile.de · 2007 archive',
-      image: '/assets/areamobile_founding_furniture.jpg',
-      imagePosition: 'center 60%',
+      line: 'Founded, grew and exited a digital media house: 30+ people, 4 publications, data APIs; publishing partners included IDG.',
     },
     {
       from: '1999',
       to: '2002',
-      dur: '3 yrs',
-      logo: '?',
-      company: 'Y2K Startups',
+      company: 'Y2K startups',
       role: 'Student Engineer',
-      desc:
-        'Systems programming across several engagements: fractal compression algorithms in plain C++ (CodeWarrior, Win32) at [Canto](https://www.canto.com/); COM-based testing infrastructure at [microtool](https://www.microtool.de/); C++ interfaces for a restaurant-finder app on Samsung\'s proprietary bada OS; Java work at astromo (Liberal Energy Markets) and [ecrypt](https://www.secrypt.de/en/homepage/).',
-      tech: ['C++', 'ANSI C', 'Java', 'COM', 'Win32', 'Fractal Compression', 'Cryptography'],
-      label: '1999 · build pipeline',
+      line: 'C++ fractal compression at [Canto](https://www.canto.com/), COM test infrastructure at [microtool](https://www.microtool.de/), Java at astromo and [ecrypt](https://www.secrypt.de/en/homepage/).',
     },
   ],
 

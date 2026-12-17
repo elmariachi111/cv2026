@@ -1,10 +1,6 @@
 import { CV, type Flagship } from '../../../data/cv';
 import { SecHead } from './SecHead';
-
-/** "**word** rest" → <strong>word</strong> rest */
-function withBold(text: string) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
-}
+import { RichText } from './RichText';
 
 const bareUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -25,7 +21,7 @@ function WorkEntry({ f }: { f: Flagship }) {
       <p className="f-pitch">{f.pitch}</p>
       <ul className="f-points">
         {f.points.map((p) => (
-          <li key={p}>{withBold(p)}</li>
+          <li key={p}><RichText text={p} /></li>
         ))}
       </ul>
       <footer className="f-foot">
