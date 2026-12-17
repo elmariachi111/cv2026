@@ -14,8 +14,8 @@ const CV = {
   site: 'stadolf.de',
   birthYear: 1978,
   codingSince: 1998,
-  // How I work: the inverted bar under the hero. Short, imperative-ish.
-  principles: ['think it through', 'spike before deciding', 'ship lean, strip it down', 'one repo, no silos', 'AI-heavy, humans in the loop'],
+  // How I work: the inverted bar under the hero. Established terms, not slogans.
+  principles: ['first principles', 'spike-first', 'radical simplicity', 'collective code ownership', 'human-in-the-loop AI'],
   // What I care about beyond work: the "cares" row of the ID card.
   values: ['fairness', 'climate', 'civil rights & democracy'],
 
