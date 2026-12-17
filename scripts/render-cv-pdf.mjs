@@ -33,7 +33,7 @@ const PRINT_CSS = `
   /* header: title line, dek, contact line, how-I-work / cares lines */
   h1 + p { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; color: #6b7079; margin-bottom: 6pt; }
   blockquote { margin-top: 0; }
-  blockquote strong { font-weight: 400; background: #1c1e21; color: #fff; padding: 0 2pt; }
+  blockquote strong { font-weight: 400; background: #97d8b0; color: #1c1e21; padding: 0 2pt; } /* the site's --t-hilite */
   blockquote + p { margin-bottom: 6pt; }
   blockquote + p ~ p { margin-bottom: 1pt; color: #4a4e55; }
   /* last section (other contacts, keys): one column, addresses are long */

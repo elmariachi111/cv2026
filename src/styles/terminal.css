@@ -14,6 +14,8 @@
   --t-fg-mute: #56565a;
   --t-accent: #7dffaf;
   --t-accent-dim: #4a8c66;
+  /* inline highlights: the accent's hue, desaturated (~45 %) so it doesn't glare */
+  --t-hilite: #97d8b0;
   --t-cursor: var(--t-accent);
   --t-font-mono: 'JetBrains Mono', 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -344,7 +346,7 @@
 .t-root strong {
   font-weight: inherit;
   color: var(--t-bg);
-  background: var(--t-fg);
+  background: var(--t-hilite);
   padding: 0 0.3em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;

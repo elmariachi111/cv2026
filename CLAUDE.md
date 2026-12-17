@@ -20,7 +20,7 @@
 
 ## Visual style
 
-One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor and a few "live" markers; everything else is grays. No glows (`text-shadow`/`box-shadow`), no ambient gradients, no per-section or per-entry hue coding, no brand palettes on the flagship cards. Gradients are only allowed where they do a job (hero photo fade, marquee edge fade).
+One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor and a few "live" markers; everything else is grays. Inline highlights (`**bold**` in the data) are reverse video on `--t-hilite`, a desaturated version of the accent; the inverted bars (how I work, panel footers) stay gray. No glows (`text-shadow`/`box-shadow`), no ambient gradients, no per-section or per-entry hue coding, no brand palettes on the flagship cards. Gradients are only allowed where they do a job (hero photo fade, marquee edge fade).
 
 ## Stack
 
