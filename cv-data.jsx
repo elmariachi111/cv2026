@@ -11,7 +11,10 @@ const CV = {
   birthYear: 1978,
   codingSince: 1998,
   roles: ['developer', 'agent charmer', 'environmentalist', 'protocol gardener'],
-  principles: ['privacy', 'open protocols', 'permissionless access', 'sustainability', 'censorship resistance'],
+  // How I work: the inverted bar under the hero. Short, imperative-ish.
+  principles: ['think it through', 'spike before deciding', 'ship lean, strip it down', 'one repo, no silos', 'AI-heavy, humans in the loop'],
+  // What I care about beyond work: the "cares" row of the ID card.
+  values: ['fairness', 'climate', 'civil rights & democracy'],
 
   // Search / social / agent metadata. Injected into index.html and the
   // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.

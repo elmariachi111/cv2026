@@ -31,6 +31,12 @@ export function HeroSection() {
 
         </div>
       </div>
+      <div className="t-principles">
+        <span className="lbl">how I work</span>
+        {CV.principles.map((txt) => (
+          <span className="val" key={txt}>{txt}</span>
+        ))}
+      </div>
     </section>
   );
 }

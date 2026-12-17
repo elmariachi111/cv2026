@@ -88,7 +88,8 @@ function facts(cv) {
     `- Email: ${cv.email}`,
     `- Follow: ${cv.contacts.filter((c) => c.primary).map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)).join(' · ')}`,
     `- Roles: ${cv.roles.join(' · ')}`,
-    `- Operating principles: ${cv.principles.join(', ')}`,
+    `- How I work: ${cv.principles.join('; ')}`,
+    `- Cares about: ${cv.values.join('; ')}`,
   ];
 }
 

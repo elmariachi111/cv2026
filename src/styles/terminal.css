@@ -209,27 +209,45 @@
 }
 .t-tagline .acc { color: var(--t-fg); }
 
-/* ── Values strip ──────────────────────────────────────────────────── */
+/* ── How I work: inverted bar closing the hero ─────────────────────── */
 
-.t-values-strip {
-  padding: 14px 28px;
-  border-top: 1px solid var(--t-line);
+.t-principles {
+  position: relative;
+  z-index: 1;
+  padding: 9px 28px;
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0 14px;
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  color: var(--t-fg-dim);
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 4px 0;
+  font-size: 12.5px;
+  background: color-mix(in srgb, var(--t-fg), transparent 12%);
+  color: var(--t-bg);
 }
-.t-values-strip .lbl {
-  color: var(--t-fg-mute);
+.t-principles .lbl {
+  margin-right: auto;
+  padding-right: 24px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 11px;
+  color: color-mix(in srgb, var(--t-bg), transparent 40%);
 }
-.t-values-strip .val { padding: 2px 0; color: var(--t-fg); }
-.t-values-strip .sep { color: var(--t-fg-mute); }
+.t-principles .val { font-weight: 500; }
+.t-principles .val { white-space: nowrap; }
+.t-principles .val:not(:last-child)::after {
+  content: '·';
+  margin: 0 12px;
+  color: color-mix(in srgb, var(--t-bg), transparent 50%);
+}
+@media (max-width: 900px) {
+  .t-principles { justify-content: flex-start; }
+  .t-principles .lbl { width: 100%; margin-bottom: 2px; }
+}
+/* phones: one principle per line, no separators */
+@media (max-width: 640px) {
+  .t-principles .val { width: 100%; }
+  .t-principles .val:not(:last-child)::after { content: none; }
+}
 
 /* ── Current work (~/current-work) ─────────────────────────────────── */
 
@@ -735,7 +753,7 @@
   .t-topbar { padding: 10px 12px; }
   .t-sec-head { padding: 12px 12px; gap: 8px; }
   .t-hero { padding: 28px 14px 24px; gap: 24px; }
-  .t-values-strip { padding: 12px 14px; }
+  .t-principles { padding: 9px 14px; }
   .t-flagship, .t-flagship.is-compact { padding: 18px 14px; }
   .t-section:not(.t-hero-sec) { margin-top: 24px; }
   .t-history-row { padding: 22px 14px; gap: 14px; }
@@ -746,6 +764,5 @@
   .t-neofetch { padding: 14px 14px 16px; }
 
   /* Hide secondary chrome on small screens */
-  .t-values-strip { display: none; }
   .t-sec-head .hint { display: none; }
 }

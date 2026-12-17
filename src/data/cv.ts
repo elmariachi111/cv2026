@@ -99,7 +99,10 @@ export interface CVData {
   birthYear: number;
   codingSince: number;
   roles: string[];
+  /** how I work: the inverted bar under the hero */
   principles: string[];
+  /** what I care about beyond work: the ID card's "cares" row */
+  values: string[];
   flagships: Flagship[];
   skills: SkillCategory[];
   history: HistoryEntry[];

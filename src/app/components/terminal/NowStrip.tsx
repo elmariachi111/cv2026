@@ -51,24 +51,13 @@ function WorkEntry({ f }: { f: Flagship }) {
 
 export function NowStrip() {
   return (
-    <>
-      <div className="t-values-strip">
-        <span className="lbl">// operating principles</span>
-        {CV.principles.map((txt, i) => (
-          <span key={txt} style={{ display: 'contents' }}>
-            <span className="val">{txt}</span>
-            {i < CV.principles.length - 1 && <span className="sep">·</span>}
-          </span>
-        ))}
-      </div>
-      <section className="t-section t-now">
+    <section className="t-section t-now">
         <SecHead marker="//" title="ls ~/current-work" hint="what I'm building right now" />
         <div className="t-now-grid">
           {CV.flagships.map((f) => (
             <WorkEntry f={f} key={f.project} />
           ))}
         </div>
-      </section>
-    </>
+    </section>
   );
 }

@@ -116,7 +116,10 @@ export function renderJsonResume(cv) {
       ...(f.org ? { entity: f.org } : {}),
       keywords: f.stack ?? [],
     })),
-    interests: [{ name: 'Operating principles', keywords: cv.principles }],
+    interests: [
+      { name: 'How I work', keywords: cv.principles },
+      { name: 'Cares about', keywords: cv.values },
+    ],
     meta: {
       canonical: absoluteUrl(cv, '/cv.json'),
       version: 'v1.0.0',

@@ -32,6 +32,7 @@ export function IdCard() {
       <NeoRow k="location"   v="berlin neukölln" />
       <NeoRow k="role"   v="agentic systems engineer" />
       <NeoRow k="shell"  v="zsh + tmux" />
+      <NeoRow k="cares"  v={CV.values.join(' · ')} />
       <hr />
       <NeoRow k="age"    v={`${ageNow()}y`} />
       <NeoRow k="born"   v={`${BIRTH_YEAR}.01 · DE`} />
