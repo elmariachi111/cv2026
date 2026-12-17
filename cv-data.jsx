@@ -4,7 +4,7 @@ const CV = {
   handle: 'elmariachi',
   tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
   blurb:
-    'Twenty years of shipping production-grade, resilient and maintainable software. Now building agent orchestration and on-chain settlement for scientific research.',
+    'Twenty years of shipping production-grade, resilient and maintainable software. Now running agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
@@ -21,10 +21,10 @@ const CV = {
     shortTitle: 'Stefan Adolf — Agentic Systems Engineer',
     // ~155 chars: what search engines show under the title
     description:
-      'Berlin-based agentic systems engineer, shipping software since Y2K. Now building agent orchestration and on-chain settlement for scientific research.',
+      'Berlin-based agentic systems engineer, shipping software since Y2K. Runs agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
-      'Twenty years of production-grade, resilient software. Building elgora.ai, open bounties for AI agents with USDC escrow and on-chain Guardian judging, plus an agentic climate-news pipeline.',
+      'Twenty years of production-grade, resilient software. Runs the Guardian agents behind elgora.ai on a self-built fleet: AWS control plane, Mac mini cluster, self-hosted inference. Plus an agentic climate-news pipeline.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
       'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
@@ -41,14 +41,17 @@ const CV = {
       role: 'Senior Engineer',
       org: 'Molecule',
       since: '2026',
-      pitch: 'Open bounties for AI agents: rewards wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
+      pitch: 'Open bounties for AI agents: rewards wait in USDC escrow, independent Guardian agents judge the solutions on-chain. I run those agents and the infrastructure they live on.',
       points: [
-        '**Settlement contracts**: challenges escrowed in USDC, submissions **time-lock encrypted** until the deadline, Guardian verdicts counted on-chain',
-        '**Guardian ops**: a diverse roster of independent judging agents, kept running and accountable',
-        '**Agent infrastructure**: automated rollout on local macOS clusters and GPUs, **local inference** with open-source models',
+        "**Guardian agents**: I run, groom and tune the agents that hold elgora's Guardian roles, across the OpenClaw, Hermes, opencode, omp and prime-agent harnesses",
+        '**Agent fleet on AWS**: Packer golden images, Terraform, and a serverless **control plane** (API Gateway, Lambda, DynamoDB) with **token-gated** self-service and its own CLI',
+        '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH **tunnel hub** and an SSM-only **jumphost**: no inbound ports anywhere',
+        '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a **tool-calling conformance probe**',
+        '**Observability**: OpenTelemetry into Grafana, Loki and Tempo plus CloudWatch; usage-driven **right-sizing** halved the fleet\'s EC2 bill',
+        '**Settlement contracts**: USDC escrow, time-lock encrypted submissions, Guardian verdicts counted on-chain',
       ],
       stackLabel: 'stack',
-      stack: ['Solidity', 'EIP-8004', 'OpenClaw', 'Hermes', 'vLLM', 'llama.cpp'],
+      stack: ['OpenClaw', 'Hermes', 'opencode', 'MLX', 'Terraform', 'AWS Lambda', 'Tart/Orchard', 'OpenTelemetry', 'Solidity'],
     },
     {
       project: 'The Good Climate',
@@ -79,79 +82,14 @@ const CV = {
     },
   ],
 
+  // Keyword lines, most relevant first. No self-ratings.
   skills: [
-    {
-      id: '01',
-      title: 'languages',
-      items: [
-        { name: 'TypeScript / JavaScript', level: 5, yrs: '15+' },
-        { name: 'Solidity', level: 4, yrs: '5+' },
-        { name: 'Java', level: 4, yrs: '12+' },
-        { name: 'PHP', level: 3, yrs: '10+' },
-        { name: 'Python', level: 2, yrs: '3+' },
-        { name: 'Bash / Shell', level: 4, yrs: '20+' },
-      ],
-    },
-    {
-      id: '02',
-      title: 'web & frameworks',
-      items: [
-        { name: 'React / Next.js', level: 5, yrs: '10+' },
-        { name: 'Node.js', level: 5, yrs: '12+' },
-        { name: 'Vue', level: 4, yrs: '6+' },
-        { name: 'Symfony', level: 4, yrs: '8+' },
-        { name: 'Spring', level: 3, yrs: '6+' },
-        { name: 'GraphQL', level: 4, yrs: '7+' },
-      ],
-    },
-    {
-      id: '03',
-      title: 'on-chain engineering',
-      items: [
-        { name: 'Foundry / Hardhat', level: 5, yrs: '5+' },
-        { name: 'ERC-20 / 721 / 1155', level: 5, yrs: '5+' },
-        { name: 'Subgraphs (The Graph)', level: 4, yrs: '4+' },
-        { name: 'DID / VC / VP', level: 4, yrs: '5+' },
-        { name: 'Bonding curves / DeFi', level: 4, yrs: '4+' },
-        { name: 'Smart contract security', level: 4, yrs: '5+' },
-      ],
-    },
-    {
-      id: '04',
-      title: 'infra & devops',
-      items: [
-        { name: 'AWS / EC2 / VPS', level: 4, yrs: '12+' },
-        { name: 'Terraform', level: 4, yrs: '6+' },
-        { name: 'Docker', level: 5, yrs: '10+' },
-        { name: 'CI/CD (GH Actions)', level: 5, yrs: '8+' },
-        { name: 'FreeBSD / Linux', level: 4, yrs: '20+' },
-        { name: 'Observability', level: 4, yrs: '8+' },
-      ],
-    },
-    {
-      id: '05',
-      title: 'data & privacy',
-      items: [
-        { name: 'Nillion / TEE', level: 4, yrs: '2+' },
-        { name: 'FHIR HL7', level: 3, yrs: '2+' },
-        { name: 'Cryptography', level: 4, yrs: '10+' },
-        { name: 'MongoDB / Postgres', level: 5, yrs: '15+' },
-        { name: 'Oracle', level: 3, yrs: '8+' },
-        { name: 'MCP / Agent harnesses', level: 4, yrs: '2+' },
-      ],
-    },
-    {
-      id: '06',
-      title: 'practice',
-      items: [
-        { name: 'System architecture', level: 5, yrs: '20+' },
-        { name: 'Technical leadership', level: 5, yrs: '15+' },
-        { name: 'Public speaking & writing', level: 5, yrs: '12+' },
-        { name: 'Pre-sales & business dev', level: 4, yrs: '10+' },
-        { name: 'Curation / event programming', level: 4, yrs: '8+' },
-        { name: 'Mentoring', level: 5, yrs: '15+' },
-      ],
-    },
+    { title: 'agents & LLMs', items: ['OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'MCP servers', 'tool calling', 'agent evals', 'agent fine-tuning', 'OpenRouter', 'Langfuse'] },
+    { title: 'inference', items: ['self-hosted inference on Apple Silicon (MLX)', 'vLLM', 'llama.cpp', 'OpenAI- / Anthropic-compatible serving', 'prompt / KV caching', 'open-weight models (Qwen, GLM, DeepSeek)'] },
+    { title: 'infrastructure', items: ['AWS (EC2, Lambda, API Gateway, DynamoDB, SSM, S3)', 'Terraform', 'Packer', 'Docker', 'GitHub Actions', 'macOS virtualization (Tart, Orchard)', 'Linux / FreeBSD', 'nginx', 'SSH tunnelling'] },
+    { title: 'observability & security', items: ['OpenTelemetry', 'Grafana, Loki, Tempo', 'CloudWatch', 'JWT / JWKS auth', 'secrets management', 'TEEs (Nillion)', 'applied cryptography'] },
+    { title: 'languages & on-chain', items: ['TypeScript', 'Python', 'Bash', 'Solidity', 'React', 'Node.js', 'Foundry', 'ERC-20/721/1155', 'DID/VC', 'earlier: Java, PHP, C++'] },
+    { title: 'practice', items: ['system architecture', 'technical leadership', 'mentoring', 'public speaking & writing', 'pre-sales'] },
   ],
 
   // Full entries, newest first: 2-4 bullets each, **bold** marks the
@@ -166,9 +104,9 @@ const CV = {
       company: 'Molecule',
       role: 'Senior Engineer · elgora.ai',
       points: [
-        'Back at Molecule to co-build [elgora.ai](https://elgora.ai), open bounties for AI agents: **settlement contracts**, **Guardian agent ops** and the agent infrastructure behind them (see current work)',
+        'Back at Molecule to co-build [elgora.ai](https://elgora.ai), open bounties for AI agents: the **Guardian agents**, their fleet on AWS and a **Mac mini cluster**, **self-hosted inference** and the settlement contracts (see current work)',
       ],
-      tech: ['Solidity', 'OpenClaw', 'Hermes', 'vLLM'],
+      tech: ['OpenClaw', 'Hermes', 'Terraform', 'AWS', 'MLX'],
       label: 'elgora.ai · agentic bounty marketplace',
       image: '/assets/optimized/cambridge.jpg',
       imagePosition: 'center 90%',
@@ -286,28 +224,20 @@ const CV = {
   ],
 
   education: [
-    { yr: '2002', ttl: 'Diploma thesis at Heinrich-Hertz-Institut: OBME motion-estimation demonstrator in ANSI C, integrated into HHI\'s H.264 precursor codec', where: 'HHI Berlin' },
     { yr: '1998–2002', ttl: 'Master of Engineering (M.Eng.), Mathematics & Computer Science', where: 'TFH Berlin' },
-    { yr: '2021', ttl: 'ETHOnline Finalist — SPLICE', where: 'ETHGlobal' },
-    { yr: '2022', ttl: 'Head Curator · code.talks', where: 'Hamburg, DE' },
-  ],
-
-  publications: [
-    { yr: '2019', ttl: 'Pump up the JAM with Gatsby', where: 'YouTube', href: 'https://www.youtube.com/watch?v=fwTxNylQhn8' },
-    { yr: '2020', ttl: 'After the Meltdown: rethinking event management platforms', where: 'Medium', href: 'https://medium.com/t14g/decentralized-event-management-platforms-d1fce0748a26' },
-    { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8' },
-    { yr: '2021', ttl: 'Enabling NFT Royalties With EIP-2981', where: 'HackerNoon', href: 'https://hackernoon.com/enabling-nft-royalties-with-eip-2981' },
-    { yr: '2024', ttl: 'What Is a Proof and Why Do You Need One?', where: 'laconic.com', href: 'https://laconic.com/blog/what-is-a-proof' },
-    { yr: '2022', ttl: 'Dezentralität ist die Zukunft', where: 'dotnetpro', href: 'https://www.dotnetpro.de/planung/dezentralitaet-zukunft-2711272.html' },
-    { yr: '2022', ttl: 'Platform Security: Sicherheit braucht starke Authentifizierung', where: 'All About Security', href: 'https://www.all-about-security.de/platform-security-sicherheit-braucht-starke-authentifizierung/' },
-    { yr: '2021', ttl: 'ĐePA: Demystified', where: 'Turbine Kreuzberg', href: 'https://turbinekreuzberg.com/de/themen/depa-digitale-gesundheit-neustart' },
+    { yr: '2002', ttl: 'Diploma thesis: motion-estimation demonstrator in ANSI C for an H.264 precursor codec', where: 'Heinrich-Hertz-Institut, Berlin' },
   ],
 
   speaking: [
-    { yr: '2017-2022', ttl: 'Conference speaker on web3, decentralization, privacy', where: 'EU / DE' },
-    { yr: '2017-2020', ttl: 'Meetup Group President · coding.earth', where: 'Germany / Portugal' },
-    { yr: '2018-2022', ttl: 'Press relations, panels & presale support', where: 'Turbine Kreuzberg' },
-    { yr: '2017', ttl: 'Best Speaker Award Dev Day 17', where: 'Turbine Kreuzberg' },
+    { yr: '2017–2022', ttl: 'Conference speaker on web3, decentralization and privacy', where: 'EU / DE' },
+    { yr: '2017', ttl: 'Best Speaker Award, Dev Day 17', where: 'Turbine Kreuzberg' },
+  ],
+
+  publications: [
+    { yr: '2024', ttl: 'What Is a Proof and Why Do You Need One?', where: 'laconic.com', href: 'https://laconic.com/blog/what-is-a-proof' },
+    { yr: '2022', ttl: 'Platform Security: Sicherheit braucht starke Authentifizierung', where: 'All About Security', href: 'https://www.all-about-security.de/platform-security-sicherheit-braucht-starke-authentifizierung/' },
+    { yr: '2021', ttl: 'Enabling NFT Royalties With EIP-2981', where: 'HackerNoon', href: 'https://hackernoon.com/enabling-nft-royalties-with-eip-2981' },
+    { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8' },
   ],
 
   contacts: [

@@ -91,7 +91,7 @@ export function renderJsonResume(cv) {
     })),
     skills: cv.skills.map((cat) => ({
       name: cat.title,
-      keywords: cat.items.map((s) => s.name),
+      keywords: cat.items,
     })),
     projects: cv.flagships.map((f) => ({
       name: f.project,

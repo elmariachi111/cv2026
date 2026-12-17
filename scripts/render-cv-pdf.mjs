@@ -32,8 +32,8 @@ const PRINT_CSS = `
   strong { font-weight: 600; }
   /* the facts list under the name: compact, two columns */
   blockquote + ul { columns: 2; column-gap: 18pt; padding-left: 0; list-style: none; color: #4a4e55; }
-  /* skill lists (the only h3 directly followed by a list): two columns */
-  h3 + ul { columns: 2; column-gap: 18pt; }
+  /* contact (the last section): three columns */
+  h2:last-of-type + ul { columns: 3; column-gap: 18pt; }
   /* keep an entry's heading with its first lines */
   h3 + p { break-before: avoid; }
 `;

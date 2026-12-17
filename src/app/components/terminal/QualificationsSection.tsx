@@ -28,19 +28,15 @@ export function QualificationsSection() {
         num="02"
         marker=">>>"
         title='printf(_qualifications)'
-        hint={<>education · talks · <span className="acc">awards</span></>}
+        hint="education · talks · writing"
       />
       <div className="t-quals">
         <div className="t-qual-block">
-          <h4><span className="acc">//</span> education & recognition</h4>
-          <QualList items={CV.education} />
+          <h4><span className="acc">//</span> education & speaking</h4>
+          <QualList items={[...CV.education, ...CV.speaking]} />
         </div>
         <div className="t-qual-block">
-          <h4><span className="acc">//</span> speaking & community</h4>
-          <QualList items={CV.speaking} />
-        </div>
-        <div className="t-qual-block">
-          <h4><span className="acc">//</span> publications & talks</h4>
+          <h4><span className="acc">//</span> selected writing</h4>
           <QualList items={CV.publications} />
         </div>
       </div>

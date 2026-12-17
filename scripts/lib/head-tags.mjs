@@ -87,7 +87,7 @@ export function jsonLd(cv) {
       alumniOf: cv.education
         .filter((e) => /\b(master|bachelor|m\.eng|b\.sc|m\.sc)\b/i.test(e.ttl))
         .map((e) => ({ '@type': 'CollegeOrUniversity', name: e.where })),
-      knowsAbout: cv.skills.flatMap((c) => c.items.map((s) => s.name)),
+      knowsAbout: cv.skills.flatMap((c) => c.items),
       sameAs: cv.contacts.filter((c) => PROFILE_KEYS.has(c.k)).map((c) => c.href),
     },
   };

@@ -56,13 +56,8 @@ function earlierLine(e) {
   return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${e.line}`;
 }
 
-function skillSection(cat) {
-  return [
-    `### ${capitalize(cat.title)}`,
-    '',
-    ...cat.items.map((s) => `- ${s.name}: ${s.yrs} years, self-rated ${s.level}/5`),
-    '',
-  ];
+function skillLine(cat) {
+  return `- **${capitalize(cat.title)}:** ${cat.items.join(', ')}`;
 }
 
 function capitalize(s) {
@@ -130,6 +125,10 @@ export function renderLlmsFullTxt(cv) {
     '## Current work',
     '',
     ...cv.flagships.flatMap(flagshipSection),
+    '## Skills',
+    '',
+    ...cv.skills.map(skillLine),
+    '',
     '## Experience',
     '',
     ...cv.history.flatMap(historySection),
@@ -137,16 +136,9 @@ export function renderLlmsFullTxt(cv) {
     '',
     ...cv.earlier.map(earlierLine),
     '',
-    '## Skills',
+    '## Education & speaking',
     '',
-    ...cv.skills.flatMap(skillSection),
-    '## Education & recognition',
-    '',
-    ...cv.education.map(qualLine),
-    '',
-    '## Speaking & community',
-    '',
-    ...cv.speaking.map(qualLine),
+    ...[...cv.education, ...cv.speaking].map(qualLine),
     '',
     '## Publications',
     '',

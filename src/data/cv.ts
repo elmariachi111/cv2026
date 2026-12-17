@@ -11,16 +11,10 @@
 // text here is the only shape that works for BOTH consumers.
 import raw from '../../cv-data.jsx?raw';
 
-export interface SkillItem {
-  name: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  yrs: string;
-}
-
+/** a keyword line, e.g. infrastructure: Terraform, Packer, … */
 export interface SkillCategory {
-  id: string;
   title: string;
-  items: SkillItem[];
+  items: string[];
 }
 
 export interface HistoryEntry {
