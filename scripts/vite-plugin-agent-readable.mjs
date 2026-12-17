@@ -2,7 +2,7 @@
 // including those that never run JavaScript. Everything is derived from
 // cv-data.jsx, so it can't drift from the page:
 //   - llms.txt, llms-full.txt, cv.md, cv.txt, cv.json (JSON Resume)
-//   - contact.vcf and /.well-known/keys/ssh.pub
+//   - contact.vcf and /.well-known/keys/ (ssh.pub, pgp.asc)
 //   - robots.txt, sitemap.xml, 404.html, Netlify _headers / _redirects
 //   - <head> title, description, Open Graph / Twitter tags, alternate links, JSON-LD
 //   - a static HTML copy of the CV inside #root, which React replaces on mount
@@ -18,7 +18,7 @@ import {
   renderSitemapXml,
 } from './lib/discovery.mjs';
 import { headTags } from './lib/head-tags.mjs';
-import { renderSshKeys, renderVcard } from './lib/contact-files.mjs';
+import { renderPgpKey, renderSshKeys, renderVcard } from './lib/contact-files.mjs';
 import { markdownToHtml } from './lib/markdown-to-html.mjs';
 import { staleAssets } from './lib/asset-manifest.mjs';
 
@@ -31,6 +31,7 @@ const GENERATED_FILES = {
   'cv.json': [renderJsonResume, 'application/json; charset=utf-8'],
   'contact.vcf': [renderVcard, 'text/vcard; charset=utf-8'],
   '.well-known/keys/ssh.pub': [renderSshKeys, 'text/plain; charset=utf-8'],
+  '.well-known/keys/pgp.asc': [renderPgpKey, 'application/pgp-keys; charset=utf-8'],
   'robots.txt': [renderRobotsTxt, 'text/plain; charset=utf-8'],
   'sitemap.xml': [renderSitemapXml, 'application/xml; charset=utf-8'],
   '404.html': [renderNotFoundHtml, 'text/html; charset=utf-8'],

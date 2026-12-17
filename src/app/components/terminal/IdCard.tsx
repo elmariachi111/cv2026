@@ -29,6 +29,12 @@ function CopyButton({ text, what }: { text: string; what: string }) {
   );
 }
 
+/** published key files (see scripts/lib/contact-files.mjs) */
+const KEY_FILES: Record<string, string> = {
+  ssh: '/.well-known/keys/ssh.pub',
+  pgp: '/.well-known/keys/pgp.asc',
+};
+
 const short = (addr: string) => `${addr.slice(0, 6)}…${addr.slice(-4)}`;
 
 function KeyRow({ entry }: { entry: KeyEntry }) {
@@ -61,15 +67,24 @@ function KeyRow({ entry }: { entry: KeyEntry }) {
       </span>
     );
     what = 'ssh public key';
+  } else if (entry.k === 'pgp') {
+    const fpr = entry.fingerprint ?? '';
+    shown = (
+      <span title={fpr}>
+        {entry.algo ?? 'key'}
+        <span className="fp"> {fpr.replace(/\s+/g, '').slice(-8).replace(/(.{4})(?=.)/g, '$1 ')}</span>
+      </span>
+    );
+    what = 'pgp public key';
   }
 
   return (
     <div className="t-key-row">
       <span className="k">{entry.k}</span>
       <span className="v">
-        {entry.k === 'ssh' ? (
-          <a href="/.well-known/keys/ssh.pub" target="_blank" rel="noreferrer">{shown}</a>
-        ) : entry.href && entry.k !== 'eth' ? (
+        {KEY_FILES[entry.k] ? (
+          <a href={KEY_FILES[entry.k]} target="_blank" rel="noreferrer">{shown}</a>
+        ) : entry.href ? (
           <a href={entry.href} target="_blank" rel="noreferrer">{shown}</a>
         ) : (
           shown

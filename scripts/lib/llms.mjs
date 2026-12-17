@@ -124,13 +124,15 @@ function otherContacts(cv) {
   ];
 }
 
-/** ENS name and Ethereum address from cv.keys (the ssh key stays on the page). */
+/** ENS name, Ethereum address and PGP fingerprint from cv.keys (the ssh key stays on the page). */
 function publicAddresses(cv) {
   const ens = cv.keys.find((x) => x.k === 'ens');
   const eth = cv.keys.find((x) => x.k === 'eth' && x.v);
+  const pgp = cv.keys.find((x) => x.k === 'pgp' && x.v);
   return [
     ens && ['ens', ens.v, ens.href],
     eth && ['ethereum', eth.v, `https://etherscan.io/address/${eth.v}`],
+    pgp && ['pgp', pgp.fingerprint, absoluteUrl(cv, '/.well-known/keys/pgp.asc')],
   ].filter(Boolean);
 }
 

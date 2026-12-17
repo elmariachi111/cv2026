@@ -256,10 +256,31 @@ const CV = {
   // value gets a copy button; an empty value is a placeholder, shown only in dev.
   keys: [
     { k: 'ens', v: 'stadolf.eth', href: 'https://app.ens.domains/stadolf.eth' },
-    // TODO: the 0x address stadolf.eth resolves to
-    { k: 'eth', v: '', href: 'https://etherscan.io/address/stadolf.eth' },
+    // the address stadolf.eth resolves to (EIP-55 checksummed)
+    { k: 'eth', v: '0x70631b7376f4956185DaC1B9cb4E9F83CcBC2764', href: 'https://etherscan.io/address/0x70631b7376f4956185DaC1B9cb4E9F83CcBC2764' },
     // ssh login key; the page shows only its type and fingerprint
     { k: 'ssh', v: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxu45FhGcN9Gvp7PFVkKSKnu0La00w8rolkspBJco+W' },
+    // OpenPGP key of elmariachi111@proton.me; the build checks the fingerprint
+    // against the key block
+    {
+      k: 'pgp',
+      algo: 'ed25519',
+      fingerprint: '3519 8AD7 4D54 56E8 F87F 9437 8B01 11CD 2DE3 227B',
+      v: `-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+xjMEZb5GYxYJKwYBBAHaRw8BAQdAYLsDYifSPWVbgtFRKhZC0pAe9VOGL1wU
+hMlFzpKP8BnNMWVsbWFyaWFjaGkxMTFAcHJvdG9uLm1lIDxlbG1hcmlhY2hp
+MTExQHByb3Rvbi5tZT7CjAQQFgoAPgWCZb5GYwQLCQcICZCLARHNLeMiewMV
+CAoEFgACAQIZAQKbAwIeARYhBDUZitdNVFbo+H+UN4sBEc0t4yJ7AADS4wEA
+ljWyCdxhjwzUeJrrhKhaL5MZYLBSZYz2MtT36zy860EBALJHnb5e4Sn/k5h9
+bGmo9CBlQpDyFAr5YZQjdhu9z+wKzjgEZb5GYxIKKwYBBAGXVQEFAQEHQMuy
+McP1SEv5/+3Axo7GOsJves9crn5W/7cfJO25V0c4AwEIB8J4BBgWCgAqBYJl
+vkZjCZCLARHNLeMiewKbDBYhBDUZitdNVFbo+H+UN4sBEc0t4yJ7AAAONwD/
+QCaCLNLOleISSuEUYavCcJ5kH6TF9bMH2VipEWdRehMBAI9fO3Ls2lq9eyXg
+37PMBeH4ihu9h04iz7GDQb/gvz0F
+=R8Ed
+-----END PGP PUBLIC KEY BLOCK-----`,
+    },
   ],
 };
 

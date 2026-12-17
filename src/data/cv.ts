@@ -123,6 +123,9 @@ export interface KeyEntry {
   k: string;
   v: string;
   href?: string;
+  /** pgp: key algorithm and full fingerprint, shown instead of the key */
+  algo?: string;
+  fingerprint?: string;
 }
 
 // Evaluate the classic script's source once. It ends with `window.CV = CV`,

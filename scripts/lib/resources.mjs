@@ -16,6 +16,7 @@ export const CV_FORMATS = [
 export const CONTACT_FILES = [
   { path: '/contact.vcf', type: 'text/vcard', title: 'Contact card (vCard)' },
   { path: '/.well-known/keys/ssh.pub', type: 'text/plain', title: 'SSH public key (authorized_keys format)' },
+  { path: '/.well-known/keys/pgp.asc', type: 'application/pgp-keys', title: 'OpenPGP public key (ASCII-armored)' },
 ];
 
 /** Common guesses, redirected to the real files. */
@@ -34,6 +35,9 @@ export const ALIASES = {
   '/stefan-adolf.vcf': '/contact.vcf',
   '/keys': '/.well-known/keys/ssh.pub',
   '/ssh.pub': '/.well-known/keys/ssh.pub',
+  '/pgp': '/.well-known/keys/pgp.asc',
+  '/gpg': '/.well-known/keys/pgp.asc',
+  '/pgp.asc': '/.well-known/keys/pgp.asc',
 };
 
 /** Remove markdown link syntax: "[Nillion](https://…)" -> "Nillion". */
