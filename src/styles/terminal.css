@@ -74,10 +74,17 @@
 .t-topbar .t-path .seg { color: var(--t-fg-mute); }
 .t-topbar .t-path .file { color: var(--t-fg); }
 .t-topbar .t-spacer { flex: 1; min-width: 8px; }
-.t-topbar .t-meta { color: var(--t-fg-mute); flex-shrink: 0; }
+.t-topbar .t-meta { color: var(--t-fg-mute); flex-shrink: 0; display: inline-flex; align-items: center; }
 @media (max-width: 640px) { .t-topbar .t-meta { display: none; } }
 .t-topbar .t-meta .acc { color: var(--t-accent); }
+.t-topbar .t-meta .off { color: var(--t-fg-mute); }
+.t-topbar .t-meta .acc, .t-topbar .t-meta .off { margin-right: 6px; }
 .t-topbar .t-meta .sep { color: var(--t-fg-mute); margin: 0 6px; }
+.t-topbar .t-meta-item { display: inline-flex; align-items: center; gap: 5px; }
+.t-topbar .t-meta-icon { flex-shrink: 0; }
+.t-topbar .t-meta .ref { display: inline-flex; }
+.t-topbar .t-meta .branch { color: var(--t-fg-dim); max-width: 18ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-topbar .t-meta .blk { color: var(--t-fg-dim); font-variant-numeric: tabular-nums; }
 
 /* ── Sections ──────────────────────────────────────────────────────── */
 

@@ -35,7 +35,7 @@ function composeOgFrame(flagships) {
   style.textContent = `
     .t-principles.t-og-now { background: var(--t-bg-elev); color: var(--t-fg); }
     .t-og-now .lbl, .t-og-now .val:not(:last-child)::after { color: var(--t-fg-mute); }
-    .t-hero-actions { display: none !important; }`;
+    .t-hero-actions, .t-meta .sep, .t-meta-item { display: none !important; }`;
   document.head.appendChild(style);
   hero.appendChild(now);
   // center the trimmed CV vertically in the frame
