@@ -16,12 +16,7 @@ export function ContactSection() {
   const rest = CV.contacts.filter((c) => !c.primary);
   return (
     <section className="t-section">
-      <SecHead
-        num="03"
-        marker="//"
-        title="contact.sock"
-        hint={<><span className="acc">&raquo; {primary.map((c) => c.k).join(' · ')}</span> first</>}
-      />
+      <SecHead num="03" marker="//" title="contact.sock" />
       <div className="t-contact">
         <div className="t-contact-with-card">
           <div>

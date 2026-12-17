@@ -10,11 +10,16 @@ function WorkEntry({ f }: { f: Flagship }) {
     <article className={`t-flagship${f.compact ? ' is-compact' : ''}`}>
       <header className="f-head">
         <h3 className="f-title">
+          {f.parent && (
+            <a className="f-parent" href={f.parent.href} target="_blank" rel="noreferrer">
+              {f.parent.name}/
+            </a>
+          )}
           <a href={f.href} target="_blank" rel="noreferrer">{f.project}</a>
         </h3>
         <span className="f-role">
           {f.role}
-          {f.org && <> @ {f.org}</>}
+          {f.org && !f.parent && <> @ {f.org}</>}
           {f.since && <span className="f-since"> · {f.since} → now</span>}
         </span>
       </header>
