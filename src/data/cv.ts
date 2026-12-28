@@ -36,6 +36,24 @@ export interface EarlierEntry {
   line: string;
 }
 
+/** something I co-founded: a card in the lane beside the timeline */
+export interface Venture {
+  from: string;
+  to: string;
+  name: string;
+  href?: string;
+  role: string;
+  /** number of founders, me included */
+  team: number;
+  /** company of the history / earlier entry it sits next to */
+  beside: string;
+  pitch: string;
+  /** what got built and who cared; **bold** marks the keyword */
+  shipped: string[];
+  /** why it ended, in one line */
+  ended: string;
+}
+
 export interface QualEntry {
   yr: string;
   ttl: string;
@@ -113,6 +131,7 @@ export interface CVData {
   skills: SkillCategory[];
   history: HistoryEntry[];
   earlier: EarlierEntry[];
+  ventures: Venture[];
   education: QualEntry[];
   publications: QualEntry[];
   speaking: QualEntry[];

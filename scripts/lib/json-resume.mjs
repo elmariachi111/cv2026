@@ -66,7 +66,20 @@ function earlierWork(e) {
     position: e.role,
     startDate: isoDate(e.from),
     endDate: isoDate(e.to),
-    summary: stripMarkdownLinks(e.line),
+    summary: plain(e.line),
+  };
+}
+
+function venture(v) {
+  return {
+    name: v.name,
+    description: plain(v.pitch),
+    highlights: [...v.shipped.map(plain), `Why it ended: ${v.ended}`],
+    roles: [v.role],
+    ...(v.href ? { url: v.href } : {}),
+    startDate: isoDate(v.from),
+    endDate: isoDate(v.to),
+    type: 'venture',
   };
 }
 
@@ -106,7 +119,7 @@ export function renderJsonResume(cv) {
       name: cat.title,
       keywords: cat.items,
     })),
-    projects: cv.flagships.map((f) => ({
+    projects: [...cv.flagships.map((f) => ({
       name: f.project,
       description: plain(f.pitch),
       highlights: (f.points ?? []).map(plain),
@@ -115,7 +128,7 @@ export function renderJsonResume(cv) {
       ...(f.since ? { startDate: f.since } : {}),
       ...(f.org ? { entity: f.org } : {}),
       keywords: f.stack ?? [],
-    })),
+    })), ...cv.ventures.map(venture)],
     interests: [
       { name: 'How I work', keywords: cv.principles },
       { name: 'Cares about', keywords: cv.values },

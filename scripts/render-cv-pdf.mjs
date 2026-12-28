@@ -14,17 +14,17 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ACCENT = '#1f7a4d'; // the site's green, darkened for paper
 
 const PRINT_CSS = `
-  @page { size: A4; margin: 14mm 16mm 16mm; }
+  @page { size: A4; margin: 12mm 16mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; color: #1c1e21; font: 9.6pt/1.5 "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  body { margin: 0; color: #1c1e21; font: 9.3pt/1.45 "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif; }
   h1, h2, h3 { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 600; break-after: avoid; }
   h1 { font-size: 22pt; letter-spacing: -0.01em; margin: 0 0 2pt; }
   blockquote { margin: 0 0 8pt; padding: 0; color: #4a4e55; font-size: 10.5pt; }
   blockquote p { margin: 0; }
-  h2 { font-size: 10.5pt; text-transform: lowercase; color: ${ACCENT}; margin: 16pt 0 6pt;
+  h2 { font-size: 10.5pt; text-transform: lowercase; color: ${ACCENT}; margin: 12pt 0 5pt;
        padding-bottom: 3pt; border-bottom: 0.75pt solid #d5d8dc; }
   h2::before { content: "// "; color: #9aa0a8; }
-  h3 { font-size: 9.8pt; margin: 10pt 0 1pt; }
+  h3 { font-size: 9.8pt; margin: 8pt 0 1pt; }
   p { margin: 0 0 5pt; }
   ul { margin: 0 0 6pt; padding-left: 12pt; }
   li { margin: 0 0 1.5pt; }
@@ -39,7 +39,7 @@ const PRINT_CSS = `
   /* last section (other contacts, keys): one column, addresses are long */
   h2:last-of-type + ul { columns: 1; }
   /* keep an entry's heading with its first lines */
-  h3 + p { break-before: avoid; }
+  h3 + p { break-before: avoid; break-after: avoid; }
 `;
 
 function documentHtml(cv) {

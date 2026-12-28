@@ -155,23 +155,6 @@ const CV = {
       image: '/assets/optimized/desci_berlin_23.jpg',
     },
     {
-      from: '2022',
-      to: '2022',
-      dur: '9 mo',
-      logo: 'S',
-      logoImage: '/assets/logos/company/splice_logo.png',
-      company: 'Splice / ETHGlobal',
-      role: 'Technical Cofounder',
-      points: [
-        '**ETHOnline 2021 finalist** with [SPLICE](https://ethglobal.com/showcase/splice-dzc68): generative on-chain art that splits royalties with NFT communities',
-        'Before that: decentralized health records, **DID/VC**-based certificate validators',
-      ],
-      tech: ['Solidity', 'DID/VC', 'IPFS', 'React'],
-      label: 'splice · finalist demo',
-      imagePosition: 'center 60%',
-      image: '/assets/optimized/hack_eb2.jpg',
-    },
-    {
       from: '2018',
       to: '2022',
       dur: '4 yrs',
@@ -183,6 +166,7 @@ const CV = {
         "Developer Ambassador at one of Berlin's most respected dev shops: **pre-sales**, internal education, technical writing, **conference keynotes**",
         'Organized **coding.earth** meetups across Germany and Portugal',
         'Head curator of [code.talks](https://codetalks.com/) 2022',
+        'Hackathon builds on the side: decentralized health records, **DID/VC**-based certificate validators',
       ],
       tech: ['Node.js', 'Vue', 'React', 'GraphQL', 'AWS'],
       label: 'code.talks 2022 · curator track',
@@ -198,7 +182,7 @@ const CV = {
       to: '2018',
       company: 'M-Cube (Check24 incubator)',
       role: 'Senior Engineer',
-      line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, SEO at scale.',
+      line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, **growth hacking** and SEO at scale.',
     },
     {
       from: '2012',
@@ -219,7 +203,7 @@ const CV = {
       to: '2008',
       company: 'AreaDigital AG',
       role: 'Founder · CTO · Editor in Chief',
-      line: 'Founded, grew and exited a digital media house: 30+ people, 4 publications, data APIs; publishing partners included IDG.',
+      line: '**Founded, grew and exited** a digital media house: 30+ people, 4 publications, data APIs; publishing partners included IDG.',
     },
     {
       from: '1999',
@@ -227,6 +211,65 @@ const CV = {
       company: 'Y2K startups',
       role: 'Student Engineer',
       line: 'C++ fractal compression at [Canto](https://www.canto.com/), COM test infrastructure at [microtool](https://www.microtool.de/), Java at astromo and [ecrypt](https://www.secrypt.de/en/homepage/).',
+    },
+  ],
+
+  // Things I co-founded, newest first: the lane to the right of the timeline
+  // (inline by year on phones), a "Ventures" section in cv.md / PDF.
+  // `beside` is the company of the history / earlier entry it sits next to.
+  // `ended` is one line on the market or product reason, never on people.
+  ventures: [
+    {
+      from: '2022',
+      to: '2022',
+      name: 'The Takeover Movement',
+      role: 'Co-founder',
+      team: 6,
+      beside: 'Molecule',
+      pitch: 'Patreon on on-chain rails: minimal fees, and a commons that creators buy into to even out their income risk.',
+      shipped: ['**Working prototype**, with payments running over PayPal'],
+      ended: "PayPal's fees were higher than on-chain rails would have been; then Terra/Luna and FTX collapsed.",
+    },
+    {
+      from: '2021',
+      to: '2022',
+      name: 'Splice',
+      href: 'https://ethglobal.com/showcase/splice-dzc68',
+      role: 'Technical co-founder',
+      team: 3,
+      beside: 'Turbine Kreuzberg',
+      pitch: 'Generative art from the NFTs you already own: an on-chain algorithm turns their features into a new piece.',
+      shipped: [
+        '**ETHOnline 2021 finalist**',
+        '7 generative artists on board, **40 pieces minted** at 0.025 to 0.125 ETH',
+        'Early interest from 3 investment firms',
+      ],
+      ended: 'We never settled on a company structure.',
+    },
+    {
+      from: '2013',
+      to: '2013',
+      name: 'Asseen.by',
+      role: 'Co-founder',
+      team: 5,
+      beside: 'Discounto',
+      pitch: "Collaborative storytelling for events: everyone's photos and posts from a cruise, concert or game, rearranged into your own story.",
+      shipped: [
+        '**Feature-rich, highly visual prototype** with social media connectors',
+        'Interest from a cruise line, a pro sports club and consumer brands',
+      ],
+      ended: 'Several promising seed talks, no round: we never aligned on one product.',
+    },
+    {
+      from: '2009',
+      to: '2009',
+      name: 'AppVisor',
+      role: 'Co-founder',
+      team: 2,
+      beside: 'AreaDigital AG',
+      pitch: 'Independent search and reviews for mobile apps, built around collections of apps that are useful together.',
+      shipped: ['**Prototype shipped**, interest from Samsung Electronics Germany'],
+      ended: 'Too early: affiliate marketing for apps did not exist yet, so there was nothing to earn from.',
     },
   ],
 

@@ -66,6 +66,21 @@ function earlierLine(e) {
   return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${e.line}`;
 }
 
+function ventureSection(v) {
+  const period = v.from === v.to ? v.from : `${v.from} – ${v.to}`;
+  return [
+    `### ${v.name}`,
+    '',
+    [`${v.role}, team of ${v.team}`, period, v.href ? urlLink(v.href) : null].filter(Boolean).join(' · '),
+    '',
+    v.pitch,
+    '',
+    ...v.shipped.map((p) => `- ${p}`),
+    `- Why it ended: ${v.ended}`,
+    '',
+  ];
+}
+
 function skillLine(cat) {
   return `- **${capitalize(cat.title)}:** ${cat.items.join(', ')}`;
 }
@@ -194,6 +209,9 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
     '',
     ...cv.earlier.map(earlierLine),
     '',
+    '## Ventures',
+    '',
+    ...cv.ventures.flatMap(ventureSection),
     '## Education & speaking',
     '',
     ...[...cv.education, ...cv.speaking].map(qualLine),
