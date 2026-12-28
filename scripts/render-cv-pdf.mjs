@@ -40,6 +40,7 @@ const PRINT_CSS = `
   h2:last-of-type + ul { columns: 1; }
   /* keep an entry's heading with its first lines */
   h3 + p { break-before: avoid; break-after: avoid; }
+  p:has(+ ul) { break-after: avoid; }
 `;
 
 function documentHtml(cv) {

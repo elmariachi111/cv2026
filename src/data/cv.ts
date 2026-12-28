@@ -73,7 +73,7 @@ export interface ContactEntry {
 
 export interface Flagship {
   project: string;
-  /** square logo, light on dark; shown in grayscale like the timeline's */
+  /** panels: square logo, light on dark. side quests: single-colour SVG mark */
   logo?: string;
   href: string;
   docsHref?: string;
@@ -92,8 +92,8 @@ export interface Flagship {
   job?: boolean;
   /** false: shown on the site, left out of the PDF */
   pdf?: boolean;
-  /** half-height panel: pitch + stack only */
-  compact?: boolean;
+  /** side quest: a line in the muted strip under the panels */
+  side?: boolean;
   /** what the project is; **bold** marks a keyword */
   pitch: string;
   /** what I do there; **bold** marks the keyword */

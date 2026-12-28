@@ -26,6 +26,8 @@ One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor
 
 `history` / `earlier` in `cv-data.jsx` are the jobs; `ventures` are things Stefan co-founded, shown as a second, parallel track to the right of them (tinted column, dashed rail, hollow nodes; `beside` names the entry each one sits next to; the build fails if it matches none). Keep `ended` to the market or product reason: this repo is public, so nothing about co-founders. `venturesIntro` heads the lane; `earlier` entries can take `points` when one line isn't enough.
 
+Side quests (`side: true` in `flagships`) borrow that look for a muted strip under the current-work panels; keep them to a one-line pitch and, at most, a stack line.
+
 ## Stack
 
 Vite + React 19, no Next.js, no Tailwind or UI kit: styles are plain CSS (`src/styles/index.css` reset + `src/styles/terminal.css`), and `react`/`react-dom` are the only runtime deps. Use plain `<img>` tags, not `next/image`.

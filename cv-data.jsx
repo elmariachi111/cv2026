@@ -36,9 +36,9 @@ const CV = {
     twitter: '@stadolf',
   },
 
-  // ~/current-work, shown as a 2x2 grid: two full panels, then two
-  // `compact` ones (pitch + stack only). Each entry: role, a pitch, a few
-  // bullets (**bold** marks the keyword to remember) and a short stack line.
+  // ~/current-work: two full panels, then the `side: true` ones as a muted
+  // strip of side quests (one-line pitch, stack optional). Full entries: role,
+  // a pitch, a few bullets (**bold** marks the keyword to remember), a stack.
   // `job: true` marks the current employer: it also heads the experience
   // list in cv.json / llms-full.txt / cv.pdf.
   flagships: [
@@ -84,26 +84,25 @@ const CV = {
       stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
     },
     {
+      project: 'loop.fun',
+      href: 'https://loop.fun',
+      logo: '/assets/logos/loopfun.svg',
+      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
+      docsLabel: 'starter repo',
+      side: true,
+      role: 'side quest',
+      pitch: 'An open knowledge base on agent loops and software factories, with an [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) that puts it into code.',
+      stackLabel: 'stack',
+      stack: ['Claude Code hooks', 'eval harness', 'strict TypeScript', 'custom ESLint rules', 'Playwright', 'Stryker mutation tests'],
+    },
+    {
       project: 'The Good Climate',
       href: 'https://thegoodclimate.substack.com/',
-      compact: true,
+      side: true,
       // site only: left out of the PDF
       pdf: false,
       role: 'Editor',
-      pitch: 'Green tech and climate news, curated by an agent pipeline I built: **40,000+ stories** screened from 220 sources, **5,600+ climate jobs** indexed, every cited source sealed into a web archive.',
-      stackLabel: 'stack',
-      stack: ['agentic curation', 'WACZ', 'SQLite', 'Substack'],
-    },
-    {
-      project: 'loop.fun',
-      href: 'https://loop.fun',
-      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
-      docsLabel: 'starter repo',
-      compact: true,
-      role: 'side quest',
-      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Its [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) puts that into code: Claude Code hooks that block "done" while checks are red, strict TypeScript, custom ESLint rules and import boundaries, golden-file, Playwright and Stryker mutation tests, and an **eval harness** that A/B-tests the guardrails on real agents against hidden tests.',
-      stackLabel: 'covers',
-      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice'],
+      pitch: 'Climate and green tech news, curated by an agent pipeline I built.',
     },
   ],
 

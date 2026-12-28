@@ -17,6 +17,9 @@
   /* inline highlights: the accent's hue, desaturated (~45 %) so it doesn't glare */
   --t-hilite: #97d8b0;
   --t-cursor: var(--t-accent);
+  /* whatever runs in parallel (ventures, side quests): tint, rail and nodes */
+  --lane-bg: color-mix(in srgb, var(--t-fg) 5%, var(--t-bg-elev));
+  --rail: var(--t-fg-mute);
   --t-font-mono: 'JetBrains Mono', 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -282,8 +285,8 @@
 
 /* ── Current work (~/current-work) ─────────────────────────────────── */
 
-/* 2x2 grid: two full panels on top, two compact ones below; one column
-   on narrow screens. 1px gaps over the line colour draw the rules. */
+/* two full panels side by side, the side quests in a strip below; one
+   column on narrow screens. 1px gaps over the line colour draw the rules. */
 .t-now-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -333,10 +336,6 @@
   line-height: 1.75;
   color: var(--t-fg);
 }
-/* compact panels: smaller title and pitch, no bullets */
-.t-flagship.is-compact { padding-top: 20px; }
-.t-flagship.is-compact .f-title { font-size: 16px; }
-.t-flagship.is-compact .f-pitch { font-size: 12.5px; color: var(--t-fg-dim); margin-bottom: 16px; }
 .t-flagship ul.f-points { margin-bottom: 22px; line-height: 1.7; }
 .t-flagship ul.f-points li + li { margin-top: 10px; }
 
@@ -359,6 +358,37 @@
 .t-flagship .f-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .t-root .t-flagship .f-links a { color: var(--t-bg); font-weight: 600; }
 .t-root .t-flagship .f-links a:hover { border-bottom-color: var(--t-bg); }
+
+/* ── Side quests: muted strip, same language as the ventures track ── */
+.t-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 57px;
+  padding: 14px 28px 20px;
+  background: var(--lane-bg);
+  border-top: 1px solid var(--t-line-strong);
+}
+.t-sides-head { grid-column: 1 / -1; font-size: 12px; color: var(--t-fg-dim); }
+.t-sides-head .t-track-name { font-size: 14px; }
+.t-side { position: relative; padding-left: 24px; font-size: 12px; line-height: 1.6; color: var(--t-fg-dim); }
+.t-side::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px;
+  width: 9px; height: 9px;
+  border: 1px solid var(--t-fg);
+  border-radius: 50%;
+}
+.t-side::after {
+  content: '';
+  position: absolute;
+  left: 4px; top: 17px; bottom: 2px;
+  border-left: 1px dashed var(--rail);
+}
+.t-side-name { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 14px; line-height: 22px; font-weight: 500; }
+.t-side-name img { width: 18px; height: 18px; filter: brightness(0) invert(0.84); }
+.t-side p { margin: 2px 0 0; }
+@media (max-width: 900px) { .t-sides { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 
 /* highlights (**bold** in the data): half-strength reverse video that firms
    up on hover. White text at rest: dark text is too low-contrast at 50 %. */
@@ -492,8 +522,6 @@
 .t-history {
   --lane-w: 320px;                             /* grid column */
   --lane-edge: calc(28px + var(--lane-w));     /* its left edge, from the right */
-  --lane-bg: color-mix(in srgb, var(--t-fg) 5%, var(--t-bg-elev));
-  --rail: var(--t-fg-mute);
   padding: 0;
   position: relative;
 }
@@ -965,7 +993,9 @@
   .t-sec-head { padding: 12px 12px; gap: 8px; }
   .t-hero { padding: 28px 14px 24px; gap: 24px; }
   .t-principles { padding: 9px 14px; }
-  .t-flagship, .t-flagship.is-compact { padding: 18px 14px; }
+  .t-flagship { padding: 18px 14px 0; }
+  .t-flagship .f-foot { margin-inline: -14px; padding-inline: 14px; }
+  .t-sides { padding: 14px; }
   .t-section:not(.t-hero-sec) { margin-top: 24px; }
   .t-history-row { padding: 22px 14px; gap: 14px; }
   .t-quals { padding: 20px 14px; gap: 20px; }

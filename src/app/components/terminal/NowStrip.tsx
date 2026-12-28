@@ -7,7 +7,7 @@ const bareUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, 
 function WorkEntry({ f }: { f: Flagship }) {
   const links = [...new Set([f.href, f.docsHref].filter(Boolean) as string[])];
   return (
-    <article className={`t-flagship${f.compact ? ' is-compact' : ''}`}>
+    <article className="t-flagship">
       <header className={`f-head${f.logo ? ' has-logo' : ''}`}>
         {f.logo && (
           <div className="t-logo"><img className="t-logo-img-co" src={f.logo} alt="" /></div>
@@ -57,13 +57,32 @@ function WorkEntry({ f }: { f: Flagship }) {
   );
 }
 
+function SideQuest({ f }: { f: Flagship }) {
+  return (
+    <article className="t-side">
+      <h3 className="t-side-name">
+        {f.logo && <img src={f.logo} alt="" />}
+        <a href={f.href} target="_blank" rel="noreferrer">{f.project}</a>
+      </h3>
+      <p><RichText text={f.pitch} /></p>
+      {f.stack?.length ? <p>{f.stack.join(' · ')}</p> : null}
+    </article>
+  );
+}
+
 export function NowStrip() {
   return (
     <section className="t-section t-now">
         <SecHead marker="//" title="ls ~/current-work" hint="what I'm building right now" />
         <div className="t-now-grid">
-          {CV.flagships.map((f) => (
+          {CV.flagships.filter((f) => !f.side).map((f) => (
             <WorkEntry f={f} key={f.project} />
+          ))}
+        </div>
+        <div className="t-sides">
+          <div className="t-sides-head"><span className="t-track-name">side quests</span> in parallel</div>
+          {CV.flagships.filter((f) => f.side).map((f) => (
+            <SideQuest f={f} key={f.project} />
           ))}
         </div>
     </section>
