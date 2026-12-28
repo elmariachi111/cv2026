@@ -6,14 +6,7 @@ const period = (from: string, to: string) => (from === to ? from : `${from} → 
 
 const venturesBeside = (company: string) => CV.ventures.filter((v) => v.beside === company);
 
-function LaneHead({ className = '' }: { className?: string }) {
-  return (
-    <div className={`t-lane-head ${className}`}>
-      <span className="t-lane-title">// ventures</span>
-      <RichText text={CV.venturesIntro} />
-    </div>
-  );
-}
+const VenturesIntro = () => <p className="t-lane-intro">{CV.venturesIntro}</p>;
 
 function VentureCard({ v }: { v: Venture }) {
   return (
@@ -85,10 +78,15 @@ function HistoryRow({ h, current, first }: { h: HistoryEntry; current: boolean; 
       )}
 
       {(first || ventures.length > 0) && (
-        <div className="t-lane">
-          {/* wide: top of the lane. narrow: right above the first venture */}
-          {first && <LaneHead className="is-wide" />}
-          {ventures[0] === CV.ventures[0] && <LaneHead className="is-narrow" />}
+        <div className={`t-lane${ventures.length ? '' : ' is-intro'}`}>
+          {first && <div className="t-wide-only"><VenturesIntro /></div>}
+          {/* narrow screens have no track headers: introduce the lane here */}
+          {ventures[0] === CV.ventures[0] && (
+            <div className="t-narrow-only">
+              <div className="t-track-name">ventures</div>
+              <VenturesIntro />
+            </div>
+          )}
           {ventures.map((v) => <VentureCard key={v.name} v={v} />)}
         </div>
       )}
@@ -142,6 +140,11 @@ export function HistorySection() {
     <section className="t-section">
       <SecHead num="01" marker="#" title="tail history.log" hint="newest first" />
       <div className="t-history">
+        {/* two tracks running side by side; see .t-history in terminal.css */}
+        <div className="t-tracks">
+          <div className="t-track"><span className="t-track-name">main</span> jobs and companies</div>
+          <div className="t-track is-lane"><span className="t-track-name">ventures</span> in parallel</div>
+        </div>
         {CV.history.map((h, i) => (
           <HistoryRow key={`${h.company}-${h.from}`} h={h} current={h.to === 'now' && i === 0} first={i === 0} />
         ))}

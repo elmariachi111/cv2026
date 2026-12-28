@@ -73,6 +73,8 @@ export interface ContactEntry {
 
 export interface Flagship {
   project: string;
+  /** single-colour mark, shown light gray next to the name */
+  logo?: string;
   href: string;
   docsHref?: string;
   /** link text for docsHref, instead of the bare URL */
@@ -133,7 +135,7 @@ export interface CVData {
   skills: SkillCategory[];
   history: HistoryEntry[];
   earlier: EarlierEntry[];
-  /** heads the ventures lane; **bold** marks the highlight */
+  /** heads the ventures lane, set as a code comment (plain text) */
   venturesIntro: string;
   ventures: Venture[];
   education: QualEntry[];

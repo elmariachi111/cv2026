@@ -10,6 +10,7 @@ function WorkEntry({ f }: { f: Flagship }) {
     <article className={`t-flagship${f.compact ? ' is-compact' : ''}`}>
       <header className="f-head">
         <h3 className="f-title">
+          {f.logo && <img className="f-logo" src={f.logo} alt="" />}
           {f.parent && (
             <a className="f-parent" href={f.parent.href} target="_blank" rel="noreferrer">
               {f.parent.name}/

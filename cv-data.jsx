@@ -44,6 +44,7 @@ const CV = {
   flagships: [
     {
       project: 'molecule.xyz',
+      logo: '/assets/logos/molecule.svg',
       href: 'https://molecule.xyz',
       job: true,
       role: 'Senior Engineer',
@@ -61,6 +62,7 @@ const CV = {
     },
     {
       project: 'elgora.ai',
+      logo: '/assets/logos/elgora.svg',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
       // more links in the panel footer (site, llms-full.txt / cv.md; not the PDF)
@@ -225,7 +227,7 @@ const CV = {
   // `beside` is the company of the history / earlier entry it sits next to.
   // `ended` is one line on the market or product reason, never on people.
   venturesIntro:
-    'Co-founded along the way. I was the builder: usually **2 to 4 weeks** from idea to something people could click, long before AI wrote code.',
+    'I co-founded these in parallel and built the products. I usually went from idea to something people could click in 2 to 4 weeks, long before AI wrote code.',
   ventures: [
     {
       from: '2022',

@@ -311,6 +311,15 @@
   font-weight: 500;
   letter-spacing: 0.01em;
 }
+/* project mark: any single-colour SVG, flattened to light gray */
+.t-flagship .f-logo {
+  display: inline-block;
+  height: 23px; width: 23px;
+  margin-right: 8px;
+  object-fit: contain;
+  vertical-align: -4px;
+  filter: brightness(0) invert(0.84);
+}
 /* venture of another project: parent shown as a dim path prefix */
 .t-root .t-flagship .f-parent { color: var(--t-fg-mute); }
 .t-root .t-flagship .f-parent:hover { color: var(--t-fg-dim); }
@@ -349,14 +358,20 @@
 .t-root .t-flagship .f-links a { color: var(--t-bg); font-weight: 600; }
 .t-root .t-flagship .f-links a:hover { border-bottom-color: var(--t-bg); }
 
-/* highlights (**bold** in the data): reverse video, C64 style */
+/* highlights (**bold** in the data): half-strength reverse video that firms
+   up on hover. White text at rest: dark text is too low-contrast at 50 %. */
 .t-root strong {
   font-weight: inherit;
-  color: var(--t-bg);
-  background: var(--t-hilite);
+  color: #fff;
+  background: color-mix(in srgb, var(--t-hilite) 50%, transparent);
+  transition: background-color .15s ease, color .15s ease;
   padding: 0 0.3em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+.t-root strong:hover {
+  color: var(--t-bg);
+  background: color-mix(in srgb, var(--t-hilite) 80%, transparent);
 }
 
 .t-tech-tag {
@@ -469,16 +484,82 @@
 
 /* ── History ───────────────────────────────────────────────────────── */
 
-/* Jobs are the main line on the left; ventures branch off into a lane on the
-   right, held together by one vertical rail (.t-history::before). */
-.t-history { --lane-w: 300px; padding: 0; position: relative; }
+/* Two parallel tracks. Jobs: solid rail with filled nodes on the left.
+   Ventures: a tinted column on the right with its own header, a dashed rail
+   and hollow nodes. Row rules stop at the lane, so it reads as one strip. */
+.t-history {
+  --lane-w: 320px;                             /* grid column */
+  --lane-edge: calc(28px + var(--lane-w));     /* its left edge, from the right */
+  --lane-bg: color-mix(in srgb, var(--t-fg) 5%, var(--t-bg-elev));
+  --rail: var(--t-fg-mute);
+  padding: 0;
+  position: relative;
+}
 .t-history::before {
   content: '';
   position: absolute;
-  top: 28px; bottom: 26px;
-  right: calc(28px + var(--lane-w));
+  inset: 0 0 0 auto;
+  width: var(--lane-edge);
+  background: var(--lane-bg);
   border-left: 1px solid var(--t-line-strong);
 }
+.t-history::after {
+  content: '';
+  position: absolute;
+  top: 24px; bottom: 28px;
+  right: calc(var(--lane-edge) - 22px);
+  border-left: 1px dashed var(--rail);
+}
+
+.t-tracks {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr var(--lane-edge);
+  border-bottom: 1px solid var(--t-line-strong);
+}
+.t-track { position: relative; padding: 11px 28px 11px 36px; font-size: 12px; line-height: 26px; color: var(--t-fg-dim); }
+.t-track.is-lane { padding-left: 44px; }
+.t-track-name { margin-right: 8px; font-size: 18px; font-weight: 600; color: var(--t-fg); }
+
+/* track nodes: filled on main, hollow on ventures */
+.t-track::before,
+.t-when::before,
+.t-earlier-yr::before,
+.t-venture::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 9px; height: 9px;
+  border: 1px solid var(--rail);
+  border-radius: 50%;
+  background: var(--rail);
+}
+.t-track::before { left: 14px; top: 20px; background: var(--t-fg); border-color: var(--t-fg); }
+.t-track.is-lane::before { left: 18px; background: var(--lane-bg); }
+.t-when::before { left: -22px; top: 7px; }
+.t-earlier-yr { position: relative; }
+.t-earlier-yr::before { left: -22px; top: 6px; }
+
+/* main rail, drawn per row so it stays left of the content */
+.t-history-row::before,
+.t-earlier::before {
+  content: '';
+  position: absolute;
+  left: 18px; top: 0; bottom: 0;
+  border-left: 1px solid var(--rail);
+}
+.t-earlier { position: relative; }
+.t-earlier::before { bottom: 28px; }
+/* rule between rows, main track only */
+.t-history-row + .t-history-row::after,
+.t-earlier::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: var(--lane-edge);
+  border-top: 1px solid var(--t-line);
+}
+
 .t-history-row {
   display: grid;
   grid-template-columns: 200px 1fr var(--lane-w);
@@ -486,18 +567,17 @@
   grid-template-rows: auto 1fr;
   gap: 16px 28px;
   padding: 28px 28px 28px 36px;
-  border-top: 1px solid var(--t-line);
   align-items: start;
   position: relative;
 }
-.t-history-row:first-child { border-top: none; }
 .t-history-row .t-when { grid-area: when; }
 .t-history-row .t-history-body { grid-area: body; }
 .t-history-row .t-screen { grid-area: photo; }
 .t-history-row .t-lane { grid-area: lane; }
 
 @media (max-width: 1000px) {
-  .t-history::before { content: none; }
+  .t-history { --lane-edge: 0px; }
+  .t-history::before, .t-history::after, .t-tracks { display: none; }
   .t-history-row {
     grid-template-columns: 140px 1fr;
     grid-template-areas: 'when body' 'photo body' '. lane';
@@ -570,7 +650,7 @@
 .t-desc-link { color: var(--t-accent); }
 
 /* ── Earlier roles: one line each ── */
-.t-earlier { padding: 22px 28px 26px 36px; border-top: 1px solid var(--t-line); }
+.t-earlier { padding: 22px 28px 26px 36px; }
 .t-earlier-head {
   font-size: 11px;
   letter-spacing: 0.1em;
@@ -607,26 +687,21 @@
   .t-earlier .t-lane { margin-left: 0; }
 }
 
-/* ── Ventures: cards in the lane, each hooked onto the rail ── */
+/* ── Ventures: cards in the lane ── */
 .t-lane { display: grid; gap: 24px; align-content: start; }
-.t-lane-head { padding-left: 24px; font-size: 12px; line-height: 1.6; color: var(--t-fg-dim); }
-.t-lane-head.is-narrow { display: none; }
-.t-lane-title {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--t-fg-mute);
-  margin-bottom: 4px;
+.t-narrow-only { display: none; }
+/* the dek, set as a code comment */
+.t-lane-intro {
+  margin: 0 0 0 44px;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--t-fg-dim);
 }
-.t-venture { position: relative; padding-left: 24px; font-size: 12px; line-height: 1.6; color: var(--t-fg-dim); }
-.t-venture::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 10px;
-  width: 15px;
-  border-top: 1px solid var(--t-line-strong);
-}
+.t-lane-intro::before { content: '/* '; color: var(--t-fg-mute); }
+.t-lane-intro::after { content: ' */'; color: var(--t-fg-mute); }
+.t-venture { position: relative; padding-left: 44px; font-size: 12px; line-height: 1.6; color: var(--t-fg-dim); }
+.t-venture::before { left: 18px; top: 5px; border-color: var(--t-fg); background: var(--lane-bg); }
 .t-venture-yr { color: var(--t-fg-dim); letter-spacing: 0.04em; }
 .t-venture-name { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--t-fg); }
 .t-venture p { margin: 8px 0; }
@@ -634,9 +709,23 @@
 .t-venture .t-venture-end { margin-bottom: 0; }
 .t-venture-end span { color: var(--t-fg); }
 @media (max-width: 1000px) {
-  .t-lane-head.is-wide { display: none; }
-  .t-lane-head.is-narrow { display: block; padding-left: 0; }
-  .t-venture { border-left: 1px solid var(--t-line-strong); }
+  /* one column: each venture keeps the tint and its dashed rail */
+  .t-wide-only, .t-lane.is-intro { display: none; }
+  .t-narrow-only { display: block; }
+  .t-narrow-only .t-lane-intro { margin: 4px 0 0; }
+  .t-venture { padding: 14px 16px 16px 40px; background: var(--lane-bg); }
+  .t-venture::before { top: 19px; left: 14px; }
+  .t-venture::after {
+    content: '';
+    position: absolute;
+    left: 18px; top: 28px; bottom: 14px;
+    border-left: 1px dashed var(--rail);
+  }
+}
+@media (max-width: 640px) {
+  /* no gutter for the main rail */
+  .t-history-row::before, .t-earlier::before,
+  .t-when::before, .t-earlier-yr::before { display: none; }
 }
 
 .t-tech { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }

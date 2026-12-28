@@ -1,1 +1,3 @@
 Technology logos are from [Simple Icons](https://simpleicons.org/) ([CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)) and [Iconify / SVG Logos](https://github.com/gilbarbara/logos) ([CC0 1.0](https://github.com/gilbarbara/logos/blob/main/LICENSE.txt)); the marks themselves belong to their respective owners.
+
+The Molecule and Elgora marks are the projects' own logos, from [molecule.xyz](https://molecule.xyz) and [elgora.ai](https://elgora.ai).
