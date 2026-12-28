@@ -8,9 +8,11 @@ function WorkEntry({ f }: { f: Flagship }) {
   const links = [...new Set([f.href, f.docsHref].filter(Boolean) as string[])];
   return (
     <article className={`t-flagship${f.compact ? ' is-compact' : ''}`}>
-      <header className="f-head">
+      <header className={`f-head${f.logo ? ' has-logo' : ''}`}>
+        {f.logo && (
+          <div className="t-logo"><img className="t-logo-img-co" src={f.logo} alt="" /></div>
+        )}
         <h3 className="f-title">
-          {f.logo && <img className="f-logo" src={f.logo} alt="" />}
           {f.parent && (
             <a className="f-parent" href={f.parent.href} target="_blank" rel="noreferrer">
               {f.parent.name}/

@@ -44,7 +44,7 @@ const CV = {
   flagships: [
     {
       project: 'molecule.xyz',
-      logo: '/assets/logos/molecule.svg',
+      logo: '/assets/logos/company/molecule_protocol_logo.jpeg',
       href: 'https://molecule.xyz',
       job: true,
       role: 'Senior Engineer',
@@ -62,7 +62,7 @@ const CV = {
     },
     {
       project: 'elgora.ai',
-      logo: '/assets/logos/elgora.svg',
+      logo: '/assets/logos/company/elgora_gate.png',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
       // more links in the panel footer (site, llms-full.txt / cv.md; not the PDF)

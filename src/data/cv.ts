@@ -73,7 +73,7 @@ export interface ContactEntry {
 
 export interface Flagship {
   project: string;
-  /** single-colour mark, shown light gray next to the name */
+  /** square logo, light on dark; shown in grayscale like the timeline's */
   logo?: string;
   href: string;
   docsHref?: string;
