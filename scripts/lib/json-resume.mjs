@@ -76,7 +76,7 @@ function venture(v) {
     name: v.name,
     description: plain(v.pitch),
     highlights: [...v.shipped.map(plain), `Why it ended: ${v.ended}`],
-    roles: [v.role],
+    roles: [`${v.role}, team of ${v.team}`],
     ...(v.href ? { url: v.href } : {}),
     startDate: isoDate(v.from),
     endDate: isoDate(v.to),

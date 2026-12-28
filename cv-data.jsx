@@ -2,8 +2,8 @@
 const CV = {
   name: 'Stefan Adolf',
   handle: 'elmariachi',
-  title: 'Agentic Systems Engineer',
-  tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
+  title: 'Founding Engineer, Agentic Systems',
+  tagline: 'Founding Engineer, Agentic Systems. Berlin. Building since Y2K.',
   // Hero subheadline: the human version. **bold** = inverted highlight.
   dek: 'From idea to something people can click in **two to four weeks**: that was my pace long before AI wrote code. Now I build with agents, and the machines, judges and payments they run on.',
   // Factual one-paragraph summary for llms.txt, cv.json and the PDF.
@@ -22,17 +22,17 @@ const CV = {
   // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.
   seo: {
     url: 'https://stadolf.de/',
-    title: 'Stefan Adolf — Agentic Systems Engineer, Berlin',
-    shortTitle: 'Stefan Adolf — Agentic Systems Engineer',
+    title: 'Stefan Adolf — Founding Engineer, Agentic Systems · Berlin',
+    shortTitle: 'Stefan Adolf — Founding Engineer, Agentic Systems',
     // ~155 chars: what search engines show under the title
     description:
-      'Berlin-based agentic systems engineer. Ships prototypes in weeks, founded and sold a company, runs agent fleets and self-hosted inference.',
+      'Berlin-based founding engineer for agentic systems. Ships prototypes in weeks, founded and sold a company, runs agent fleets and self-hosted inference.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
       'Ships early: idea to clickable product in weeks, since long before AI wrote code. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
-      'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
+      'Stefan Adolf, founding engineer for agentic systems: terminal-style CV header with a conference talk photo',
     twitter: '@stadolf',
   },
 
@@ -276,7 +276,7 @@ const CV = {
       to: '2009',
       name: 'AppVisor',
       role: 'Co-founder',
-      team: 2,
+      team: 4,
       beside: 'AreaDigital AG',
       pitch: 'Independent search and reviews for mobile apps, built around collections of apps that are useful together.',
       shipped: [
