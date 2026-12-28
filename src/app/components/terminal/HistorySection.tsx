@@ -6,6 +6,15 @@ const period = (from: string, to: string) => (from === to ? from : `${from} → 
 
 const venturesBeside = (company: string) => CV.ventures.filter((v) => v.beside === company);
 
+function LaneHead({ className = '' }: { className?: string }) {
+  return (
+    <div className={`t-lane-head ${className}`}>
+      <span className="t-lane-title">// ventures</span>
+      <RichText text={CV.venturesIntro} />
+    </div>
+  );
+}
+
 function VentureCard({ v }: { v: Venture }) {
   return (
     <article className="t-venture">
@@ -77,12 +86,9 @@ function HistoryRow({ h, current, first }: { h: HistoryEntry; current: boolean; 
 
       {(first || ventures.length > 0) && (
         <div className="t-lane">
-          {first && (
-            <div className="t-lane-head">
-              <span className="t-lane-title">// ventures</span>
-              what I co-founded along the way
-            </div>
-          )}
+          {/* wide: top of the lane. narrow: right above the first venture */}
+          {first && <LaneHead className="is-wide" />}
+          {ventures[0] === CV.ventures[0] && <LaneHead className="is-narrow" />}
           {ventures.map((v) => <VentureCard key={v.name} v={v} />)}
         </div>
       )}
@@ -106,6 +112,13 @@ function EarlierList({ entries }: { entries: EarlierEntry[] }) {
               <span className="t-earlier-co">{e.company}</span>
               <span className="t-earlier-role"> · {e.role}</span>
               <span className="t-earlier-line"><RichText text={e.line} /></span>
+              {e.points && (
+                <ul className="t-points">
+                  {e.points.map((p) => (
+                    <li key={p}><RichText text={p} /></li>
+                  ))}
+                </ul>
+              )}
             </span>
           </li>
         );

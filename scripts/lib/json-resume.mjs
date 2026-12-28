@@ -67,6 +67,7 @@ function earlierWork(e) {
     startDate: isoDate(e.from),
     endDate: isoDate(e.to),
     summary: plain(e.line),
+    ...(e.points ? { highlights: e.points.map(plain) } : {}),
   };
 }
 

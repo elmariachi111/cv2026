@@ -24,7 +24,7 @@ One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor
 
 ## Timeline & ventures
 
-`history` / `earlier` in `cv-data.jsx` are the jobs; `ventures` are things Stefan co-founded, shown as a lane to the right of them (`beside` names the entry each one sits next to; the build fails if it matches none). Keep `ended` to the market or product reason: this repo is public, so nothing about co-founders.
+`history` / `earlier` in `cv-data.jsx` are the jobs; `ventures` are things Stefan co-founded, shown as a lane to the right of them (`beside` names the entry each one sits next to; the build fails if it matches none). Keep `ended` to the market or product reason: this repo is public, so nothing about co-founders. `venturesIntro` heads the lane; `earlier` entries can take `points` when one line isn't enough.
 
 ## Stack
 

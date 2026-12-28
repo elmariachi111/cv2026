@@ -27,13 +27,15 @@ export interface HistoryEntry {
   imagePosition?: string;
 }
 
-/** an older role, shown as one line */
+/** an older role: one line, plus bullets for the big ones */
 export interface EarlierEntry {
   from: string;
   to: string;
   company: string;
   role: string;
   line: string;
+  /** optional bullets under the line */
+  points?: string[];
 }
 
 /** something I co-founded: a card in the lane beside the timeline */
@@ -131,6 +133,8 @@ export interface CVData {
   skills: SkillCategory[];
   history: HistoryEntry[];
   earlier: EarlierEntry[];
+  /** heads the ventures lane; **bold** marks the highlight */
+  venturesIntro: string;
   ventures: Venture[];
   education: QualEntry[];
   publications: QualEntry[];

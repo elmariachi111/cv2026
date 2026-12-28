@@ -591,6 +591,7 @@
 }
 .t-earlier-job:first-child { border-top: none; }
 .t-earlier .t-lane { grid-column: 2; padding: 8px 0 20px; }
+.t-earlier .t-points { margin-top: 6px; }
 .t-earlier-yr { color: var(--t-fg-dim); font-size: 12px; letter-spacing: 0.04em; }
 .t-earlier-co { color: var(--t-fg); font-weight: 500; }
 .t-earlier-role { color: var(--t-fg-dim); }
@@ -608,13 +609,15 @@
 
 /* ── Ventures: cards in the lane, each hooked onto the rail ── */
 .t-lane { display: grid; gap: 24px; align-content: start; }
-.t-lane-head { padding-left: 24px; font-size: 12px; color: var(--t-fg-mute); }
+.t-lane-head { padding-left: 24px; font-size: 12px; line-height: 1.6; color: var(--t-fg-dim); }
+.t-lane-head.is-narrow { display: none; }
 .t-lane-title {
   display: block;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--t-fg-dim);
+  color: var(--t-fg-mute);
+  margin-bottom: 4px;
 }
 .t-venture { position: relative; padding-left: 24px; font-size: 12px; line-height: 1.6; color: var(--t-fg-dim); }
 .t-venture::before {
@@ -631,7 +634,8 @@
 .t-venture .t-venture-end { margin-bottom: 0; }
 .t-venture-end span { color: var(--t-fg); }
 @media (max-width: 1000px) {
-  .t-lane-head { display: none; }
+  .t-lane-head.is-wide { display: none; }
+  .t-lane-head.is-narrow { display: block; padding-left: 0; }
   .t-venture { border-left: 1px solid var(--t-line-strong); }
 }
 

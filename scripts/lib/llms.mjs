@@ -63,7 +63,7 @@ function historySection(h) {
 }
 
 function earlierLine(e) {
-  return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${e.line}`;
+  return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${[e.line, ...(e.points ?? []).map((p) => `${p}.`)].join(' ')}`;
 }
 
 function ventureSection(v) {
@@ -210,6 +210,8 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
     ...cv.earlier.map(earlierLine),
     '',
     '## Ventures',
+    '',
+    cv.venturesIntro,
     '',
     ...cv.ventures.flatMap(ventureSection),
     '## Education & speaking',

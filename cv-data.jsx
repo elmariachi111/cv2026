@@ -5,10 +5,10 @@ const CV = {
   title: 'Agentic Systems Engineer',
   tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
   // Hero subheadline: the human version. **bold** = inverted highlight.
-  dek: "I've spent twenty years making **software that holds up when nobody's watching**. Now I do the same for agents: fair work, honest judges, and machines of their own to think on.",
+  dek: 'From idea to something people can click in **two to four weeks**: that was my pace long before AI wrote code. Now I build with agents, and the machines, judges and payments they run on.',
   // Factual one-paragraph summary for llms.txt, cv.json and the PDF.
   blurb:
-    'Twenty years of shipping production-grade, resilient and maintainable software. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
+    'Ships early: founded, grew and sold a digital media company, then took four more ventures from idea to working prototype, usually in two to four weeks and long before AI wrote code. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
@@ -26,10 +26,10 @@ const CV = {
     shortTitle: 'Stefan Adolf — Agentic Systems Engineer',
     // ~155 chars: what search engines show under the title
     description:
-      'Berlin-based agentic systems engineer, shipping software since Y2K. Runs agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
+      'Berlin-based agentic systems engineer. Ships prototypes in weeks, founded and sold a company, runs agent fleets and self-hosted inference.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
-      'Twenty years of production-grade, resilient software. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
+      'Ships early: idea to clickable product in weeks, since long before AI wrote code. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
       'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
@@ -175,7 +175,8 @@ const CV = {
     },
   ],
 
-  // Older roles: one line each, no photo, no tags.
+  // Older roles: one line each, no photo, no tags. `points` adds bullets where
+  // the story is worth it.
   earlier: [
     {
       from: '2015',
@@ -203,7 +204,12 @@ const CV = {
       to: '2008',
       company: 'AreaDigital AG',
       role: 'Founder · CTO · Editor in Chief',
-      line: '**Founded, grew and exited** a digital media house: 30+ people, 4 publications, data APIs; publishing partners included IDG.',
+      line: '**Founded, grew and sold** a digital media house: from a self-built PHP news blog to 30+ people and 4 publications.',
+      points: [
+        'Flagship areamobile.de: **millions of visitors**, among the 80 most-visited websites in Germany (AGOF, mid-2000s)',
+        'Up to **€1M revenue a year**, grown almost entirely organically: affiliates, phone data and content licensed to large magazines (IDG among them), mobile games and ringtones',
+        'Acquired by a private equity firm',
+      ],
     },
     {
       from: '1999',
@@ -218,6 +224,8 @@ const CV = {
   // (inline by year on phones), a "Ventures" section in cv.md / PDF.
   // `beside` is the company of the history / earlier entry it sits next to.
   // `ended` is one line on the market or product reason, never on people.
+  venturesIntro:
+    'Co-founded along the way. I was the builder: usually **2 to 4 weeks** from idea to something people could click, long before AI wrote code.',
   ventures: [
     {
       from: '2022',
@@ -227,8 +235,9 @@ const CV = {
       team: 6,
       beside: 'Molecule',
       pitch: 'Patreon on on-chain rails: minimal fees, and a commons that creators buy into to even out their income risk.',
-      shipped: ['**Working prototype**, with payments running over PayPal'],
-      ended: "PayPal's fees were higher than on-chain rails would have been; then Terra/Luna and FTX collapsed.",
+      shipped: ['**Production-ready payment streams**, accepted by PayPal for its business APIs'],
+      ended:
+        'Terra/Luna and FTX collapsed before the first creator had published. The stablecoin settlement I wanted for it is what elgora.ai runs on today.',
     },
     {
       from: '2021',
@@ -240,9 +249,9 @@ const CV = {
       beside: 'Turbine Kreuzberg',
       pitch: 'Generative art from the NFTs you already own: an on-chain algorithm turns their features into a new piece.',
       shipped: [
-        '**ETHOnline 2021 finalist**',
-        '7 generative artists on board, **40 pieces minted** at 0.025 to 0.125 ETH',
-        'Early interest from 3 investment firms',
+        '**ETHOnline 2021 finalist**, then four months full-time',
+        "7 generative artists on board, through our artist co-founder's network",
+        '**40 pieces minted** at 0.025 to 0.125 ETH, interest from 3 investment firms',
       ],
       ended: 'We never settled on a company structure.',
     },
@@ -255,10 +264,10 @@ const CV = {
       beside: 'Discounto',
       pitch: "Collaborative storytelling for events: everyone's photos and posts from a cruise, concert or game, rearranged into your own story.",
       shipped: [
-        '**Feature-rich, highly visual prototype** with social media connectors',
-        'Interest from a cruise line, a pro sports club and consumer brands',
+        '**Run on real events**: Berlin Festival of Lights (1M visitors), ALBA Berlin games, company events of 300 to 1,500 people',
+        'Interest from ALBA Berlin, a cruise operator and a car manufacturer; a stint in a Berlin media incubator',
       ],
-      ended: 'Several promising seed talks, no round: we never aligned on one product.',
+      ended: 'We pivoted from event stories to a generic storytelling tool, and our own money ran out before a seed round.',
     },
     {
       from: '2009',
@@ -268,7 +277,9 @@ const CV = {
       team: 2,
       beside: 'AreaDigital AG',
       pitch: 'Independent search and reviews for mobile apps, built around collections of apps that are useful together.',
-      shipped: ['**Prototype shipped**, interest from Samsung Electronics Germany'],
+      shipped: [
+        '**Prototype** shaped with Samsung Electronics Germany, who wanted a stronger app story against iOS',
+      ],
       ended: 'Too early: affiliate marketing for apps did not exist yet, so there was nothing to earn from.',
     },
   ],
