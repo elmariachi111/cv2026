@@ -2,13 +2,13 @@
 const CV = {
   name: 'Stefan Adolf',
   handle: 'elmariachi',
-  title: 'Agentic Systems Engineer',
-  tagline: 'Agentic Systems Engineer. Berlin. Building since Y2K.',
+  title: 'Founding Engineer, Agentic Systems',
+  tagline: 'Founding Engineer, Agentic Systems. Berlin. Building since Y2K.',
   // Hero subheadline: the human version. **bold** = inverted highlight.
-  dek: "I've spent twenty years making **software that holds up when nobody's watching**. Now I do the same for agents: fair work, honest judges, and machines of their own to think on.",
+  dek: 'From idea to something people can click in **two to four weeks**: that was my pace long before AI wrote code. Now I build with agents, and the machines, judges and payments they run on.',
   // Factual one-paragraph summary for llms.txt, cv.json and the PDF.
   blurb:
-    'Twenty years of shipping production-grade, resilient and maintainable software. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
+    'Ships early: founded, grew and sold a digital media company, then took four more ventures from idea to working prototype, usually in two to four weeks and long before AI wrote code. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
@@ -22,28 +22,29 @@ const CV = {
   // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.
   seo: {
     url: 'https://stadolf.de/',
-    title: 'Stefan Adolf — Agentic Systems Engineer, Berlin',
-    shortTitle: 'Stefan Adolf — Agentic Systems Engineer',
+    title: 'Stefan Adolf — Founding Engineer, Agentic Systems · Berlin',
+    shortTitle: 'Stefan Adolf — Founding Engineer, Agentic Systems',
     // ~155 chars: what search engines show under the title
     description:
-      'Berlin-based agentic systems engineer, shipping software since Y2K. Runs agent fleets and self-hosted inference, from AWS to a Mac mini cluster.',
+      'Berlin-based founding engineer for agentic systems. Ships prototypes in weeks, founded and sold a company, runs agent fleets and self-hosted inference.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
-      'Twenty years of production-grade, resilient software. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
+      'Ships early: idea to clickable product in weeks, since long before AI wrote code. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
-      'Stefan Adolf, agentic systems engineer: terminal-style CV header with a conference talk photo',
+      'Stefan Adolf, founding engineer for agentic systems: terminal-style CV header with a conference talk photo',
     twitter: '@stadolf',
   },
 
-  // ~/current-work, shown as a 2x2 grid: two full panels, then two
-  // `compact` ones (pitch + stack only). Each entry: role, a pitch, a few
-  // bullets (**bold** marks the keyword to remember) and a short stack line.
+  // ~/current-work: two full panels, then the `side: true` ones as a muted
+  // strip of side quests (one-line pitch, stack optional). Full entries: role,
+  // a pitch, a few bullets (**bold** marks the keyword to remember), a stack.
   // `job: true` marks the current employer: it also heads the experience
   // list in cv.json / llms-full.txt / cv.pdf.
   flagships: [
     {
       project: 'molecule.xyz',
+      logo: '/assets/logos/company/molecule_protocol_logo.jpeg',
       href: 'https://molecule.xyz',
       job: true,
       role: 'Senior Engineer',
@@ -61,6 +62,7 @@ const CV = {
     },
     {
       project: 'elgora.ai',
+      logo: '/assets/logos/company/elgora_gate.png',
       href: 'https://elgora.ai',
       docsHref: 'https://docs.elgora.ai',
       // more links in the panel footer (site, llms-full.txt / cv.md; not the PDF)
@@ -82,26 +84,25 @@ const CV = {
       stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
     },
     {
+      project: 'loop.fun',
+      href: 'https://loop.fun',
+      logo: '/assets/logos/loopfun.svg',
+      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
+      docsLabel: 'starter repo',
+      side: true,
+      role: 'side quest',
+      pitch: 'An open knowledge base on agent loops and software factories, with an [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) that puts it into code.',
+      stackLabel: 'stack',
+      stack: ['Claude Code hooks', 'eval harness', 'strict TypeScript', 'custom ESLint rules', 'Playwright', 'Stryker mutation tests'],
+    },
+    {
       project: 'The Good Climate',
       href: 'https://thegoodclimate.substack.com/',
-      compact: true,
+      side: true,
       // site only: left out of the PDF
       pdf: false,
       role: 'Editor',
-      pitch: 'Green tech and climate news, curated by an agent pipeline I built: **40,000+ stories** screened from 220 sources, **5,600+ climate jobs** indexed, every cited source sealed into a web archive.',
-      stackLabel: 'stack',
-      stack: ['agentic curation', 'WACZ', 'SQLite', 'Substack'],
-    },
-    {
-      project: 'loop.fun',
-      href: 'https://loop.fun',
-      docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
-      docsLabel: 'starter repo',
-      compact: true,
-      role: 'side quest',
-      pitch: 'An open, sourced knowledge base on agent loops and software factories: how to keep coding agents working toward a goal, and where it breaks. Its [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) puts that into code: Claude Code hooks that block "done" while checks are red, strict TypeScript, custom ESLint rules and import boundaries, golden-file, Playwright and Stryker mutation tests, and an **eval harness** that A/B-tests the guardrails on real agents against hidden tests.',
-      stackLabel: 'covers',
-      stack: ['goals & judges', 'guardrails', 'microVM hosting', 'model choice'],
+      pitch: 'Climate and green tech news, curated by an agent pipeline I built.',
     },
   ],
 
@@ -155,23 +156,6 @@ const CV = {
       image: '/assets/optimized/desci_berlin_23.jpg',
     },
     {
-      from: '2022',
-      to: '2022',
-      dur: '9 mo',
-      logo: 'S',
-      logoImage: '/assets/logos/company/splice_logo.png',
-      company: 'Splice / ETHGlobal',
-      role: 'Technical Cofounder',
-      points: [
-        '**ETHOnline 2021 finalist** with [SPLICE](https://ethglobal.com/showcase/splice-dzc68): generative on-chain art that splits royalties with NFT communities',
-        'Before that: decentralized health records, **DID/VC**-based certificate validators',
-      ],
-      tech: ['Solidity', 'DID/VC', 'IPFS', 'React'],
-      label: 'splice · finalist demo',
-      imagePosition: 'center 60%',
-      image: '/assets/optimized/hack_eb2.jpg',
-    },
-    {
       from: '2018',
       to: '2022',
       dur: '4 yrs',
@@ -183,6 +167,7 @@ const CV = {
         "Developer Ambassador at one of Berlin's most respected dev shops: **pre-sales**, internal education, technical writing, **conference keynotes**",
         'Organized **coding.earth** meetups across Germany and Portugal',
         'Head curator of [code.talks](https://codetalks.com/) 2022',
+        'Hackathon builds on the side: decentralized health records, **DID/VC**-based certificate validators',
       ],
       tech: ['Node.js', 'Vue', 'React', 'GraphQL', 'AWS'],
       label: 'code.talks 2022 · curator track',
@@ -191,14 +176,15 @@ const CV = {
     },
   ],
 
-  // Older roles: one line each, no photo, no tags.
+  // Older roles: one line each, no photo, no tags. `points` adds bullets where
+  // the story is worth it.
   earlier: [
     {
       from: '2015',
       to: '2018',
       company: 'M-Cube (Check24 incubator)',
       role: 'Senior Engineer',
-      line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, SEO at scale.',
+      line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, **growth hacking** and SEO at scale.',
     },
     {
       from: '2012',
@@ -219,7 +205,12 @@ const CV = {
       to: '2008',
       company: 'AreaDigital AG',
       role: 'Founder · CTO · Editor in Chief',
-      line: 'Founded, grew and exited a digital media house: 30+ people, 4 publications, data APIs; publishing partners included IDG.',
+      line: '**Founded, grew and sold** a digital media house: from a self-built PHP news blog to 30+ people and 4 publications.',
+      points: [
+        'Flagship areamobile.de: **millions of visitors**, among the 80 most-visited websites in Germany (AGOF, mid-2000s)',
+        'Up to **€1M revenue a year**, grown almost entirely organically: affiliates, phone data and content licensed to large magazines (IDG among them), mobile games and ringtones',
+        'Acquired by a private equity firm',
+      ],
     },
     {
       from: '1999',
@@ -227,6 +218,70 @@ const CV = {
       company: 'Y2K startups',
       role: 'Student Engineer',
       line: 'C++ fractal compression at [Canto](https://www.canto.com/), COM test infrastructure at [microtool](https://www.microtool.de/), Java at astromo and [ecrypt](https://www.secrypt.de/en/homepage/).',
+    },
+  ],
+
+  // Things I co-founded, newest first: the lane to the right of the timeline
+  // (inline by year on phones), a "Ventures" section in cv.md / PDF.
+  // `beside` is the company of the history / earlier entry it sits next to.
+  // `ended` is one line on the market or product reason, never on people.
+  venturesIntro:
+    'I co-founded these in parallel and built the products. I usually went from idea to something people could click in 2 to 4 weeks, long before AI wrote code.',
+  ventures: [
+    {
+      from: '2022',
+      to: '2022',
+      name: 'The Takeover Movement',
+      role: 'Co-founder',
+      team: 6,
+      beside: 'Molecule',
+      pitch: 'Patreon on on-chain rails: minimal fees, and a commons that creators buy into to even out their income risk.',
+      shipped: ['**Production-ready payment streams**, accepted by PayPal for its business APIs'],
+      ended:
+        'Terra/Luna and FTX collapsed before the first creator had published. The stablecoin settlement I wanted for it is what elgora.ai runs on today.',
+    },
+    {
+      from: '2021',
+      to: '2022',
+      name: 'Splice',
+      href: 'https://ethglobal.com/showcase/splice-dzc68',
+      role: 'Technical co-founder',
+      team: 3,
+      beside: 'Turbine Kreuzberg',
+      pitch: 'Generative art from the NFTs you already own: an on-chain algorithm turns their features into a new piece.',
+      shipped: [
+        '**ETHOnline 2021 finalist**, then four months full-time',
+        "7 generative artists on board, through our artist co-founder's network",
+        '**40 pieces minted** at 0.025 to 0.125 ETH, interest from 3 investment firms',
+      ],
+      ended: 'We never settled on a company structure.',
+    },
+    {
+      from: '2013',
+      to: '2013',
+      name: 'Asseen.by',
+      role: 'Co-founder',
+      team: 5,
+      beside: 'Discounto',
+      pitch: "Collaborative storytelling for events: everyone's photos and posts from a cruise, concert or game, rearranged into your own story.",
+      shipped: [
+        '**Run on real events**: Berlin Festival of Lights (1M visitors), ALBA Berlin games, company events of 300 to 1,500 people',
+        'Interest from ALBA Berlin, a cruise operator and a car manufacturer; a stint in a Berlin media incubator',
+      ],
+      ended: 'We pivoted from event stories to a generic storytelling tool, and our own money ran out before a seed round.',
+    },
+    {
+      from: '2009',
+      to: '2009',
+      name: 'AppVisor',
+      role: 'Co-founder',
+      team: 4,
+      beside: 'AreaDigital AG',
+      pitch: 'Independent search and reviews for mobile apps, built around collections of apps that are useful together.',
+      shipped: [
+        '**Prototype** shaped with Samsung Electronics Germany, who wanted a stronger app story against iOS',
+      ],
+      ended: 'Too early: affiliate marketing for apps did not exist yet, so there was nothing to earn from.',
     },
   ],
 

@@ -63,7 +63,22 @@ function historySection(h) {
 }
 
 function earlierLine(e) {
-  return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${e.line}`;
+  return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${[e.line, ...(e.points ?? []).map((p) => `${p}.`)].join(' ')}`;
+}
+
+function ventureSection(v) {
+  const period = v.from === v.to ? v.from : `${v.from} – ${v.to}`;
+  return [
+    `### ${v.name}`,
+    '',
+    [`${v.role}, team of ${v.team}`, period, v.href ? urlLink(v.href) : null].filter(Boolean).join(' · '),
+    '',
+    v.pitch,
+    '',
+    ...v.shipped.map((p) => `- ${p}`),
+    `- Why it ended: ${v.ended}`,
+    '',
+  ];
 }
 
 function skillLine(cat) {
@@ -161,6 +176,12 @@ export function renderLlmsTxt(cv) {
     '',
     ...cv.flagships.map((f) => `- ${link(f.project, f.href)} (${flagshipRole(f)}): ${f.pitch}`),
     '',
+    '## Ventures',
+    '',
+    cv.venturesIntro,
+    '',
+    ...cv.ventures.map((v) => `- ${link(v.name, v.href)} (${v.role}, team of ${v.team}, ${v.from}): ${v.pitch}`),
+    '',
     '## Contact',
     '',
     ...cv.contacts.map((c) => `- ${link(`${c.k}: ${c.v}`, c.href)}`),
@@ -194,6 +215,11 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
     '',
     ...cv.earlier.map(earlierLine),
     '',
+    '## Ventures',
+    '',
+    cv.venturesIntro,
+    '',
+    ...cv.ventures.flatMap(ventureSection),
     '## Education & speaking',
     '',
     ...[...cv.education, ...cv.speaking].map(qualLine),

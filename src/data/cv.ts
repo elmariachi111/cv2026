@@ -27,13 +27,33 @@ export interface HistoryEntry {
   imagePosition?: string;
 }
 
-/** an older role, shown as one line */
+/** an older role: one line, plus bullets for the big ones */
 export interface EarlierEntry {
   from: string;
   to: string;
   company: string;
   role: string;
   line: string;
+  /** optional bullets under the line */
+  points?: string[];
+}
+
+/** something I co-founded: a card in the lane beside the timeline */
+export interface Venture {
+  from: string;
+  to: string;
+  name: string;
+  href?: string;
+  role: string;
+  /** number of founders, me included */
+  team: number;
+  /** company of the history / earlier entry it sits next to */
+  beside: string;
+  pitch: string;
+  /** what got built and who cared; **bold** marks the keyword */
+  shipped: string[];
+  /** why it ended, in one line */
+  ended: string;
 }
 
 export interface QualEntry {
@@ -53,6 +73,8 @@ export interface ContactEntry {
 
 export interface Flagship {
   project: string;
+  /** panels: square logo, light on dark. side quests: single-colour SVG mark */
+  logo?: string;
   href: string;
   docsHref?: string;
   /** link text for docsHref, instead of the bare URL */
@@ -70,8 +92,8 @@ export interface Flagship {
   job?: boolean;
   /** false: shown on the site, left out of the PDF */
   pdf?: boolean;
-  /** half-height panel: pitch + stack only */
-  compact?: boolean;
+  /** side quest: a line in the muted strip under the panels */
+  side?: boolean;
   /** what the project is; **bold** marks a keyword */
   pitch: string;
   /** what I do there; **bold** marks the keyword */
@@ -113,6 +135,9 @@ export interface CVData {
   skills: SkillCategory[];
   history: HistoryEntry[];
   earlier: EarlierEntry[];
+  /** heads the ventures lane, set as a code comment (plain text) */
+  venturesIntro: string;
+  ventures: Venture[];
   education: QualEntry[];
   publications: QualEntry[];
   speaking: QualEntry[];

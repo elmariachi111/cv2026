@@ -20,7 +20,13 @@
 
 ## Visual style
 
-One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor and a few "live" markers; everything else is grays. Inline highlights (`**bold**` in the data) are reverse video on `--t-hilite`, a desaturated version of the accent; the inverted bars (how I work, panel footers) stay gray. No glows (`text-shadow`/`box-shadow`), no ambient gradients, no per-section or per-entry hue coding, no brand palettes on the flagship cards. Gradients are only allowed where they do a job (hero photo fade, marquee edge fade).
+One accent (`--t-accent`, terminal green) used only for links, the prompt/cursor and a few "live" markers; everything else is grays. Inline highlights (`**bold**` in the data) sit on `--t-hilite`, a desaturated version of the accent, at 50 % (80 % on hover); the inverted bars (how I work, panel footers) stay gray. No glows (`text-shadow`/`box-shadow`), no ambient gradients, no per-section or per-entry hue coding, no brand palettes on the flagship cards. Gradients are only allowed where they do a job (hero photo fade, marquee edge fade).
+
+## Timeline & ventures
+
+`history` / `earlier` in `cv-data.jsx` are the jobs; `ventures` are things Stefan co-founded, shown as a second, parallel track to the right of them (tinted column, dashed rail, hollow nodes; `beside` names the entry each one sits next to; the build fails if it matches none). Keep `ended` to the market or product reason: this repo is public, so nothing about co-founders. `venturesIntro` heads the lane; `earlier` entries can take `points` when one line isn't enough.
+
+Side quests (`side: true` in `flagships`) borrow that look for a muted strip under the current-work panels; keep them to a one-line pitch and, at most, a stack line.
 
 ## Stack
 
