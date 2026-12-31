@@ -392,7 +392,7 @@ QCaCLNLOleISSuEUYavCcJ5kH6TF9bMH2VipEWdRehMBAI9fO3Ls2lq9eyXg
     de: {
       draft: true,
       title: 'Agent Platform Engineer · Plattformen für KI-Agenten',
-      dek: 'Ich betreibe die **Infrastruktur, auf der Agenten laufen**: Flotten auf AWS, einen Mac-mini-Cluster, selbst gehostete Inferenz, dazu die Evals und das Kosten-Monitoring, die sie ehrlich halten. Davor habe ich Produkte gebaut: von der Idee zum Klickbaren in zwei bis vier Wochen, lange bevor KI Code schrieb.',
+      dek: 'Ich betreibe die **Infrastruktur, auf der Agenten laufen**: Flotten auf AWS, einen Mac-mini-Cluster, selbst gehostete Inferenz, dazu die Evals und das Kosten-Monitoring, die sie ehrlich halten. Davor habe ich Produkte gebaut: von der Idee zum Klickbaren in zwei bis vier Wochen, lange vor KI-Code.',
       blurb:
         'Senior Engineer bei Molecule, betreibt dort Agenten-Infrastruktur in Produktion: eine Agentenflotte auf AWS (Terraform, Packer, eine serverlose Control Plane), einen Mac-mini-Cluster mit macOS- und Linux-VMs für Agenten, selbst gehostete Inferenz mit Open-Weight-Modellen hinter OpenAI- und Anthropic-kompatiblen APIs sowie Token- und Kosten-Monitoring auf Basis von OpenTelemetry. Betreut und verfeinert die unabhängigen Guardian-Agenten, die auf elgora.ai Arbeit bewerten, über fünf Agent-Harnesses hinweg. Davor: Lead Engineer für On-Chain-Systeme bei Molecule, technischer Mitgründer von welshare.health (einer der ersten MCP-Server in Produktion), Developer Ambassador bei Turbine Kreuzberg, Gründer und CTO eines Medienunternehmens, das er auf 30 Leute aufgebaut und verkauft hat.',
       openTo: 'Agent-Plattformen · KI-Infrastruktur · Forward-Deployed Engineering, in Berlin oder remote aus Berlin',
