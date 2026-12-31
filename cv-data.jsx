@@ -61,7 +61,7 @@ const CV = {
         '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH tunnel hub and an SSM-only jumphost: no inbound ports anywhere',
         '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a tool-calling conformance probe',
         '**Agent cost monitoring**: OpenTelemetry (OTLP) traces and logs into Grafana, Loki and Tempo; token usage by agent and model, cache efficiency, fleet dashboards',
-        '**In production**: 25 agent hosts · 20 models served · ~40% of tokens from the prompt cache',
+        '**In production**: 25 agent hosts · 20 models served · ~40% of tokens from the prompt cache · ~€0.50 of AWS compute per agent and day',
       ],
       stackLabel: 'stack',
       stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
