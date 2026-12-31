@@ -7,6 +7,7 @@
 //   - <head> title, description, Open Graph / Twitter tags, alternate links, JSON-LD
 //   - a static HTML copy of the CV inside #root, which React replaces on mount
 // Served from memory in dev, emitted into dist/ on build.
+import { readFileSync } from 'node:fs';
 import { CV_DATA_PATH, loadCV } from './lib/load-cv.mjs';
 import { renderLlmsFullTxt, renderLlmsTxt } from './lib/llms.mjs';
 import { renderJsonResume } from './lib/json-resume.mjs';
@@ -20,6 +21,7 @@ import {
 import { headTags } from './lib/head-tags.mjs';
 import { renderPgpKey, renderSshKeys, renderVcard } from './lib/contact-files.mjs';
 import { markdownToHtml } from './lib/markdown-to-html.mjs';
+import { stripPdfOnly } from './lib/cv-variants.mjs';
 import { staleAssets } from './lib/asset-manifest.mjs';
 
 /** fileName -> [render(cv), dev-server Content-Type] */
@@ -41,7 +43,7 @@ const GENERATED_FILES = {
 };
 
 /** Committed assets rendered locally with Chrome (`pnpm assets`). */
-const RENDERED_ASSETS = ['og-image.jpg', 'cv.pdf'];
+const RENDERED_ASSETS = ['og-image.jpg', 'cv.pdf', 'cv-forward-deployed.pdf', 'cv-de.pdf'];
 
 // Visually hidden while JS boots (no flash before React mounts), but plain
 // DOM text for parsers. Shown normally when JS is disabled.
@@ -53,8 +55,21 @@ function staticCvHtml(cv) {
   return `<article class="${FALLBACK_CLASS}">\n${markdownToHtml(renderLlmsFullTxt(cv))}\n</article>`;
 }
 
-export function agentReadable() {
+/** The page imports cv-data.jsx?raw: leave out the texts only the PDFs use. */
+function pageData() {
   return {
+    name: 'cv-page-data',
+    enforce: 'pre',
+    load(id) {
+      if (id !== `${CV_DATA_PATH}?raw`) return null;
+      this.addWatchFile(CV_DATA_PATH);
+      return `export default ${JSON.stringify(stripPdfOnly(readFileSync(CV_DATA_PATH, 'utf8')))}`;
+    },
+  };
+}
+
+export function agentReadable() {
+  return [pageData(), {
     name: 'agent-readable',
 
     configureServer(server) {
@@ -98,8 +113,8 @@ export function agentReadable() {
       }
       const stale = staleAssets(RENDERED_ASSETS);
       if (stale.length) {
-        this.warn(`cv-data.jsx changed since ${stale.join(', ')} was rendered; run \`pnpm assets\` and commit public/`);
+        this.warn(`cv-data.jsx changed since ${stale.join(', ')} was rendered; run \`pnpm assets\` and commit the result`);
       }
     },
-  };
+  }];
 }

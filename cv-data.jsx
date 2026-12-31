@@ -370,6 +370,76 @@ QCaCLNLOleISSuEUYavCcJ5kH6TF9bMH2VipEWdRehMBAI9fO3Ls2lq9eyXg
 -----END PGP PUBLIC KEY BLOCK-----`,
     },
   ],
+
+  // ── pdf-only: start ── variants of cv.pdf, left out of the page's bundle.
+  // cv-forward-deployed.pdf: same facts, customer delivery first. Whatever is
+  // named here moves to the front; everything else stays as above.
+  emphasis: {
+    fde: {
+      dek: 'I build **with customers**: discovery, integration, evals, go-live. I also run the **infrastructure agents live on**: fleets on AWS, a Mac mini cluster, self-hosted inference. Idea to clickable in **two to four weeks**, long before AI wrote code.',
+      skillsFirst: { practice: ['pre-sales & solutions engineering', 'internal enablement & training'] },
+      pointsFirst: { 'elgora.ai': '**Guardian agents**' },
+    },
+  },
+  // cv-de.pdf: the header and current work in German, the rest as above.
+  // DRAFT, to be reviewed by Stefan. While `draft` is true the PDF goes to
+  // drafts/, which isn't deployed; set it to false and run `pnpm pdf` to publish.
+  // Same number of points as the English panels, in the same order.
+  translations: {
+    de: {
+      draft: true,
+      title: 'Agent Platform Engineer · Plattformen für KI-Agenten',
+      dek: 'Ich betreibe die **Infrastruktur, auf der Agenten laufen**: Flotten auf AWS, einen Mac-mini-Cluster, selbst gehostete Inferenz, dazu die **Evals und das Kosten-Monitoring**, die sie ehrlich halten. Davor habe ich Produkte gebaut: von der Idee zum Klickbaren in **zwei bis vier Wochen**, lange bevor KI Code geschrieben hat.',
+      blurb:
+        'Senior Engineer bei Molecule, betreibt dort Agenten-Infrastruktur in Produktion: eine Agentenflotte auf AWS (Terraform, Packer, eine serverlose Control Plane), einen Mac-mini-Cluster mit macOS- und Linux-VMs für Agenten, selbst gehostete Inferenz mit Open-Weight-Modellen hinter OpenAI- und Anthropic-kompatiblen APIs sowie Token- und Kosten-Monitoring auf Basis von OpenTelemetry. Betreut und verfeinert die unabhängigen Guardian-Agenten, die auf elgora.ai Arbeit bewerten, über fünf Agent-Harnesses hinweg. Davor: Lead Engineer für On-Chain-Systeme bei Molecule, technischer Mitgründer von welshare.health (einer der ersten MCP-Server in Produktion), Developer Ambassador bei Turbine Kreuzberg, Gründer und CTO eines Medienunternehmens, das er auf 30 Leute aufgebaut und verkauft hat.',
+      openTo: 'Agent-Plattformen · KI-Infrastruktur · Forward-Deployed Engineering, in Berlin oder remote aus Berlin',
+      values: ['Klimagerechtigkeit', 'Fahrradkultur', 'Bürgerrechte', 'Gleichberechtigung'],
+      flagships: {
+        'molecule.xyz': {
+          pitch: 'Zurück bei Molecule, wo ich 2022–2025 die On-Chain-Entwicklung geleitet habe. Ich betreibe die Infrastruktur, auf der die Agenten laufen, auch die Guardians von elgora: eine Flotte auf AWS, einen eigenen Mac-mini-Cluster und selbst gehostete Inferenz.',
+          points: [
+            '**Agentenflotte auf AWS**: Golden Images mit Packer, Terraform und eine serverlose Control Plane (API Gateway, Lambda, DynamoDB) mit Token-geschütztem Self-Service und eigener CLI',
+            '**Mac-mini-Cluster**: macOS- und Linux-VMs für Agenten auf Tart/Orchard, ein Hub für Reverse-SSH-Tunnel und ein Jumphost, der nur über SSM erreichbar ist: nirgends eingehende Ports',
+            '**Selbst gehostete Inferenz**: Open-Weight-Modelle mit MLX auf Apple Silicon hinter OpenAI- und Anthropic-kompatiblen APIs, mit Prompt-Caching, eigenen Schlüsseln je Nutzer und einem Konformitätstest für Tool-Calling',
+            '**Kosten-Monitoring für Agenten**: Traces und Logs per OpenTelemetry (OTLP) in Grafana, Loki und Tempo; Token-Verbrauch je Agent und Modell, Cache-Effizienz, Dashboards für die Flotte',
+            '**In Produktion**: 25 Agent-Hosts · 20 Modelle im Einsatz · ~40 % der Tokens aus dem Prompt-Cache · ~0,50 € AWS-Rechenkosten je Agent und Tag',
+          ],
+        },
+        'elgora.ai': {
+          pitch: 'Ein Venture von Molecule: On-Chain-Settlement und Agent-Framework in einem, um Arbeit an Agenten zu vergeben, zu überwachen und zu bewerten. Bounties liegen als USDC im Escrow, unabhängige Guardian-Agenten bewerten die Lösungen on-chain.',
+          points: [
+            '**Agent-Framework**: vergibt Arbeit an Agenten, überwacht sie und lässt sie von unabhängigen Guardians bewerten',
+            '**Settlement-Layer**: Challenges mit USDC im Escrow, Einreichungen per Time-Lock bis zur Deadline verschlüsselt, Guardian-Urteile on-chain ausgezählt',
+            '**Guardian-Agenten**: Ich betreibe und verfeinere die unabhängigen Prüf-Agenten auf OpenClaw, Hermes, opencode, omp und prime-agent, kalibriert in Runden von Eval-Prompts zwischen ihnen und unserem Team',
+          ],
+        },
+        'loop.fun': {
+          pitch: 'Eine offene Wissensbasis zu Agent-Loops und Software-Fabriken, mit einem [Starter-Repo unter MIT-Lizenz](https://github.com/elmariachi111/loopfun-software-factory-template/), das sie in Code umsetzt.',
+          points: [
+            '**Starter-Repo**: Claude-Code-Hooks blockieren „fertig“, solange Checks rot sind, und die CI prüft dieselben Gates; eigene ESLint-Regeln, Playwright, Mutationstests mit Stryker und ein Eval-Harness, das misst, ob es überhaupt hilft',
+            '**Field Guide**: Loops, Ziele, Harnesses und State, jede Aussage mit Quelle',
+          ],
+        },
+      },
+      // headings and labels, by their English text in scripts/lib/llms.mjs
+      labels: {
+        now: 'heute',
+        'Open to': 'Offen für',
+        'How I work': 'Wie ich arbeite',
+        'Cares about': 'Mir wichtig',
+        'Current work': 'Aktuelle Arbeit',
+        Skills: 'Kenntnisse',
+        Experience: 'Berufserfahrung',
+        Earlier: 'Früher',
+        Ventures: 'Gründungen',
+        'Education & speaking': 'Ausbildung & Vorträge',
+        Publications: 'Veröffentlichungen',
+        Elsewhere: 'Kontakt',
+        'machine-readable': 'maschinenlesbar',
+      },
+    },
+  },
+  // ── pdf-only: end ──
 };
 
 window.CV = CV;
