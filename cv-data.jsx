@@ -46,7 +46,6 @@ const CV = {
   // list in cv.json / llms-full.txt / cv.pdf.
   // `keywords` (here, in `earlier` and in `ventures`) are search terms for
   // cv.json only; a flagship's stack is added to them.
-  // {{name}} is a number still to fill in: none may be left on deploy.
   flagships: [
     {
       project: 'molecule.xyz',
@@ -62,7 +61,7 @@ const CV = {
         '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH tunnel hub and an SSM-only jumphost: no inbound ports anywhere',
         '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a tool-calling conformance probe',
         '**Agent cost monitoring**: OpenTelemetry (OTLP) traces and logs into Grafana, Loki and Tempo; token usage by agent and model, cache efficiency, fleet dashboards',
-        '**In production**: {{fleet_hosts}} agent hosts · {{models_served}} models served · ~{{tool_calls_day}} tool calls/day · {{cache_hit}}% prompt-cache hit rate · €{{cost_per_agent_day}} per agent and day',
+        '**In production**: 25 agent hosts · 20 models served · ~40% of tokens from the prompt cache',
       ],
       stackLabel: 'stack',
       stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
@@ -99,12 +98,11 @@ const CV = {
       docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
       docsLabel: 'starter repo',
       role: 'Maintainer',
-      since: '{{loopfun_since}}',
+      since: '2026',
       pitch: 'An open knowledge base on agent loops and software factories, with an [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) that puts it into code.',
       points: [
         '**Starter repo**: Claude Code hooks block "done" while checks are red, and CI runs the same gates; custom ESLint rules, Playwright, Stryker mutation tests, and an eval harness to measure whether any of it helps',
         '**Field guide**: loops, goals, harnesses and state, every claim linked to its source',
-        '**Adoption**: {{stars}} stars · {{forks}} forks',
       ],
       stackLabel: 'stack',
       stack: ['Claude Code hooks', 'eval harness', 'strict TypeScript', 'custom ESLint rules', 'Playwright', 'Stryker mutation tests'],
