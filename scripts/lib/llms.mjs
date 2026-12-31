@@ -93,7 +93,7 @@ function intro(cv) {
   return [
     `# ${cv.name}`,
     '',
-    `> ${cv.tagline} ${cv.blurb}`,
+    `> ${cv.tagline} Open to: ${cv.openTo}. ${cv.blurb}`,
     '',
   ];
 }
@@ -125,6 +125,10 @@ function fullHeader(cv) {
       link(cv.email, `mailto:${cv.email}`),
       ...primary.map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)),
     ].join(' · '),
+    '',
+    cv.blurb,
+    '',
+    `**Open to:** ${cv.openTo}`,
     '',
     `**How I work:** ${cv.principles.join(' · ')}`,
     '',
@@ -226,7 +230,7 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
     '',
     '## Publications',
     '',
-    ...cv.publications.map(qualLine),
+    ...cv.publications.filter((p) => !p.minor).map(qualLine),
     '',
     '## Elsewhere',
     '',

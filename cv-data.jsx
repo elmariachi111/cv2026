@@ -2,13 +2,16 @@
 const CV = {
   name: 'Stefan Adolf',
   handle: 'elmariachi',
-  title: 'Founding Engineer, Agentic Systems',
-  tagline: 'Founding Engineer, Agentic Systems. Berlin. Building since Y2K.',
+  title: 'Agent Platform Engineer',
+  tagline: 'Agent Platform Engineer · AI infrastructure, evals & deployment · Berlin. Building since Y2K.',
   // Hero subheadline: the human version. **bold** = inverted highlight.
-  dek: 'From idea to something people can click in **two to four weeks**: that was my pace long before AI wrote code. Now I build with agents, and the machines, judges and payments they run on.',
+  dek: 'I run the **infrastructure agents live on**: fleets on AWS, a Mac mini cluster, self-hosted inference, and the **evals and cost monitoring** that keep them honest. Before that I shipped products — idea to clickable in **two to four weeks**, long before AI wrote code.',
   // Factual one-paragraph summary for llms.txt, cv.json and the PDF.
   blurb:
-    'Ships early: founded, grew and sold a digital media company, then took four more ventures from idea to working prototype, usually in two to four weeks and long before AI wrote code. Now building an on-chain settlement layer for agentic work, and running the agent fleets and self-hosted inference behind it.',
+    'Senior engineer running agent infrastructure in production at Molecule: an agent fleet on AWS (Terraform, Packer, a serverless control plane), a Mac mini cluster of macOS and Linux agent VMs, self-hosted inference with open-weight models behind OpenAI- and Anthropic-compatible APIs, and OpenTelemetry-based token and cost monitoring. Tunes the independent Guardian agents that judge work on elgora.ai across five agent harnesses. Earlier: lead on-chain engineer at Molecule, tech co-founder at welshare.health (one of the first production MCP servers), Developer Ambassador at Turbine Kreuzberg, founder-CTO of a media company he grew to 30 people and sold.',
+  // Roles and place I'm open to: the "open to" row of the ID card, and the top
+  // of llms.txt, cv.md and the PDF.
+  openTo: 'agent platform · AI infrastructure · forward-deployed engineering — Berlin or remote from Berlin',
   location: 'Berlin, DE',
   email: 'elmariachi111+cv@proton.me',
   site: 'stadolf.de',
@@ -22,25 +25,28 @@ const CV = {
   // llms.txt files at build time by scripts/vite-plugin-agent-readable.mjs.
   seo: {
     url: 'https://stadolf.de/',
-    title: 'Stefan Adolf — Founding Engineer, Agentic Systems · Berlin',
-    shortTitle: 'Stefan Adolf — Founding Engineer, Agentic Systems',
+    title: 'Stefan Adolf — Agent Platform Engineer · AI agents, inference, evals · Berlin',
+    shortTitle: 'Stefan Adolf — Agent Platform Engineer',
     // ~155 chars: what search engines show under the title
     description:
-      'Berlin-based founding engineer for agentic systems. Ships prototypes in weeks, founded and sold a company, runs agent fleets and self-hosted inference.',
+      'Berlin senior engineer for agent platforms: agent fleets on AWS, self-hosted inference, agent evals and cost monitoring in production at Molecule.',
     // longer pitch for link previews and the llms.txt summary
     socialDescription:
-      'Ships early: idea to clickable product in weeks, since long before AI wrote code. Builds elgora.ai, an on-chain settlement layer for assigning, monitoring and judging agentic work, and runs the agent fleet behind it: AWS control plane, Mac mini cluster, self-hosted inference.',
+      'Agent platform engineer in Berlin. Runs the infrastructure agents live on: AWS control plane, Mac mini cluster, self-hosted inference, evals and cost monitoring. Builds elgora.ai, where independent agents judge agentic work. Ships early: idea to clickable product in weeks, since long before AI wrote code.',
     ogImage: '/og-image.jpg',
     ogImageAlt:
-      'Stefan Adolf, founding engineer for agentic systems: terminal-style CV header with a conference talk photo',
+      'Stefan Adolf, agent platform engineer: terminal-style CV header with a conference talk photo',
     twitter: '@stadolf',
   },
 
-  // ~/current-work: two full panels, then the `side: true` ones as a muted
+  // ~/current-work: three full panels, then the `side: true` ones as a muted
   // strip of side quests (one-line pitch, stack optional). Full entries: role,
   // a pitch, a few bullets (**bold** marks the keyword to remember), a stack.
   // `job: true` marks the current employer: it also heads the experience
   // list in cv.json / llms-full.txt / cv.pdf.
+  // `keywords` (here, in `earlier` and in `ventures`) are search terms for
+  // cv.json only; a flagship's stack is added to them.
+  // {{name}} is a number still to fill in: none may be left on deploy.
   flagships: [
     {
       project: 'molecule.xyz',
@@ -56,9 +62,11 @@ const CV = {
         '**Mac mini cluster**: macOS and Linux agent VMs on Tart/Orchard, a reverse-SSH tunnel hub and an SSM-only jumphost: no inbound ports anywhere',
         '**Self-hosted inference**: open-weight MLX models on Apple Silicon behind OpenAI- and Anthropic-compatible APIs, with prompt caching, per-consumer keys and a tool-calling conformance probe',
         '**Agent cost monitoring**: OpenTelemetry (OTLP) traces and logs into Grafana, Loki and Tempo; token usage by agent and model, cache efficiency, fleet dashboards',
+        '**In production**: {{fleet_hosts}} agent hosts · {{models_served}} models served · ~{{tool_calls_day}} tool calls/day · {{cache_hit}}% prompt-cache hit rate · €{{cost_per_agent_day}} per agent and day',
       ],
       stackLabel: 'stack',
       stack: ['Terraform', 'Packer', 'AWS Lambda', 'Tart/Orchard', 'MLX', 'OpenTelemetry', 'Grafana'],
+      keywords: ['agent platform', 'agent orchestration', 'MCP', 'LLM inference', 'vLLM', 'OpenTelemetry', 'Terraform', 'AWS Lambda', 'agent evals', 'agent cost monitoring'],
     },
     {
       project: 'elgora.ai',
@@ -76,24 +84,31 @@ const CV = {
       since: '2026',
       pitch: 'A Molecule venture: a combined on-chain settlement layer and agent framework for assigning, monitoring and judging agentic work. Bounties wait in USDC escrow, independent Guardian agents judge the solutions on-chain.',
       points: [
-        '**Settlement layer**: challenges escrowed in USDC, submissions time-lock encrypted until the deadline, Guardian verdicts counted on-chain',
         '**Agent framework**: assigns work to agents, monitors it and gets it judged by independent Guardians',
-        "**Guardian agents**: I run, groom and tune the agents that hold elgora's Guardian roles, across the OpenClaw, Hermes, opencode, omp and prime-agent harnesses",
+        '**Settlement layer**: challenges escrowed in USDC, submissions time-lock encrypted until the deadline, Guardian verdicts counted on-chain',
+        '**Guardian agents**: I run and tune the independent judge agents across OpenClaw, Hermes, opencode, omp and prime-agent',
       ],
       stackLabel: 'stack',
       stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
+      keywords: ['agent framework', 'agent orchestration', 'agent evals', 'LLM-as-judge', 'smart contracts', 'USDC escrow'],
     },
     {
       project: 'loop.fun',
       href: 'https://loop.fun',
-      logo: '/assets/logos/loopfun.svg',
+      logo: '/assets/logos/company/loopfun_panel.svg',
       docsHref: 'https://github.com/elmariachi111/loopfun-software-factory-template/',
       docsLabel: 'starter repo',
-      side: true,
-      role: 'side quest',
+      role: 'Maintainer',
+      since: '{{loopfun_since}}',
       pitch: 'An open knowledge base on agent loops and software factories, with an [MIT starter repo](https://github.com/elmariachi111/loopfun-software-factory-template/) that puts it into code.',
+      points: [
+        '**Starter repo**: Claude Code hooks block "done" while checks are red, and CI runs the same gates; custom ESLint rules, Playwright, Stryker mutation tests, and an eval harness to measure whether any of it helps',
+        '**Field guide**: loops, goals, harnesses and state, every claim linked to its source',
+        '**Adoption**: {{stars}} stars · {{forks}} forks',
+      ],
       stackLabel: 'stack',
       stack: ['Claude Code hooks', 'eval harness', 'strict TypeScript', 'custom ESLint rules', 'Playwright', 'Stryker mutation tests'],
+      keywords: ['agent loops', 'agent harness', 'software factory', 'coding-agent guardrails', 'agent evals', 'CI gates'],
     },
     {
       project: 'The Good Climate',
@@ -103,17 +118,18 @@ const CV = {
       pdf: false,
       role: 'Editor',
       pitch: 'Climate and green tech news, curated by an agent pipeline I built.',
+      keywords: ['agent pipeline', 'news curation'],
     },
   ],
 
   // Keyword lines, most relevant first. No self-ratings.
   skills: [
-    { title: 'agents & LLMs', items: ['OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'MCP servers', 'tool calling', 'agent evals', 'coding-agent guardrails', 'agent fine-tuning', 'OpenRouter', 'Langfuse'] },
+    { title: 'agents & LLMs', items: ['agent platforms & orchestration', 'MCP servers & tool calling', 'agent evals / LLM-as-judge', 'guardrails & sandboxed execution', 'coding-agent workflows in CI', 'RAG', 'prompt / context engineering', 'Langfuse', 'OpenTelemetry for agents', 'agent fine-tuning', 'OpenClaw', 'Hermes', 'opencode', 'omp', 'prime-agent', 'Claude Code', 'OpenRouter'] },
     { title: 'inference', items: ['self-hosted inference on Apple Silicon (MLX)', 'vLLM', 'llama.cpp', 'OpenAI- / Anthropic-compatible serving', 'prompt / KV caching', 'open-weight models (Qwen, GLM, DeepSeek)'] },
     { title: 'infrastructure', items: ['AWS (EC2, Lambda, API Gateway, DynamoDB, SSM, S3)', 'Terraform', 'Packer', 'Docker', 'GitHub Actions', 'macOS virtualization (Tart, Orchard)', 'Linux / FreeBSD', 'nginx', 'SSH tunnelling'] },
     { title: 'observability & security', items: ['OpenTelemetry', 'Grafana, Loki, Tempo', 'agent token / cost monitoring', 'CloudWatch', 'JWT / JWKS auth', 'secrets management', 'TEEs (Nillion)', 'applied cryptography'] },
     { title: 'languages & on-chain', items: ['TypeScript', 'Python', 'Bash', 'Solidity', 'React', 'Node.js', 'Foundry', 'ERC-20/721/1155', 'DID/VC', 'earlier: Java, PHP, C++'] },
-    { title: 'practice', items: ['system architecture', 'technical leadership', 'mentoring', 'public speaking & writing', 'pre-sales'] },
+    { title: 'practice', items: ['system architecture', 'technical leadership', 'mentoring', 'public speaking & writing', 'pre-sales & solutions engineering', 'internal enablement & training'] },
   ],
 
   // Full entries, newest first: 2-4 bullets each, **bold** marks the
@@ -185,6 +201,7 @@ const CV = {
       company: 'M-Cube (Check24 incubator)',
       role: 'Senior Engineer',
       line: 'Comparison portals for several Check24 incubator startups: engines, backends, CI/CD, **growth hacking** and SEO at scale.',
+      keywords: ['comparison portals', 'backend', 'CI/CD', 'SEO', 'growth hacking'],
     },
     {
       from: '2012',
@@ -192,6 +209,7 @@ const CV = {
       company: 'Discounto',
       role: 'Señor Engineer',
       line: 'Full-stack on a product-offer search engine (PHP/Symfony2): performance tuning, build pipelines, CI, backend migration.',
+      keywords: ['PHP', 'Symfony2', 'search engine', 'performance tuning', 'CI'],
     },
     {
       from: '2010',
@@ -199,6 +217,7 @@ const CV = {
       company: 'Samsung SDS',
       role: 'Team Lead · Java Enterprise',
       line: 'Led 8 engineers building Java EE e-commerce applications (Spring, Oracle, iBATIS).',
+      keywords: ['Java EE', 'Spring', 'Oracle', 'iBATIS', 'e-commerce', 'team lead'],
     },
     {
       from: '2002',
@@ -211,6 +230,7 @@ const CV = {
         'Up to **€1M revenue a year**, grown almost entirely organically: affiliates, phone data and content licensed to large magazines (IDG among them), mobile games and ringtones',
         'Acquired by a private equity firm',
       ],
+      keywords: ['founder', 'CTO', 'PHP', 'digital media', 'content licensing', 'affiliate marketing'],
     },
     {
       from: '1999',
@@ -218,6 +238,7 @@ const CV = {
       company: 'Y2K startups',
       role: 'Student Engineer',
       line: 'C++ fractal compression at [Canto](https://www.canto.com/), COM test infrastructure at [microtool](https://www.microtool.de/), Java at astromo and [ecrypt](https://www.secrypt.de/en/homepage/).',
+      keywords: ['C++', 'Java', 'COM', 'fractal compression', 'test infrastructure'],
     },
   ],
 
@@ -235,6 +256,7 @@ const CV = {
       role: 'Co-founder',
       team: 6,
       beside: 'Molecule',
+      keywords: ['payment streams', 'stablecoins', 'PayPal', 'creator economy'],
       pitch: 'Patreon on on-chain rails: minimal fees, and a commons that creators buy into to even out their income risk.',
       shipped: ['**Production-ready payment streams**, accepted by PayPal for its business APIs'],
       ended:
@@ -248,6 +270,7 @@ const CV = {
       role: 'Technical co-founder',
       team: 3,
       beside: 'Turbine Kreuzberg',
+      keywords: ['generative art', 'NFT', 'on-chain algorithm'],
       pitch: 'Generative art from the NFTs you already own: an on-chain algorithm turns their features into a new piece.',
       shipped: [
         '**ETHOnline 2021 finalist**, then four months full-time',
@@ -263,6 +286,7 @@ const CV = {
       role: 'Co-founder',
       team: 5,
       beside: 'Discounto',
+      keywords: ['event storytelling', 'user-generated content'],
       pitch: "Collaborative storytelling for events: everyone's photos and posts from a cruise, concert or game, rearranged into your own story.",
       shipped: [
         '**Run on real events**: Berlin Festival of Lights (1M visitors), ALBA Berlin games, company events of 300 to 1,500 people',
@@ -277,6 +301,7 @@ const CV = {
       role: 'Co-founder',
       team: 4,
       beside: 'AreaDigital AG',
+      keywords: ['app search', 'app reviews', 'mobile apps'],
       pitch: 'Independent search and reviews for mobile apps, built around collections of apps that are useful together.',
       shipped: [
         '**Prototype** shaped with Samsung Electronics Germany, who wanted a stronger app story against iOS',
@@ -295,11 +320,15 @@ const CV = {
     { yr: '2017', ttl: 'Best Speaker Award, Dev Day 17', where: 'Turbine Kreuzberg' },
   ],
 
+  // In the order they should be read as a topic signal, not by date.
+  // `minor: true`: on the page, in llms.txt and cv.json, but left out of the
+  // full CV (llms-full.txt / cv.md / cv.txt) and the PDF.
   publications: [
-    { yr: '2024', ttl: 'What Is a Proof and Why Do You Need One?', where: 'laconic.com', href: 'https://laconic.com/blog/what-is-a-proof' },
     { yr: '2022', ttl: 'Platform Security: Sicherheit braucht starke Authentifizierung', where: 'All About Security', href: 'https://www.all-about-security.de/platform-security-sicherheit-braucht-starke-authentifizierung/' },
-    { yr: '2021', ttl: 'Enabling NFT Royalties With EIP-2981', where: 'HackerNoon', href: 'https://hackernoon.com/enabling-nft-royalties-with-eip-2981' },
-    { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8' },
+    { yr: '2024', ttl: 'What Is a Proof and Why Do You Need One?', where: 'laconic.com', href: 'https://laconic.com/blog/what-is-a-proof' },
+    { yr: '2026', ttl: 'A field guide to loop engineering', where: 'loop.fun', href: 'https://loop.fun/guide' },
+    { yr: '2021', ttl: 'Enabling NFT Royalties With EIP-2981', where: 'HackerNoon', href: 'https://hackernoon.com/enabling-nft-royalties-with-eip-2981', minor: true },
+    { yr: '2021', ttl: 'The Last Introduction to Web3 / Ethereum For Developers', where: 'Medium', href: 'https://medium.com/t14g/the-last-introduction-to-web3-ethereum-for-developers-47cc6578a9b8', minor: true },
   ],
 
   // `primary` channels come first and are highlighted: where people should go.
