@@ -384,13 +384,13 @@ QCaCLNLOleISSuEUYavCcJ5kH6TF9bMH2VipEWdRehMBAI9fO3Ls2lq9eyXg
   },
   // cv-de.pdf: the CV in German, by the English name of each entry; publication
   // titles and technical terms stay as they are.
-  // DRAFT, to be reviewed by Stefan. While `draft` is true the PDF goes to
-  // drafts/, which isn't deployed; set it to false and run `pnpm pdf` to publish.
+  // While `draft` is true the PDF goes to drafts/, which isn't deployed; set it
+  // to false and run `pnpm pdf` to publish.
   // Lists have as many items as the English ones, in the same order; the render
   // fails if an entry is missing or a list has a different length.
   translations: {
     de: {
-      draft: true,
+      draft: false,
       title: 'Agent Platform Engineer · Plattformen für KI-Agenten',
       dek: 'Ich betreibe die **Infrastruktur, auf der Agenten laufen**: Flotten auf AWS, einen Mac-mini-Cluster, selbst gehostete Inferenz, dazu die Evals und das Kosten-Monitoring, die sie ehrlich halten. Davor habe ich Produkte gebaut: von der Idee zum Klickbaren in zwei bis vier Wochen, lange vor KI-Code.',
       blurb:
