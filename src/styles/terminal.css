@@ -294,6 +294,8 @@
   background: var(--t-line);
 }
 @media (max-width: 900px) { .t-now-grid { grid-template-columns: minmax(0, 1fr); } }
+/* an odd last panel takes the whole row instead of leaving an empty cell */
+.t-now-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .t-flagship {
   padding: 26px 28px 0;

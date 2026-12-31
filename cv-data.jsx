@@ -86,7 +86,7 @@ const CV = {
       points: [
         '**Agent framework**: assigns work to agents, monitors it and gets it judged by independent Guardians',
         '**Settlement layer**: challenges escrowed in USDC, submissions time-lock encrypted until the deadline, Guardian verdicts counted on-chain',
-        '**Guardian agents**: I run and tune the independent judge agents across OpenClaw, Hermes, opencode, omp and prime-agent',
+        '**Guardian agents**: I run and tune the independent judge agents across OpenClaw, Hermes, opencode, omp and prime-agent, calibrated in rounds of eval prompts between them and our team',
       ],
       stackLabel: 'stack',
       stack: ['Solidity', 'EIP-8004', 'time-lock encryption', 'OpenClaw', 'Hermes', 'opencode'],
@@ -181,8 +181,8 @@ const CV = {
       role: 'Developer Ambassador',
       points: [
         "Developer Ambassador at one of Berlin's most respected dev shops: **pre-sales**, internal education, technical writing, **conference keynotes**",
-        'Organized **coding.earth** meetups across Germany and Portugal',
-        'Head curator of [code.talks](https://codetalks.com/) 2022',
+        '**Discovery, workshops and proof-of-concepts** on customer systems',
+        'Organized **coding.earth** meetups across Germany and Portugal; head curator of [code.talks](https://codetalks.com/) 2022',
         'Hackathon builds on the side: decentralized health records, **DID/VC**-based certificate validators',
       ],
       tech: ['Node.js', 'Vue', 'React', 'GraphQL', 'AWS'],
