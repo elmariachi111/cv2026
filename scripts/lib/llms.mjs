@@ -12,6 +12,9 @@ const link = (text, href) => (href ? `[${text}](${href})` : text);
 // [elgora.ai](https://elgora.ai): readable text, full URL as target
 const urlLink = (href) => link(href.replace(/^https?:\/\//, '').replace(/\/$/, ''), href);
 
+// heading or label, translated if the CV variant has one (see cv-variants.mjs)
+const label = (cv, text) => cv.labels?.[text] ?? text;
+
 function qualLine(e) {
   return `- ${e.yr}: ${link(e.ttl, e.href)} (${e.where})`;
 }
@@ -25,20 +28,20 @@ function flagshipRole(f) {
 
 // "Senior Engineer @ Molecule · 2026 – now · molecule.xyz · docs"; a venture's
 // org is already in its heading (molecule.xyz/elgora.ai)
-function flagshipMeta(f, print) {
+function flagshipMeta(cv, f, print) {
   const role = f.org && !f.parent ? `${f.role} @ ${f.org}` : capitalize(f.role);
   const links = [urlLink(f.href)];
   // full URLs, so they still read on paper
   if (f.docsHref && f.docsHref !== f.href) links.push(urlLink(f.docsHref));
   if (!print) links.push(...(f.links ?? []).map((l) => link(l.label, l.href)));
-  return [role, f.since ? `${f.since} – now` : null, ...links].filter(Boolean).join(' · ');
+  return [role, f.since ? `${f.since} – ${label(cv, 'now')}` : null, ...links].filter(Boolean).join(' · ');
 }
 
-function flagshipSection(f, print) {
+function flagshipSection(cv, f, print) {
   return [
     `### ${f.parent ? `${f.parent.name}/` : ''}${f.project}`,
     '',
-    flagshipMeta(f, print),
+    flagshipMeta(cv, f, print),
     '',
     f.pitch,
     '',
@@ -66,17 +69,17 @@ function earlierLine(e) {
   return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${[e.line, ...(e.points ?? []).map((p) => `${p}.`)].join(' ')}`;
 }
 
-function ventureSection(v) {
+function ventureSection(cv, v) {
   const period = v.from === v.to ? v.from : `${v.from} – ${v.to}`;
   return [
     `### ${v.name}`,
     '',
-    [`${v.role}, team of ${v.team}`, period, v.href ? urlLink(v.href) : null].filter(Boolean).join(' · '),
+    [`${v.role}, ${label(cv, 'team of')} ${v.team}`, period, v.href ? urlLink(v.href) : null].filter(Boolean).join(' · '),
     '',
     v.pitch,
     '',
     ...v.shipped.map((p) => `- ${p}`),
-    `- Why it ended: ${v.ended}`,
+    `- ${label(cv, 'Why it ended')}: ${v.ended}`,
     '',
   ];
 }
@@ -93,7 +96,7 @@ function intro(cv) {
   return [
     `# ${cv.name}`,
     '',
-    `> ${cv.tagline} ${cv.blurb}`,
+    `> ${cv.tagline} Open to: ${cv.openTo}. ${cv.blurb}`,
     '',
   ];
 }
@@ -126,9 +129,13 @@ function fullHeader(cv) {
       ...primary.map((c) => link(`${PROFILE_NAMES[c.k] ?? capitalize(c.k)} ${c.v}`, c.href)),
     ].join(' · '),
     '',
-    `**How I work:** ${cv.principles.join(' · ')}`,
+    cv.blurb,
     '',
-    `**Cares about:** ${cv.values.join(' · ')}`,
+    `**${label(cv, 'Open to')}:** ${cv.openTo}`,
+    '',
+    `**${label(cv, 'How I work')}:** ${cv.principles.join(' · ')}`,
+    '',
+    `**${label(cv, 'Cares about')}:** ${cv.values.join(' · ')}`,
     '',
   ];
 }
@@ -201,34 +208,34 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
   const flagships = print ? cv.flagships.filter((f) => f.pdf !== false) : cv.flagships;
   return join([
     ...fullHeader(cv),
-    '## Current work',
+    `## ${label(cv, 'Current work')}`,
     '',
-    ...flagships.flatMap((f) => flagshipSection(f, print)),
-    '## Skills',
+    ...flagships.flatMap((f) => flagshipSection(cv, f, print)),
+    `## ${label(cv, 'Skills')}`,
     '',
     ...cv.skills.map(skillLine),
     '',
-    '## Experience',
+    `## ${label(cv, 'Experience')}`,
     '',
     ...cv.history.flatMap(historySection),
-    '### Earlier',
+    `### ${label(cv, 'Earlier')}`,
     '',
     ...cv.earlier.map(earlierLine),
     '',
-    '## Ventures',
+    `## ${label(cv, 'Ventures')}`,
     '',
     cv.venturesIntro,
     '',
-    ...cv.ventures.flatMap(ventureSection),
-    '## Education & speaking',
+    ...cv.ventures.flatMap((v) => ventureSection(cv, v)),
+    `## ${label(cv, 'Education & speaking')}`,
     '',
     ...[...cv.education, ...cv.speaking].map(qualLine),
     '',
-    '## Publications',
+    `## ${label(cv, 'Publications')}`,
     '',
-    ...cv.publications.map(qualLine),
+    ...cv.publications.filter((p) => !p.minor).map(qualLine),
     '',
-    '## Elsewhere',
+    `## ${label(cv, 'Elsewhere')}`,
     '',
     ...otherContacts(cv),
   ]);

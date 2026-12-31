@@ -1,7 +1,9 @@
-// Renders public/cv.pdf: the same text as /cv.md, typeset for print (A4).
+// Renders public/cv.pdf: the same text as /cv.md, typeset for print (A4), and
+// its variants: cv-forward-deployed.pdf and the German cv-de.pdf. A translation
+// marked `draft` goes to drafts/, which isn't deployed.
 //
 //   pnpm pdf
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCV } from './lib/load-cv.mjs';
@@ -9,6 +11,7 @@ import { renderLlmsFullTxt } from './lib/llms.mjs';
 import { escapeHtml, markdownToHtml } from './lib/markdown-to-html.mjs';
 import { withChromePage } from './lib/chrome.mjs';
 import { recordAsset } from './lib/asset-manifest.mjs';
+import { withEmphasis, withTranslation } from './lib/cv-variants.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ACCENT = '#1f7a4d'; // the site's green, darkened for paper
@@ -45,7 +48,7 @@ const PRINT_CSS = `
 
 function documentHtml(cv) {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${cv.lang ?? 'en'}">
 <head>
   <meta charset="UTF-8" />
   <title>${escapeHtml(cv.name)} · CV</title>
@@ -60,12 +63,11 @@ ${markdownToHtml(renderLlmsFullTxt(cv, { print: true }))}
 
 const footer = (cv) => `
   <div style="width:100%; font: 7pt -apple-system, Helvetica, sans-serif; color:#9aa0a8; padding: 0 16mm; display:flex; justify-content:space-between;">
-    <span>${escapeHtml(cv.name)} · ${escapeHtml(cv.seo.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} · machine-readable: /cv.json, /llms.txt</span>
+    <span>${escapeHtml(cv.name)} · ${escapeHtml(cv.seo.url.replace(/^https:\/\//, '').replace(/\/$/, ''))} · ${cv.labels?.['machine-readable'] ?? 'machine-readable'}: /cv.json, /llms.txt</span>
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
   </div>`;
 
-async function main() {
-  const cv = loadCV();
+async function renderPdf(cv, file, draft = false) {
   const pdf = await withChromePage(async (page) => {
     const { frameTree } = await page.send('Page.getFrameTree');
     await page.send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: documentHtml(cv) });
@@ -91,10 +93,20 @@ async function main() {
     });
     return Buffer.from(data, 'base64');
   });
-  const out = join(ROOT, 'public', 'cv.pdf');
+  const [dir, other] = draft ? ['drafts', 'public'] : ['public', 'drafts'];
+  const out = join(ROOT, dir, file);
+  mkdirSync(join(ROOT, dir), { recursive: true });
   writeFileSync(out, pdf);
-  recordAsset('cv.pdf');
+  rmSync(join(ROOT, other, file), { force: true }); // `draft` was flipped
+  recordAsset(file);
   console.log(`wrote ${out}`);
+}
+
+async function main() {
+  const cv = loadCV();
+  await renderPdf(cv, 'cv.pdf');
+  await renderPdf(withEmphasis(cv, 'fde'), 'cv-forward-deployed.pdf');
+  await renderPdf(withTranslation(cv, 'de'), 'cv-de.pdf', cv.translations.de.draft);
 }
 
 main().catch((err) => {

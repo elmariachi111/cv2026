@@ -46,6 +46,9 @@ function work(h) {
   };
 }
 
+/** Search terms first, then the stack, without repeats. */
+const flagshipKeywords = (f) => [...new Set([...(f.keywords ?? []), ...(f.stack ?? [])])];
+
 const plain = (text) => stripMarkdownLinks(text).replace(/\*\*/g, '');
 
 function currentJob(f) {
@@ -56,7 +59,7 @@ function currentJob(f) {
     startDate: f.since,
     summary: plain(f.pitch),
     highlights: (f.points ?? []).map(plain),
-    keywords: f.stack ?? [],
+    keywords: flagshipKeywords(f),
   };
 }
 
@@ -68,6 +71,7 @@ function earlierWork(e) {
     endDate: isoDate(e.to),
     summary: plain(e.line),
     ...(e.points ? { highlights: e.points.map(plain) } : {}),
+    keywords: e.keywords,
   };
 }
 
@@ -81,6 +85,7 @@ function venture(v) {
     startDate: isoDate(v.from),
     endDate: isoDate(v.to),
     type: 'venture',
+    keywords: v.keywords,
   };
 }
 
@@ -128,7 +133,7 @@ export function renderJsonResume(cv) {
       url: f.href,
       ...(f.since ? { startDate: f.since } : {}),
       ...(f.org ? { entity: f.org } : {}),
-      keywords: f.stack ?? [],
+      keywords: flagshipKeywords(f),
     })), ...cv.ventures.map(venture)],
     interests: [
       { name: 'How I work', keywords: cv.principles },
