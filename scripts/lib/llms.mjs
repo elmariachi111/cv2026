@@ -69,17 +69,17 @@ function earlierLine(e) {
   return `- ${e.from} – ${e.to}: **${e.role}, ${e.company}.** ${[e.line, ...(e.points ?? []).map((p) => `${p}.`)].join(' ')}`;
 }
 
-function ventureSection(v) {
+function ventureSection(cv, v) {
   const period = v.from === v.to ? v.from : `${v.from} – ${v.to}`;
   return [
     `### ${v.name}`,
     '',
-    [`${v.role}, team of ${v.team}`, period, v.href ? urlLink(v.href) : null].filter(Boolean).join(' · '),
+    [`${v.role}, ${label(cv, 'team of')} ${v.team}`, period, v.href ? urlLink(v.href) : null].filter(Boolean).join(' · '),
     '',
     v.pitch,
     '',
     ...v.shipped.map((p) => `- ${p}`),
-    `- Why it ended: ${v.ended}`,
+    `- ${label(cv, 'Why it ended')}: ${v.ended}`,
     '',
   ];
 }
@@ -226,7 +226,7 @@ export function renderLlmsFullTxt(cv, { print = false } = {}) {
     '',
     cv.venturesIntro,
     '',
-    ...cv.ventures.flatMap(ventureSection),
+    ...cv.ventures.flatMap((v) => ventureSection(cv, v)),
     `## ${label(cv, 'Education & speaking')}`,
     '',
     ...[...cv.education, ...cv.speaking].map(qualLine),

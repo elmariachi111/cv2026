@@ -27,24 +27,43 @@ export function withEmphasis(cv, name) {
   return { ...cv, dek: e.dek, skills, flagships };
 }
 
+// Lists a translation covers, and the field that names their entries.
+const ENTRY_KEY = {
+  flagships: 'project',
+  skills: 'title',
+  history: 'company',
+  earlier: 'company',
+  ventures: 'name',
+  education: 'ttl',
+  speaking: 'ttl',
+};
+
+/** One translated entry over the English one; lists must match in length. */
+function translateEntry(entry, own, what) {
+  for (const [field, value] of Object.entries(own)) {
+    if (Array.isArray(value) && value.length !== entry[field].length) {
+      throw new Error(`cv-variants: ${what} needs ${entry[field].length} ${field}, has ${value.length}`);
+    }
+  }
+  return { ...entry, ...own };
+}
+
 /** `lang` e.g. 'de': translated fields replace the English ones. */
 export function withTranslation(cv, lang) {
   const t = cv.translations?.[lang];
   if (!t) throw new Error(`cv-variants: no translation "${lang}"`);
-  const { draft, flagships, ...fields } = t;
-  return {
-    ...cv,
-    ...fields,
-    lang,
-    flagships: cv.flagships.map((f) => {
-      if (f.pdf === false) return f;
-      const own = flagships[f.project];
-      if (own?.points.length !== f.points.length) {
-        throw new Error(`cv-variants: ${lang} needs ${f.points.length} points for ${f.project}`);
-      }
-      return { ...f, ...own };
-    }),
-  };
+  const { draft, ...fields } = t;
+  for (const [list, key] of Object.entries(ENTRY_KEY)) {
+    const names = cv[list].map((e) => e[key]);
+    const unknown = Object.keys(t[list]).find((name) => !names.includes(name));
+    if (unknown) throw new Error(`cv-variants: ${lang} ${list} "${unknown}" matches no entry`);
+    fields[list] = cv[list].map((e) => {
+      if (e.pdf === false) return e;
+      if (!t[list][e[key]]) throw new Error(`cv-variants: ${lang} ${list} lacks "${e[key]}"`);
+      return translateEntry(e, t[list][e[key]], `${lang} ${list} "${e[key]}"`);
+    });
+  }
+  return { ...cv, ...fields, lang };
 }
 
 /** cv-data.jsx source without its pdf-only block, for the page's bundle. */
